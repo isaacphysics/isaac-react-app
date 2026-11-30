@@ -85,7 +85,7 @@ export const QuizAttemptFeedback = ({user}: {user: RegisteredUserDTO}) => {
                 {attempt.feedbackMode === 'DETAILED_FEEDBACK' && <QuizAttemptFeedbackFooter {...subProps} />}
             </QuizContentsComponent>}
             {isDefined(error) && <>
-                <TitleAndBreadcrumb currentPageTitle={t("teaching:tests.feedback.title")} intermediateCrumbs={viewingStudentAttempt ? assignmentProgressCrumbs(t) : myQuizzesCrumbs} icon={{type: "icon", icon: "icon-error"}} />
+                <TitleAndBreadcrumb currentPageTitle={t("teaching:tests.feedback.title")} intermediateCrumbs={viewingStudentAttempt ? assignmentProgressCrumbs : myQuizzesCrumbs} icon={{type: "icon", icon: "icon-error"}} />
                 <Alert color="danger">
                     <div className="alert-heading h4">{t("teaching:tests.feedback.error.heading")}</div>
                     <p>{error}</p>

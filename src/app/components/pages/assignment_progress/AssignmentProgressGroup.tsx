@@ -36,8 +36,9 @@ import { PageContainer } from '../../elements/layout/PageContainer';
 import { MyAdaSidebar } from '../../elements/sidebar/MyAdaSidebar';
 import { FeatureFlag, useFeatureFlag } from '../../../services/featureFlag';
 import { useTranslation } from "react-i18next";
+import i18next from 'i18next';
 
-export const assignmentProgressCrumbs = (t: (key: string) => string) => [{title: t("site:groups.progress.breadcrumbTitle"), to: PATHS.ASSIGNMENT_PROGRESS}];
+export const assignmentProgressCrumbs = [{title: i18next.t("site:groups.progress.breadcrumbTitle"), to: PATHS.ASSIGNMENT_PROGRESS}];
 
 const AssignmentLikeLink = ({assignment}: {assignment: EnhancedAssignment | AppQuizAssignment}) => {
     const { t } = useTranslation();
@@ -127,7 +128,7 @@ export const AssignmentProgressGroup = ({user, group}: {user: RegisteredUserDTO,
         pageTitle={
             <TitleAndBreadcrumb
                 currentPageTitle={group?.groupName ?? t("teaching:groups.progress.title")}
-                intermediateCrumbs={assignmentProgressCrumbs(t)}
+                intermediateCrumbs={assignmentProgressCrumbs}
                 icon={{type: "icon", icon: "icon-group"}}
             />
         }

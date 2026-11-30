@@ -291,7 +291,7 @@ const QuizTitle = (quizProps: QuizProps) => {
     const location = useLocation();
     const isFromAssignment = location.pathname.includes("/assignment/");
 
-    const crumbs = isDefined(studentUser) ? assignmentProgressCrumbs(t) : getCrumbs(preview, isFromAssignment, user);
+    const crumbs = isDefined(studentUser) ? assignmentProgressCrumbs : getCrumbs(preview, isFromAssignment, user);
     if (!isDefined(page) || !isFullQuizProps(quizProps)) {
         const quizTitle = generateQuizTitle(quiz, preview, undefined, studentUser);
         return <TitleAndBreadcrumb currentPageTitle={quizTitle} help={pageHelp}
