@@ -14,6 +14,7 @@ import {Spacer} from "../../elements/Spacer";
 import {TitleAndBreadcrumb} from "../../elements/TitleAndBreadcrumb";
 import {Alert, Button, Container} from "reactstrap";
 import { useTranslation } from "react-i18next";
+import { assignmentProgressCrumbs } from "../assignment_progress/AssignmentProgressGroup";
 
 function QuizAttemptFeedbackFooter(props: QuizProps & FullQuizInfo) {
     const { t } = useTranslation();
@@ -50,6 +51,7 @@ export const QuizAttemptFeedback = ({user}: {user: RegisteredUserDTO}) => {
     const numericQuizAssignmentId = quizAssignmentId ? parseInt(quizAssignmentId, 10) : undefined;
     const numericQuizAttemptId = quizAttemptId ? parseInt(quizAttemptId, 10) : undefined;
     const {attempt, studentUser, questions, sections, error} = useQuizAttemptFeedback(numericQuizAttemptId, numericQuizAssignmentId, numericStudentId);
+    const viewingStudentAttempt = isDefined(studentId) && isDefined(quizAssignmentId);
 
     const pageNumber = isDefined(page) ? parseInt(page, 10) : undefined;
 
@@ -83,7 +85,7 @@ export const QuizAttemptFeedback = ({user}: {user: RegisteredUserDTO}) => {
                 {attempt.feedbackMode === 'DETAILED_FEEDBACK' && <QuizAttemptFeedbackFooter {...subProps} />}
             </QuizContentsComponent>}
             {isDefined(error) && <>
-                <TitleAndBreadcrumb currentPageTitle={t("teaching:tests.feedback.title")} intermediateCrumbs={myQuizzesCrumbs} icon={{type: "icon", icon: "icon-error"}} />
+                <TitleAndBreadcrumb currentPageTitle={t("teaching:tests.feedback.title")} intermediateCrumbs={viewingStudentAttempt ? assignmentProgressCrumbs(t) : myQuizzesCrumbs} icon={{type: "icon", icon: "icon-error"}} />
                 <Alert color="danger">
                     <div className="alert-heading h4">{t("teaching:tests.feedback.error.heading")}</div>
                     <p>{error}</p>

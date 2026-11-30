@@ -79,6 +79,7 @@ export const HeaderCS = () => {
                         <NavigationSection title={t("ada:navigation.students.title")}>
                             <LinkItem to="/students">{t("ada:navigation.students.landingPage")}</LinkItem>
                             <LinkItem to="/pages/stem_smart_programme">{t("ada:navigation.students.stemSmart")}</LinkItem>
+                            <LinkItem to="/ada_advancers">{t("ada:navigation.students.adaAdvancers")}</LinkItem>
                             <LinkItem to="/pages/student_challenges">{t("ada:navigation.students.challenges")}</LinkItem>
                             <LinkItem to="/support/student">{t("ada:title.support")}</LinkItem>
                         </NavigationSection>

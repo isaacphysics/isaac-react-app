@@ -19,7 +19,7 @@ import {
     onQueryLifecycleEvents
 } from "./utils";
 import {Immutable} from "immer";
-import {isDefined} from "../../../services";
+import {isDefined, NOT_FOUND} from "../../../services";
 import i18next from "i18next";
 
 export const quizApi = isaacApi.enhanceEndpoints({
@@ -67,6 +67,7 @@ export const quizApi = isaacApi.enhanceEndpoints({
             transformResponse: anonymiseIfNeededWith(anonymisationFunctions.quizAttempt),
             onQueryStarted: onQueryLifecycleEvents({
                 errorTitle: "Loading student test feedback failed",
+                skipErrorToastFor: (error) => error.status === NOT_FOUND,
             })
         }),
 

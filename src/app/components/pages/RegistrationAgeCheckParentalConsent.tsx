@@ -40,7 +40,7 @@ export const RegistrationAgeCheckParentalConsent = () => {
                         color="primary"
                         onChange={(e) => setParentalConsentCheckboxChecked(e?.target.checked)}
                     />
-                    <Label for="consent-checkbox" className="ms-2 mb-0">{t("account:auth.parentalConsent.checkboxLabel")}</Label>
+                    <Label htmlFor="consent-checkbox" className="ms-2 mb-0">{t("account:auth.parentalConsent.checkboxLabel")}</Label>
                 </div>
                 {siteSpecific(<br/>, <hr/>)}
                 <Row className="justify-content-end">

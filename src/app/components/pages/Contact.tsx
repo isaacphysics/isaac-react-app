@@ -137,7 +137,7 @@ export const Contact = () => {
                     /></p>
                     <div className="h3">{t("common:label.followUs")}</div>
                     <p>{t("pages:contact.social.text")}</p>
-                    {Object.entries(SOCIAL_LINKS).map(([_, {name, href}], i) => <>{i > 0 && <br/>}<a href={href}>{name}</a></>)}
+                    {Object.entries(SOCIAL_LINKS).map(([platform, {name, href}], i) => <React.Fragment key={platform}>{i > 0 && <br/>}<a href={href}>{name}</a></React.Fragment>)}
                 </Col>
                 <Col size={12} md={{size: 9, order: 2}} xs={{order: 1}}>
                     <Card>
