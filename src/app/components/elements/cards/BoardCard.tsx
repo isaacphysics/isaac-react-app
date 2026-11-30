@@ -280,7 +280,7 @@ export const BoardCard = ({user, board, boardView, displayAssignmentInfo, setSel
         siteSpecific(
             // sci
             <GameboardCard 
-                gameboard={board} linkLocation={GameboardLinkLocation.Card}
+                gameboard={board} linkLocation={GameboardLinkLocation.Card} data-testid="gameboard-card"
                 openAssignModal={openAssignModal} usageDisplay={isSetAssignments ? {type: "group", groupCount: assignees?.length} : {type: "correctness"}}
             >
                 <Row>
