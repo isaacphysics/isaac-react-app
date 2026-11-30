@@ -16,6 +16,14 @@ const scheduleNextCheck = (middleware: MiddlewareAPI) => {
     timeoutHandle = window.setTimeout(() => checkUserConsistency(middleware), 1000);
 };
 
+// Used in Cypress, between component tests
+// Do not use in production code
+export const stopUserConsistencyChecking = () => {
+    if (isDefined(timeoutHandle)) {
+        clearTimeout(timeoutHandle);
+    }
+};
+
 const checkUserConsistency = (middleware: MiddlewareAPI) => {
     const storedUserId = getUserId();
     const state = middleware.getState();
