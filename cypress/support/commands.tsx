@@ -64,6 +64,7 @@ import {createBrowserRouter, createRoutesFromElements, Route, To} from "react-ro
 import { RouterProvider } from 'react-router-dom';
 import { ACTION_TYPE } from '../../src/app/services';
 import { v4 as uuid_v4 } from 'uuid';
+import { stopUserConsistencyChecking } from '../../src/app/state/middleware/userConsistencyChecker';
 
 Cypress.Commands.add('mountWithStoreAndRouter', (component, routes, initialRoute=routes?.[0], user, mountOptions) => {
     cy.window().then(window => {
@@ -96,6 +97,11 @@ Cypress.Commands.add('mountWithStoreAndRouter', (component, routes, initialRoute
             uuid
         );
     });
+});
+
+afterEach(() => {
+    // Stop the user consistency checker after each test so a check doesn't run when Cypress clears localStorage between tests
+    stopUserConsistencyChecking();
 });
 
 import "@pixsame/cypress-plugin-visual-regression-diff/dist/support";
