@@ -248,7 +248,7 @@ export const QuickQuizListViewItem = ({item, ...rest}: QuickQuizListViewItemProp
         subtitle={item.subtitle}
         breadcrumb={breadcrumb}
         status={item.state}
-        quizTag={t("common:label.level1") /* Quick quizzes are currently just gameboards. This tag doesn't exist yet in the content. */}
+        quizTag={t("sci:label.level1") /* Quick quizzes are currently just gameboards. This tag doesn't exist yet in the content. */}
         url={url}
         audienceViews={audienceViews}
         {...rest}

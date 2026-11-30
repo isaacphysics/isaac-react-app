@@ -223,7 +223,7 @@ function SetQuizzesModalContent({quiz, dueDate: initialDueDate, scheduledStartDa
                 id="completion-notifications-check"
                 checked={completionNotifications}
                 onChange={e => setCompletionNotifications(e.target.checked)}
-                label={<span>{t("teaching:tests.setQuiz.completionEmail")}</span>}
+                label={<span>{t("sci:tests.setQuiz.completionEmail")}</span>}
             />
         </FormGroup>}
 

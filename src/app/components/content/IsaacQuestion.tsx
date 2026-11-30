@@ -108,7 +108,7 @@ export const IsaacQuestion = ({doc}: {doc: ApiTypes.QuestionDTO}) => {
 
     const tooManySigFigsFeedback = <p className="fs-5">
         <Trans
-            i18nKey="questions:questions.validation.tooManySigFigs"
+            i18nKey="sci:questions.validation.tooManySigFigs"
             components={{
                 b: <b />,
                 strong: <strong />,
@@ -119,7 +119,7 @@ export const IsaacQuestion = ({doc}: {doc: ApiTypes.QuestionDTO}) => {
 
     const tooFewSigFigsFeedback = <p className="fs-5">
         <Trans
-            i18nKey="questions:questions.validation.tooFewSigFigs"
+            i18nKey="sci:questions.validation.tooFewSigFigs"
             components={{
                 b: <b />,
                 strong: <strong />,
@@ -248,8 +248,8 @@ export const IsaacQuestion = ({doc}: {doc: ApiTypes.QuestionDTO}) => {
                 >
                     <div className={classNames("pb-1", siteSpecific("response-heading", "h1"))} tabIndex={-1} ref={feedbackRef}>
                         {correct ? t("questions:questions.feedback.correct") :
-                            tooManySigFigsError ? t("questions:questions.feedback.tooManySigFigs") :
-                                tooFewSigFigsError ? t("questions:questions.feedback.tooFewSigFigs") :
+                            tooManySigFigsError ? t("sci:questions.feedback.tooManySigFigs") :
+                                tooFewSigFigsError ? t("sci:questions.feedback.tooFewSigFigs") :
                                     almost ? t("questions:questions.feedback.partlyCorrect") :
                                         t("common:status.incorrect")
                         }

@@ -40,7 +40,7 @@ export const StatusDisplay = (props: StatusDisplayProps) => {
         case CompletionState.IN_PROGRESS:
             return <span {...rest} className={classNames("d-flex gap-2 status-tag align-items-center", className)}>
                 <i className="icon icon-raw icon-in-progress" />
-                {showText && t("common:status.inProgress")}
+                {showText && t("sci:status.inProgress")}
             </span>;
         case CompletionState.ALL_CORRECT:
             return <span {...rest} className={classNames("d-flex gap-2 status-tag align-items-center", className)}>
@@ -299,7 +299,7 @@ export const AbstractListViewItem = ({title, icon, subject, subtitle, breadcrumb
                             className={classNames("alvi-bookmark", {"saved": isBookmarked(contentId)})} 
                             onClick={() => bookmarkItem(contentId)}
                             type="button"
-                            aria-label={isBookmarked(contentId) ? t("common:button.removeBookmark") : t("common:button.addBookmark")}
+                            aria-label={isBookmarked(contentId) ? t("sci:button.removeBookmark") : t("sci:button.addBookmark")}
                         /> 
                     </div>
                     }

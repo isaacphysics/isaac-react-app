@@ -154,7 +154,7 @@ export const TutorRequest = () => {
                                         </Col>
                                         {isPhy && <Col size={12} md={6}>
                                             <FormGroup className="form-group">
-                                                <Label htmlFor="subject-input">{t("common:label.subjects")}</Label>
+                                                <Label htmlFor="subject-input">{t("sci:label.subjects")}</Label>
                                                 <StyledSelect
                                                     inputId="subject-input"
                                                     placeholder={t("common:label.all")}

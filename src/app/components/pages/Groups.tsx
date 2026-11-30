@@ -663,7 +663,7 @@ export const Groups = ({user}: {user: RegisteredUserDTO}) => {
                 :
                 <div className={"mb-7"}>
                     <p className={"mw-50"}>
-                        <Trans i18nKey="teaching:groups.page.emptyState" components={{ br: <br /> }} values={{ siteTitle: SITE_TITLE_SHORT }} />
+                        <Trans i18nKey="ada:groups.page.emptyState" components={{ br: <br /> }} values={{ siteTitle: SITE_TITLE_SHORT }} />
                     </p>
                     <Button onClick={() => void dispatch(showCreateGroupModal({user}))}>
                         {t("common:button.createGroup")}

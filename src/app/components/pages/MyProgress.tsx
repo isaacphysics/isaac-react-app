@@ -235,7 +235,7 @@ const QuestionAndSkillsAttemptsOverTime = ({viewingOwnData, user, userIdOfIntere
     const { t } = useTranslation();
     return <Card className="mt-4 attempts-min-height">
         <CardBody className='h-100 d-flex flex-column'>
-            <h2 className="h4">{t("teaching:progress.attemptsOverTime")}</h2>
+            <h2 className="h4">{t("sci:progress.attemptsOverTime")}</h2>
             <div className='flex-grow-1 d-flex flex-column'>
                 <Tabs style="tabs" tabContentClass='mt-4' renderHiddenTabs={false}>
                     {{
@@ -263,16 +263,16 @@ const SkillsAttemptsOverTime = ({ viewingOwnData, user, userIdOfInterest }: User
         <Col md={9} className="d-flex align-items-center order-1 order-md-0 graph-min-height">
             <ShowLoadingQuery 
                 query={query}
-                defaultErrorTitle={t("teaching:progress.skillsAttemptsError")}
+                defaultErrorTitle={t("sci:progress.skillsAttemptsError")}
                 thenRender={(data) => {
                     return <ActivityGraph
                         id="skills-attempts"
                         answeredQuestionsByDate={data ? data.mental_maths_overall : {}} 
-                        caption={t("common:label.mentalMaths")} 
+                        caption={t("sci:label.mentalMaths")} 
                         emptyText={<span>
                             <br/>
                             <Trans
-                                i18nKey="teaching:progress.mentalMathsEmptyState"
+                                i18nKey="sci:progress.mentalMathsEmptyState"
                                 components={{
                                     mentalMathsLink: <TransAnchor href='/pages/app_page_mental_maths_overall' target='blank' />,
                                 }}
@@ -285,11 +285,11 @@ const SkillsAttemptsOverTime = ({ viewingOwnData, user, userIdOfInterest }: User
         </Col>
         <Col md={3} id="legend" className={above['md'](deviceSize) ? "border-start" : ""}>
             <div className='mb-md-2'>
-                <strong>{t("common:label.subjects")}</strong> 
+                <strong>{t("sci:label.subjects")}</strong> 
                 <i className="icon icon-chevron-right icon-inline icon-color-black" />
-                <strong>{t("common:label.maths")}</strong>
+                <strong>{t("sci:label.maths")}</strong>
             </div>
-            <div className='legend-item'>{t("common:label.mentalMaths")}</div>
+            <div className='legend-item'>{t("sci:label.mentalMaths")}</div>
         </Col>
     </Row>;
 };

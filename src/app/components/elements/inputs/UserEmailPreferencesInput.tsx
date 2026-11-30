@@ -29,8 +29,8 @@ export const UserEmailPreferencesInput = ({emailPreferences, setEmailPreferences
                 <thead>
                     <tr>
                         <th>{t("common:label.emailType")}</th>
-                        <th className="d-none d-sm-table-cell">{t("account:account.emailPreferences.descriptionHeader")}</th>
-                        <th className="text-center">{t("account:account.emailPreferences.preferenceHeader")}</th>
+                        <th className="d-none d-sm-table-cell">{t("sci:account.emailPreferences.descriptionHeader")}</th>
+                        <th className="text-center">{t("sci:account.emailPreferences.preferenceHeader")}</th>
                     </tr>
                 </thead>
                 <tbody>
@@ -48,7 +48,7 @@ export const UserEmailPreferencesInput = ({emailPreferences, setEmailPreferences
                         </td>
                     </tr>
                     <tr>
-                        <td className="form-required">{t("common:title.news")}</td>
+                        <td className="form-required">{t("sci:title.news")}</td>
                         <td className="d-none d-sm-table-cell">
                             {isaacEmailPreferenceDescriptions.news}
                         </td>
@@ -89,7 +89,7 @@ export const UserEmailPreferencesInput = ({emailPreferences, setEmailPreferences
             </WithLinkableSetting>
 
             <WithLinkableSetting className={"email-preference"} id={"news-preference"}>
-                <h5>{t("account:account.emailPreferences.tipsLabel")}</h5>
+                <h5>{t("ada:account.emailPreferences.tipsLabel")}</h5>
                 <span className="d-block mb-4">{isaacEmailPreferenceDescriptions.news}</span>
                 
                 <TrueFalseRadioInput

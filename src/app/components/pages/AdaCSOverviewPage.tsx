@@ -13,7 +13,7 @@ export const AdaCSOverviewPage = () => {
     const { t } = useTranslation();
     return <Container data-bs-theme={undefined} className="ada-overview-page">
         <TitleAndBreadcrumb
-            currentPageTitle={t("pages:csOverview.overviewTitle")}
+            currentPageTitle={t("sci:csOverview.overviewTitle")}
             icon={{
                 type: "img",
                 subject: undefined,
@@ -25,19 +25,19 @@ export const AdaCSOverviewPage = () => {
         <div>
             <PageMetadata title={t("common:title.adaComputerScience")} />
             <p>
-                {t("pages:csOverview.description")}
+                {t("sci:csOverview.description")}
             </p>
 
             <ColumnSlice>
                 <TextBlock>
-                    <h3 className="h2">{t("pages:csOverview.students.title")}</h3>
+                    <h3 className="h2">{t("sci:csOverview.students.title")}</h3>
                     <div>
-                        {t("pages:csOverview.students.intro")}
+                        {t("sci:csOverview.students.intro")}
                         <ul>
-                            <li>{t("pages:csOverview.students.featureLearn")}</li>
-                            <li>{t("pages:csOverview.students.featurePractise")}</li>
-                            <li>{t("pages:csOverview.students.featureTrack")}</li>
-                            <li>{t("pages:csOverview.students.featureChallenges")}</li>
+                            <li>{t("sci:csOverview.students.featureLearn")}</li>
+                            <li>{t("sci:csOverview.students.featurePractise")}</li>
+                            <li>{t("sci:csOverview.students.featureTrack")}</li>
+                            <li>{t("sci:csOverview.students.featureChallenges")}</li>
                         </ul>
                     </div>
                 </TextBlock>
@@ -51,13 +51,13 @@ export const AdaCSOverviewPage = () => {
                     <img className="px-0 px-sm-3 px-md-0 px-lg-2 px-xl-4" src="/assets/cs/decor/teacher-1.png" alt=""/>
                 </ImageBlock>
                 <TextBlock>
-                    <h3 className="h2">{t("pages:csOverview.teachers.title")}</h3>
+                    <h3 className="h2">{t("sci:csOverview.teachers.title")}</h3>
                     <div>
-                        {t("pages:csOverview.teachers.intro")}
+                        {t("sci:csOverview.teachers.intro")}
                         <ul>
-                            <li>{t("pages:csOverview.teachers.featureTeach")}</li>
-                            <li>{t("pages:csOverview.teachers.featureAssignments")}</li>
-                            <li>{t("pages:csOverview.teachers.featureMarkbook")}</li>
+                            <li>{t("sci:csOverview.teachers.featureTeach")}</li>
+                            <li>{t("sci:csOverview.teachers.featureAssignments")}</li>
+                            <li>{t("sci:csOverview.teachers.featureMarkbook")}</li>
                         </ul>
                     </div>
                 </TextBlock>
@@ -71,7 +71,7 @@ export const AdaCSOverviewPage = () => {
                     affix={{affix: "icon-arrow-right", position: "suffix", type: "icon"}}
                     className="px-9 py-3 fs-6 position-relative"
                 >
-                    {t("pages:csOverview.visitButton")}
+                    {t("sci:csOverview.visitButton")}
                 </AffixButton>
             </div>
 

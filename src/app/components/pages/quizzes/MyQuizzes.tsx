@@ -292,7 +292,7 @@ const AdaQuizFilters = ({setShowCompleted, setQuizTitleFilter, setQuizCreatorFil
         <Row>
             <Col xs={6}>
                 <Label className="w-100">
-                    <span className={"text-nowrap"}>{t("teaching:tests.filters.title")}</span>
+                    <span className={"text-nowrap"}>{t("ada:tests.filters.title")}</span>
                     <Input type="text" data-testid="title-filter" onChange={(e) => setQuizTitleFilter(e.target.value)}/>
                 </Label>
             </Col>
@@ -326,12 +326,12 @@ const AdaQuizFilters = ({setShowCompleted, setQuizTitleFilter, setQuizCreatorFil
 export const DisplayModeToggle = ({displayMode, setDisplayMode}: {displayMode: "table" | "cards", setDisplayMode: React.Dispatch<React.SetStateAction<"table" | "cards">>}) => {
     const { t } = useTranslation();
     return <div className={classNames("d-flex flex-column align-items-start", {"pb-3 pe-3 col-8 col-sm-6 col-md-3": isAda})}>
-        {isAda && <span>{t("common:label.displayIn")}</span>}
+        {isAda && <span>{t("ada:label.displayIn")}</span>}
         <div className="d-flex flex-column align-items-center align-self-start w-max-content pb-3 pe-3">
             <StyledToggle
                 checked={displayMode === "cards"}
-                falseLabel={t("teaching:tests.displayMode.table")}
-                trueLabel={t("teaching:tests.displayMode.cards")}
+                falseLabel={t("ada:tests.displayMode.table")}
+                trueLabel={t("ada:tests.displayMode.cards")}
                 onChange={() => setDisplayMode(d => d === "table" ? "cards" : "table")}
             />
         </div>
@@ -341,12 +341,12 @@ export const DisplayModeToggle = ({displayMode, setDisplayMode}: {displayMode: "
 export const PastTestsToggle = ({showCompleted, setShowCompleted, setQuizStatusFilter}: {showCompleted: boolean, setShowCompleted: (show: boolean) => void, setQuizStatusFilter: React.Dispatch<React.SetStateAction<QuizStatus[]>>}) => {
     const { t } = useTranslation();
     return <div className={classNames("d-flex flex-column align-items-start w-max-content", {"pb-3": isAda})}>
-        <span>{t("teaching:tests.pastTests.label")}</span>
+        <span>{t("ada:tests.pastTests.label")}</span>
         <div className="h-100 align-content-center">
             <StyledToggle
                 checked={showCompleted}
-                falseLabel={t("teaching:tests.pastTests.hidden")}
-                trueLabel={t("teaching:tests.pastTests.shown")}
+                falseLabel={t("ada:tests.pastTests.hidden")}
+                trueLabel={t("ada:tests.pastTests.shown")}
                 onChange={() => {
                     const target = !showCompleted;
                     setShowCompleted(target);

@@ -46,7 +46,7 @@ const AssignmentDetails = ({ assignment, multipleAssignments }: { assignment: As
     return <>
         {multipleAssignments && <div className="section-divider"/>}
         <div><Trans
-            i18nKey="teaching:gameboard.assignment.assignedTo"
+            i18nKey="sci:gameboard.assignment.assignedTo"
             components={{
                 emphasis: <b />,
                 emphasis2: <b />,
@@ -54,14 +54,14 @@ const AssignmentDetails = ({ assignment, multipleAssignments }: { assignment: As
             values={{ groupName, assigner }}
         /></div>
         {startDate && <div><Trans
-            i18nKey="teaching:gameboard.assignment.setLabel"
+            i18nKey="sci:gameboard.assignment.setLabel"
             components={{
                 b: <b />,
             }}
             values={{ setDate: getFriendlyDaysUntil(startDate) }}
         /></div>}
         {dueDate && <div><Trans
-            i18nKey="teaching:gameboard.assignment.dueLabel"
+            i18nKey="sci:gameboard.assignment.dueLabel"
             components={{
                 b: <b />,
             }}

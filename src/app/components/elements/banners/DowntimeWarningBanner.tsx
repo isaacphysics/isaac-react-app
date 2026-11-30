@@ -10,7 +10,7 @@ const DowntimeWarningBannerBody = () => {
     const { t } = useTranslation();
     return <Row className="align-items-center">
         <Col xs={12}>
-            {t("common:banners.downtime.message", { siteTitle: SITE_TITLE })}
+            {t("ada:banners.downtime.message", { siteTitle: SITE_TITLE })}
         </Col>
     </Row>;
 };
@@ -21,7 +21,7 @@ export const DowntimeWarningBanner = () => {
         theme={siteSpecific("danger", "warning")}
         dismissText={<>
             <Trans
-                i18nKey="common:banners.downtime.dismissButton"
+                i18nKey="ada:banners.downtime.dismissButton"
                 components={{
                     screenReaderText: <span className="visually-hidden" />,
                 }}

@@ -326,7 +326,7 @@ const ContentNavProfile = ({toggleMenu}: {toggleMenu: () => void}) => {
                                 {workCounts.assignments > 0 && <Badge className="rounded-pill ms-2 h-max-content">{workCounts.assignments > 99 ? "99+" : workCounts.assignments}</Badge>}
                             </NavigationItemClose>
                             <NavigationItemClose href="/tests" className="d-flex align-items-center">
-                                {t("common:title.myTests")}
+                                {t("sci:title.myTests")}
                                 {workCounts.tests > 0 && <Badge className="rounded-pill ms-2 h-max-content">{workCounts.tests > 99 ? "99+" : workCounts.tests}</Badge>}
                             </NavigationItemClose>
                             <NavigationItemClose href="/progress">

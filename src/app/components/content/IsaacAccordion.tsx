@@ -43,11 +43,11 @@ const StageInsert = ({stage}: {stage: string}) => {
     return <>
         <div className="section-divider mt-4 mb-3"/>
         <div className="h4">{isAdditional 
-            ? t("common:accordion.additionalStagesTitle") 
+            ? t("sci:accordion.additionalStagesTitle") 
             : stageLabelMap[stage as keyof typeof stageLabelMap]
         }</div>
         {isAdditional && <p className="small text-muted">
-            {t("common:accordion.additionalStagesDescription")}
+            {t("sci:accordion.additionalStagesDescription")}
         </p>}
     </>;
 };

@@ -29,8 +29,8 @@ export const TeachingOrders = () => {
     const [fragmentId, setFragmentId] = useState<string>("");
 
     const metaDescription = (stageTab === TEACHING_ORDER_STAGE.CORE_Y1 || stageTab === TEACHING_ORDER_STAGE.CORE_Y2)
-        ? t("pages:teachingOrders.metaDescription.core")
-        : t("pages:teachingOrders.metaDescription.advanced");
+        ? t("ada:teachingOrders.metaDescription.core")
+        : t("ada:teachingOrders.metaDescription.advanced");
 
     const tabTitlesToContent: {[title: string]: ReactElement} = {};
     for (const stageName of Object.values(TEACHING_ORDER_STAGE)) {

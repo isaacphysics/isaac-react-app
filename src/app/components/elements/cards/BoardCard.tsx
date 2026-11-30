@@ -111,11 +111,11 @@ const AdaCircle = ({hexagonId, percentageDisplayed, assignees, toggleAssignModal
                     {isDefined(assignees)
                         ? <span className={assignees.length >= 100 ? "font-size-1" : "font-size-1-25"}>{assignees.length}</span>
                         : <Spinner size="sm" />
-                    }<br/><small>{t("teaching:gameboard.assignments.groupCount", { count: assignees.length })}</small>
+                    }<br/><small>{t("ada:gameboard.assignments.groupCount", { count: assignees.length })}</small>
                     {isDefined(assignees) &&
                         <UncontrolledTooltip placement={"top"} target={"#" + hexagonId}>{assignees.length === 0 ?
-                            t("teaching:gameboard.assignments.noGroupsQuizAssigned")
-                            : (t("teaching:gameboard.assignments.assignedTo", { groupNames: assignees.map(g => g.groupName).join(", ") }))}
+                            t("ada:gameboard.assignments.noGroupsQuizAssigned")
+                            : (t("ada:gameboard.assignments.assignedTo", { groupNames: assignees.map(g => g.groupName).join(", ") }))}
                         </UncontrolledTooltip>
                     }
                 </div>
@@ -205,7 +205,7 @@ export const BoardCard = ({user, board, boardView, displayAssignmentInfo, setSel
                 <td colSpan={siteSpecific(1, isSetAssignments ? 2 : 4)} className="align-middle">
                     <a href={boardLink} className={isAda ? "fw--semi-bold" : ""}>{board.title}</a>
                     {isPhy && <span className="text-muted"><br/><Trans
-                        i18nKey="teaching:gameboard.card.createdBy"
+                        i18nKey="sci:gameboard.card.createdBy"
                         components={{
                             owner: <span data-testid={"owner"} />,
                         }}
@@ -239,7 +239,7 @@ export const BoardCard = ({user, board, boardView, displayAssignmentInfo, setSel
                     <td colSpan={siteSpecific(1, isSetAssignments ? 2 : 4)} className="align-middle">
                         <a href={boardLink} className={isAda ? "fw--semi-bold" : ""}>{board.title}</a>
                         {isPhy && <span className="text-muted"><br/><Trans
-                            i18nKey="teaching:gameboard.card.createdBy"
+                            i18nKey="sci:gameboard.card.createdBy"
                             components={{
                                 owner: <span data-testid={"owner"} />,
                             }}
@@ -303,7 +303,7 @@ export const BoardCard = ({user, board, boardView, displayAssignmentInfo, setSel
                     <Col>
                         {isDefined(board.creationDate) && <p className="mb-0" data-testid={"created-date"}>
                             <Trans
-                                i18nKey="teaching:gameboard.card.createdDate"
+                                i18nKey="sci:gameboard.card.createdDate"
                                 components={{
                                     strong: <strong />,
                                 }}
@@ -312,7 +312,7 @@ export const BoardCard = ({user, board, boardView, displayAssignmentInfo, setSel
                         </p>}
                         {isDefined(board.lastVisited) && <p className="mb-0" data-testid={"last-visited"}>
                             <Trans
-                                i18nKey="teaching:gameboard.card.lastVisited"
+                                i18nKey="sci:gameboard.card.lastVisited"
                                 components={{
                                     strong: <strong />,
                                 }}
@@ -329,9 +329,9 @@ export const BoardCard = ({user, board, boardView, displayAssignmentInfo, setSel
                     <Row className={"mb-2"}>
                         <Col xs={8} sm={7} md={8}>
                             <Link className={"d-inline-block w-100 h4"} to={boardLink}>{board.title}</Link>
-                            <span data-testid={"owner"}><b>{t("teaching:gameboard.card.byLabel")}</b>: {formatBoardOwner(user, board)}</span><br/>
+                            <span data-testid={"owner"}><b>{t("ada:gameboard.card.byLabel")}</b>: {formatBoardOwner(user, board)}</span><br/>
                             <span data-testid={"created-date"}><b>{t("common:label.created")}</b>: {formatDate(board.creationDate)}</span><br/>
-                            <span data-testid={"last-visited"}><b>{t("teaching:gameboard.card.lastVisitedLabel")}</b>: {formatDate(board.lastVisited)}</span><br/>
+                            <span data-testid={"last-visited"}><b>{t("ada:gameboard.card.lastVisitedLabel")}</b>: {formatDate(board.lastVisited)}</span><br/>
                         </Col>
                         {isSetAssignments ? (
                             <Col>
@@ -365,7 +365,7 @@ export const BoardCard = ({user, board, boardView, displayAssignmentInfo, setSel
                                 </Col>
                         )}
                         <Col className="pt-3">
-                            <b>{t("teaching:gameboard.card.stagesDifficulties")}</b>:
+                            <b>{t("ada:gameboard.card.stagesDifficulties")}</b>:
                             <br/> 
                             <p>
                                 {boardStagesAndDifficulties.map(([stage,difficulties], _) =>

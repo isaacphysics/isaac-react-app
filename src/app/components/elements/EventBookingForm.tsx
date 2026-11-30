@@ -154,7 +154,7 @@ export const EventBookingForm = ({event, targetUser, additionalInformation, upda
                         {event.isStudentOnly && <div className="text-muted">{studentOnlyEventMessage(event.id)}</div>}
                         {isAda && (event.isATeacherEvent || additionalInformation.yearGroup == 'TEACHER') && <div className="mt-2 text-end">
                             <Trans
-                                i18nKey="events:events.booking.upgradeLink"
+                                i18nKey="ada:events.booking.upgradeLink"
                                 components={{
                                     teacherAccountLink: <TransAnchor href="/pages/teacher_accounts" target="_blank" />,
                                 }}

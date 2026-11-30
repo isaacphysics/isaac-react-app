@@ -59,7 +59,7 @@ export const GlossarySidebar = (props: GlossarySidebarProps) => {
             <div className="section-divider"/>
 
             {!pageContext?.subject && <>
-                <h3 className="h5">{t("questions:glossary.sidebar.selectSubjectTitle")}</h3>
+                <h3 className="h5">{t("sci:glossary.sidebar.selectSubjectTitle")}</h3>
                 <ul>
                     {subjects.map(subject => <li key={subject.id}>
                         <StyledTabPicker checkboxTitle={subject.title} data-bs-theme={subject.id}
@@ -72,7 +72,7 @@ export const GlossarySidebar = (props: GlossarySidebarProps) => {
             {!pageContext?.subject && !pageContext?.stage?.length && <div className="section-divider"/>}
 
             {!pageContext?.stage?.length && <>
-                <h3 className="mt-4 h5">{t("common:label.selectStage")}</h3>
+                <h3 className="mt-4 h5">{t("sci:label.selectStage")}</h3>
                 <ul>
                     <li>
                         <StyledTabPicker checkboxTitle={t("common:label.all")} data-bs-theme={filterSubject?.id}
@@ -88,7 +88,7 @@ export const GlossarySidebar = (props: GlossarySidebarProps) => {
             </>}
 
             {isFullyDefinedContext(pageContext) && isSingleStageContext(pageContext) && <>
-                <h3 className="h5">{t("questions:glossary.sidebar.switchStageTitle")}</h3>
+                <h3 className="h5">{t("sci:glossary.sidebar.switchStageTitle")}</h3>
                 <ul>
                     {PHY_NAV_SUBJECTS[pageContext.subject].map((stage, index) =>
                         <li key={index}>

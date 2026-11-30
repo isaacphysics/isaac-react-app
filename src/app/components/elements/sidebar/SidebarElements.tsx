@@ -25,12 +25,12 @@ export const KeyItem = (props: React.HTMLAttributes<HTMLSpanElement> & {icon: st
 export const CompletionKey = () => {
     const { t } = useTranslation();
     return <div className="d-flex flex-column sidebar-key">
-        {t("questions:sidebar.completionKey.title")}
+        {t("sci:sidebar.completionKey.title")}
         <ul>
             <KeyItem icon="not-started" text={t("common:status.notStarted")}/>
-            <KeyItem icon="in-progress" text={t("common:status.inProgress")}/>
-            <KeyItem icon="attempted" text={t("common:status.allAttemptedWithErrors")}/>
-            <KeyItem icon="correct" text={t("questions:sidebar.completionKey.allCorrect")}/>
+            <KeyItem icon="in-progress" text={t("sci:status.inProgress")}/>
+            <KeyItem icon="attempted" text={t("sci:status.allAttemptedWithErrors")}/>
+            <KeyItem icon="correct" text={t("sci:sidebar.completionKey.allCorrect")}/>
         </ul>
     </div>;
 };
@@ -226,7 +226,7 @@ export const BackToBookButton = (props: BackToBookButtonProps) => {
             type: "icon",
             affixClassName: "icon-inline me-2"
         }}>
-        {t("questions:sidebar.backToBook.button")}
+        {t("sci:sidebar.backToBook.button")}
         <Spacer />
     </AffixButton>;
 };

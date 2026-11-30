@@ -43,7 +43,7 @@ export const SubjectInterestTableInput = (props: SubjectInterestTableInputProps<
                     <td><SubjectInterestInput stateObject={stateObject} propertyName={"CHEMISTRY_UNI"} setStateFunction={setStateFunction}/></td>
                 </tr>
                 <tr>
-                    <th scope="row">{t("common:label.maths")}</th>
+                    <th scope="row">{t("sci:label.maths")}</th>
                     <td><SubjectInterestInput stateObject={stateObject} propertyName={"MATHS_GCSE"} setStateFunction={setStateFunction}/></td>
                     <td><SubjectInterestInput stateObject={stateObject} propertyName={"MATHS_ALEVEL"} setStateFunction={setStateFunction}/></td>
                     <td><SubjectInterestInput stateObject={stateObject} propertyName={"MATHS_UNI"} setStateFunction={setStateFunction}/></td>

@@ -73,7 +73,7 @@ const CSTable = (props: GameboardsTableProps) => {
                 />
             </UncontrolledTooltip>
         </th>
-        {isAda && <th>{t("common:table.creator")}</th>}
+        {isAda && <th>{t("ada:table.creator")}</th>}
         <SortItemHeader<AssignmentBoardOrder> defaultOrder={AssignmentBoardOrder.created} reverseOrder={AssignmentBoardOrder["-created"]} currentOrder={boardOrder} setOrder={setBoardOrder}>
             {t("common:label.created")}
         </SortItemHeader>
@@ -90,11 +90,11 @@ const CSTable = (props: GameboardsTableProps) => {
                 </th>
             </>,
             <>
-                <th>{t("common:table.share")}</th>
+                <th>{t("ada:table.share")}</th>
                 <th>
                     {selectedBoards.length
                         ? <Button size={"sm"} color={"link"} onClick={confirmDeleteMultipleBoards}>
-                            {t("teaching:gameboard.table.unsaveCountButton", { selectedCount: selectedBoards.length })}
+                            {t("ada:gameboard.table.unsaveCountButton", { selectedCount: selectedBoards.length })}
                         </Button>
                         : "Unsave"
                     }

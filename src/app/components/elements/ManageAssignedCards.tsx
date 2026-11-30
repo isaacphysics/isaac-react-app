@@ -33,7 +33,7 @@ export const ManageAssignmentCard = ({assignment}: {assignment: AssignmentDTO}) 
                 {isDefined(assignment.groupName) &&
                     <p className="mb-0" data-testid={"gameboard-assigned-group"}>
                         <Trans
-                            i18nKey="teaching:assignments.manage.setGroup"
+                            i18nKey="sci:assignments.manage.setGroup"
                             components={{
                                 strong: <strong />,
                             }}
@@ -54,7 +54,7 @@ export const ManageAssignmentCard = ({assignment}: {assignment: AssignmentDTO}) 
                 }
                 {isDefined(assignment.dueDate) && isDefined(assignment.gameboard) && <p className="mb-0">
                     <Trans
-                        i18nKey="common:label.dueDate"
+                        i18nKey="sci:label.dueDate"
                         components={{
                             strong: <strong />,
                         }}
@@ -104,7 +104,7 @@ export const ManageTestCard = ({quizAssignment}: {quizAssignment: QuizAssignment
                 }
                 {isDefined(quizAssignment?.dueDate) && <p className="mb-0">
                     <Trans
-                        i18nKey="common:label.dueDate"
+                        i18nKey="sci:label.dueDate"
                         components={{
                             strong: <strong />,
                         }}

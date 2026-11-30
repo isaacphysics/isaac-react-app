@@ -10,9 +10,9 @@ export const AnvilAppsListingSidebar = (props: ContentSidebarProps) => {
     const { t } = useTranslation();
     const navigate = useNavigate();
     const context = useAppSelector(selectors.pageContext.context);
-    return <ContentSidebar buttonTitle={t("pages:tools.listing.seeAllButton")} {...props}>
+    return <ContentSidebar buttonTitle={t("sci:tools.listing.seeAllButton")} {...props}>
         <div className="section-divider"/>
-        <h3 className="h5">{t("common:label.selectStage")}</h3>
+        <h3 className="h5">{t("sci:label.selectStage")}</h3>
         <ul>
             {isFullyDefinedContext(context) && Object.keys(VALID_APPS_CONTEXTS[context.subject] ?? {}).map((stage, index) => <li key={index}>
                 <StyledTabPicker

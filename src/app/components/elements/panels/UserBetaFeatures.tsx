@@ -52,12 +52,12 @@ export const UserBetaFeatures = ({ displaySettings, setDisplaySettings, consentS
                     onChange={e => {
                         setDisplaySettings((oldDs) => ({...oldDs, CHEM_TEXT_ENTRY: e.target.checked}));
                     }}
-                    label={<p><b>{t("account:account.betaFeatures.chemEntryLabel")}</b></p>}
+                    label={<p><b>{t("sci:account.betaFeatures.chemEntryLabel")}</b></p>}
                     id={"show-chem-text-entry-checkbox"}
                     removeVerticalOffset
                     aria-describedby="chem-text-entry-helptext"
                 />
-                <p id="chem-text-entry-helptext"><Trans i18nKey="account:account.betaFeatures.chemEntryHelp" components={{ guidanceLink: <Link to="/pages/chemistry_text_entry" target="_blank" /> }} /></p>
+                <p id="chem-text-entry-helptext"><Trans i18nKey="sci:account.betaFeatures.chemEntryHelp" components={{ guidanceLink: <Link to="/pages/chemistry_text_entry" target="_blank" /> }} /></p>
             </WithLinkableSetting>}
 
             {/* Enabled for staff on Isaac so they can test questions, but not being pursued further for now (these questions should not be published) */}

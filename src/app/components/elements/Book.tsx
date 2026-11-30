@@ -58,12 +58,12 @@ export const Book = () => {
     >
         <ShowLoadingQuery
             query={bookIndexPageQuery}
-            defaultErrorTitle={t("pages:books.index.loadError")}
+            defaultErrorTitle={t("sci:books.index.loadError")}
             thenRender={(definedBookIndexPage) => {
                 return pageId
                     ? <ShowLoadingQuery
                         query={bookDetailPageQuery}
-                        defaultErrorTitle={t("pages:books.detail.loadError")}
+                        defaultErrorTitle={t("sci:books.detail.loadError")}
                         maintainOnRefetch
                         thenRender={(bookDetailPage) => {
                             return <WithFigureNumbering doc={bookDetailPage}>

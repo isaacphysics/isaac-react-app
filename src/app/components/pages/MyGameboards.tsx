@@ -47,7 +47,7 @@ const GameboardsDisplaySettings = ({boardView, switchViewAndClearSelected, board
     return <Row>
         <Col xs={6} md={3}>
             <Label className="w-100">
-                {t("common:label.displayIn")} <Input type="select" data-testid={"display-select"} value={boardView} onChange={switchViewAndClearSelected}>
+                {t("ada:label.displayIn")} <Input type="select" data-testid={"display-select"} value={boardView} onChange={switchViewAndClearSelected}>
                     {Object.values(BoardViews).map(view => <option key={view} value={view}>{view}</option>)}
                 </Input>
             </Label>
@@ -94,13 +94,13 @@ export const GameboardsFilters = ({boardCreator, setBoardCreator, boardCompletio
         <Row className={classNames("my-gameboards-filters", {"shown": showFilters})}>
             <Col xs={12} lg={7}>
                 <Label className="w-100">
-                    <span className={"text-nowrap"}>{t("teaching:gameboards.filters.name")}</span>
+                    <span className={"text-nowrap"}>{t("ada:gameboards.filters.name")}</span>
                     <Input type="text" data-testid="title-filter" onChange={(e) => setBoardTitleFilter(e.target.value)} />
                 </Label>
             </Col>
             <Col xs={6} lg={2}>
                 <Label className="w-100">
-                    <span className={"text-nowrap"}>{t("common:label.filterByCreator")}</span>
+                    <span className={"text-nowrap"}>{t("ada:label.filterByCreator")}</span>
                     <Input type="select" value={boardCreator} onChange={e => setBoardCreator(e.target.value as BoardCreators)}>
                         {Object.values(BoardCreators).map(creator => <option key={creator} value={creator}>{creator}</option>)}
                     </Input>
@@ -108,7 +108,7 @@ export const GameboardsFilters = ({boardCreator, setBoardCreator, boardCompletio
             </Col>
             <Col xs={6} lg={3}>
                 <Label className="w-100">
-                    <span className={"text-nowrap"}>{t("teaching:gameboards.filters.status")}</span>
+                    <span className={"text-nowrap"}>{t("ada:gameboards.filters.status")}</span>
                     <Input type="select" value={boardCompletion} onChange={e => setBoardCompletion(e.target.value as BoardCompletions)}>
                         {Object.values(BoardCompletions).map(completion => <option key={completion} value={completion}>{completion}</option>)}
                     </Input>

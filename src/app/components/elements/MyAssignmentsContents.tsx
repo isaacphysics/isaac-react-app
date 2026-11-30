@@ -43,7 +43,7 @@ const PhyAssignmentCard = ({assignment}: {assignment: AssignmentDTO}) => {
                 {isDefined(assignmentStartDate) && 
                     <p className="mb-0" data-testid={"gameboard-assigned"}>
                         <Trans
-                            i18nKey="teaching:assignments.card.assigned"
+                            i18nKey="sci:assignments.card.assigned"
                             components={{
                                 strong: <strong />,
                             }}
@@ -52,9 +52,9 @@ const PhyAssignmentCard = ({assignment}: {assignment: AssignmentDTO}) => {
                     </p>
                 }
                 {isDefined(assignment.dueDate) && isDefined(assignment.gameboard) && isOverdue(assignment) && assignment.gameboard.percentageAttempted !== 100
-                    ? <p className="mb-0"><strong className="overdue">{t("common:status.overdue")}</strong> <span className="small text-muted">{t("teaching:assignments.card.dueDate", { dueDate: formatDate(assignment.dueDate) })}</span></p>
+                    ? <p className="mb-0"><strong className="overdue">{t("common:status.overdue")}</strong> <span className="small text-muted">{t("sci:assignments.card.dueDate", { dueDate: formatDate(assignment.dueDate) })}</span></p>
                     : <>{assignment.dueDate && <p className="mb-0"><Trans
-                        i18nKey="common:label.dueDate"
+                        i18nKey="sci:label.dueDate"
                         components={{
                             strong: <strong />,
                         }}
@@ -84,9 +84,9 @@ const CSAssignmentCard = ({assignment}: {assignment: AssignmentDTO}) => {
             <div className="h4"><Link to={`${PATHS.GAMEBOARD}#${assignment.gameboardId}`}>
                 {isDefined(assignment.gameboard) && assignment.gameboard.title}
             </Link></div>
-            {isDefined(assignmentStartDate) && <p className="mb-0" data-testid={"gameboard-assigned"}><strong>{t("teaching:assignments.card.assignedLabel")}</strong> {formatDate(assignmentStartDate)}</p>}
+            {isDefined(assignmentStartDate) && <p className="mb-0" data-testid={"gameboard-assigned"}><strong>{t("ada:assignments.card.assignedLabel")}</strong> {formatDate(assignmentStartDate)}</p>}
             {isDefined(assignment.dueDate) && isDefined(assignment.gameboard) && isOverdue(assignment) && assignment.gameboard.percentageAttempted !== 100
-                ? <p className="mb-0"><strong className="overdue">{t("teaching:assignments.card.overdueLabel")}</strong> {formatDate(assignment.dueDate)}</p>
+                ? <p className="mb-0"><strong className="overdue">{t("ada:assignments.card.overdueLabel")}</strong> {formatDate(assignment.dueDate)}</p>
                 : <>{assignment.dueDate && <p className="mb-0"><strong>{t("common:label.due")}</strong> {formatDate(assignment.dueDate)}</p>}</>
             }
             {isDefined(assignment.groupName) && <p className="mb-0"><strong>{t("teaching:assignments.card.groupLabel")}</strong> {assignment.groupName}</p>}
