@@ -21,6 +21,7 @@ const IsaacClozeQuestion = lazy(() => import("../components/content/IsaacClozeQu
 const IsaacDragAndDropQuestion = lazy(() => import("../components/content/IsaacDragAndDropQuestion"));
 const IsaacCoordinateQuestion = lazy(() => import("../components/content/IsaacCoordinateQuestion"));
 const IsaacInlineRegion = lazy(() => import("../components/content/IsaacInlineRegion"));
+const IsaacCompletionQuestion = lazy(() => import("../components/content/IsaacCompletionQuestion"));
 
 export const HUMAN_QUESTION_TYPES: {[key: string]: string} = {
     "isaacMultiChoiceQuestion": "Multiple choice",
@@ -59,6 +60,7 @@ export const QUESTION_TYPES: {[key: string]: React.LazyExoticComponent<({doc, qu
     "isaacDndQuestion": IsaacDragAndDropQuestion,
     "isaacCoordinateQuestion": IsaacCoordinateQuestion,
     "isaacInlineRegion": IsaacInlineRegion, // This exists in the question types list to wrap the inline questions into a single answerable component
+    "isaacCompletionQuestion": IsaacCompletionQuestion,
     "default": IsaacMultiChoiceQuestion
 };
 

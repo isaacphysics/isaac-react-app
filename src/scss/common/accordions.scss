@@ -49,6 +49,16 @@
   font-weight: 700;
 }
 
+// Gated progression
+.isaac-accordion .accordion-completion-control {
+  border-top: 1px solid var(--bs-border-color);
+
+  .styled-checkbox-wrapper {
+    justify-content: flex-start;
+    font-weight: 600;
+  }
+}
+
 // Nomensa accordions.scss
 .isaac-accordion {
   .accordion-header {

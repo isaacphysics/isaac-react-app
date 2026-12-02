@@ -68,6 +68,10 @@ button.accordion-header {
   .content-value h4 {
     margin-bottom: 1rem;
   }
+
+  .accordion-completion-control {
+    border-top-color: $cs-light-gray;
+  }
 }
 
 // BS accordions only, not Isaac
