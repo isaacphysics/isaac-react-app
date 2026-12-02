@@ -50,6 +50,7 @@ export const SetPasswordInput = ({
             <p className="d-block input-description">Your password must be at least {MINIMUM_PASSWORD_LENGTH} characters long.</p>
             <TogglablePasswordInput
                 id={`${idPrefix}-password-set`} name="password" type="password"
+                autoComplete="new-password"
                 data-testid={`${idPrefix}-password-set`}
                 aria-describedby="invalidPassword"
                 feedbackText={`Passwords must be at least ${MINIMUM_PASSWORD_LENGTH} characters long.`}
@@ -77,8 +78,8 @@ export const SetPasswordInput = ({
             </Label>
             <TogglablePasswordInput
                 id={`${idPrefix}-password-confirm`} name="password-confirm" type="password"
+                autoComplete="new-password"
                 data-testid={`${idPrefix}-password-confirm`}
-                disabled={!isValid}
                 onChange={(e: React.ChangeEvent<HTMLInputElement>) => {
                     setConfirmation(e.target.value);
                 }}

@@ -35,6 +35,7 @@ export const TFAInput = React.forwardRef(function TFAForm({rememberMe}: {remembe
             <Label htmlFor="verification-code">Verification Code</Label>
             <Input
                 id="verification-code" type="text" name="verification-code" placeholder="Verification code"
+                autoComplete="one-time-code"
                 innerRef={inputRef}
                 onChange={(e: React.ChangeEvent<HTMLInputElement>) =>
                     setMfaVerificationCode(e.target.value)
@@ -115,6 +116,7 @@ export const EmailPasswordInputs =({setEmail, setPassword, validEmail, validPass
             {displayLabels && <Label htmlFor="email-input">Email address</Label>}
             <Input
                 id="email-input" type="email" name="email" placeholder="Email address"
+                autoComplete="username"
                 onChange={(event: React.ChangeEvent<HTMLInputElement>) => setEmail(event.target.value)}
                 invalid={!!errorMessage || (!validEmail && (logInAttempted || passwordResetAttempted))}
                 aria-describedby="emailValidationMessage"
@@ -129,6 +131,7 @@ export const EmailPasswordInputs =({setEmail, setPassword, validEmail, validPass
             {displayLabels && <Label htmlFor="password-input">Password</Label>}
             <Input
                 id="password-input" type="password" name="password" placeholder="Password"
+                autoComplete="current-password"
                 onChange={(event: React.ChangeEvent<HTMLInputElement>) => setPassword(event.target.value)}
                 invalid={!!errorMessage || (!validPassword && (logInAttempted))}
                 aria-describedby="passwordValidationMessage"

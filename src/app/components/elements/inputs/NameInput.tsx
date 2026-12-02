@@ -20,6 +20,7 @@ export const FamilyNameInput = ({className, userToUpdate, setUserToUpdate, nameV
             id="family-name-input"
             type="text"
             name="last-name"
+            autoComplete="family-name"
             onChange={(e: ChangeEvent<HTMLInputElement>) =>
                 setUserToUpdate(Object.assign({}, userToUpdate, e.target.value ? {familyName: e.target.value} : {familyName: null}))
             }
@@ -41,6 +42,7 @@ export const GivenNameInput = ({className, userToUpdate, setUserToUpdate, nameVa
         <Input
             id="given-name-input"
             name="givenName"
+            autoComplete="given-name"
             type="text"
             onChange={(e: ChangeEvent<HTMLInputElement>) =>
                 setUserToUpdate(Object.assign({}, userToUpdate, e.target.value ? {givenName: e.target.value} : {givenName: null}))

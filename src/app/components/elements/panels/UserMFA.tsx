@@ -99,6 +99,7 @@ const UserMFA = ({userToUpdate, userAuthSettings, editingOtherUser}: UserMFAProp
                                             <Label htmlFor="setup-verification-code">Verification Code</Label>
                                             <Input
                                                 id="setup-verification-code" type="text" name="setup-verification-code"
+                                                autoComplete="one-time-code"
                                                 value={mfaVerificationCode || ""}
                                                 onChange={e => setMFAVerificationCode(e.target.value.replace(/ /g, ""))}
                                             />

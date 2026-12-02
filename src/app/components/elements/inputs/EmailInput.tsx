@@ -32,6 +32,7 @@ export const EmailInput = ({className, userToUpdate, setUserToUpdate, emailIsVal
             id="email-input"
             type="text"
             name="email"
+            autoComplete="email"
             onChange={(e: React.ChangeEvent<HTMLInputElement>) =>
                 setUserToUpdate(Object.assign({}, userToUpdate, e.target.value ? {email: e.target.value} : {email: null}))
             }

@@ -105,6 +105,7 @@ export const UserPassword = (
                             <Label htmlFor="password-current">Current password</Label>
                             <TogglablePasswordInput
                                 id="password-current" type="password" name="current-password"
+                                autoComplete="current-password"
                                 onChange={(e: React.ChangeEvent<HTMLInputElement>) =>
                                     setCurrentPassword(e.target.value)
                                 }
@@ -115,6 +116,7 @@ export const UserPassword = (
                             <TogglablePasswordInput
                                 invalid={submissionAttempted && !isNewPasswordValid}
                                 id="new-password" type="password" name="new-password"
+                                autoComplete="new-password"
                                 onChange={(e: React.ChangeEvent<HTMLInputElement>) => {
                                     setNewPassword(e.target.value);
                                     setMyUser(Object.assign({}, myUser, {password: e.target.value}));
