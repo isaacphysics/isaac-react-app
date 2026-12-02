@@ -153,6 +153,7 @@ export const Contact = () => {
                                             <FormGroup className="form-group">
                                                 <Label htmlFor="first-name-input" className="form-required">First name</Label>
                                                 <Input id="first-name-input" type="text" name="first-name"
+                                                    autoComplete="given-name"
                                                     defaultValue={user && user.loggedIn ? user.givenName : ""}
                                                     onChange={e => setFirstName(e.target.value)} required/>
                                             </FormGroup>
@@ -161,6 +162,7 @@ export const Contact = () => {
                                             <FormGroup className="form-group">
                                                 <Label htmlFor="last-name-input" className="form-required">Last name</Label>
                                                 <Input id="last-name-input" type="text" name="last-name"
+                                                    autoComplete="family-name"
                                                     defaultValue={user && user.loggedIn ? user.familyName : ""}
                                                     onChange={e => setLastName(e.target.value)} required/>
                                             </FormGroup>
@@ -172,6 +174,7 @@ export const Contact = () => {
                                                 <Label htmlFor="email-input" className="form-required">Email address</Label>
                                                 <Input invalid={messageSendAttempt && !isValidEmail} id="email-input"
                                                     type="email" name="email"
+                                                    autoComplete="email"
                                                     defaultValue={user && user.loggedIn ? user.email : ""}
                                                     onChange={e => setEmail(e.target.value)}
                                                     aria-describedby="emailValidationMessage" required/>
