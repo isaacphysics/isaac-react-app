@@ -35,11 +35,11 @@ export const UserPreferences = ({displaySettings, setDisplaySettings, editingOth
         </>}
         rightColumn={<>
             {!editingOtherUser && <section className="mb-4">
-                <h3 className="h5 mb-3">Revision mode</h3>
+                <h3 className="h4 mb-3">Revision mode</h3>
                 <b><RevisionModeInput displaySettings={displaySettings} setDisplaySettings={setDisplaySettings}/></b>
                 <p id="revision-helptext">{`This feature lets you answer questions again, even if you've answered them before. It's useful if you are reviewing a topic before a test or exam.`}</p>
             </section>}
-            <h3 className="h5">Theme</h3>
+            <h3 className="h4">Theme</h3>
             <span>Here you can select your preferred site theme.</span>
             <div className="d-flex gap-4 mt-4">
                 {Object.values(lightnessThemes).map((theme) => <ThemeSelector 
