@@ -1,1 +1,272 @@
-{}
+{
+  "events": {
+    "addUsers": {
+      "bookingExists": "",
+      "disabledMessage": "",
+      "noResults": "",
+      "roleAny": "",
+      "schoolSetNone": "",
+      "schoolSetOther": "",
+      "searchButton": "",
+      "searchEmailPlaceholder": "",
+      "searchFamilyNamePlaceholder": "",
+      "tableHeaderSchoolSet": "",
+      "title": ""
+    },
+    "admin": {
+      "title": ""
+    },
+    "adminBooking": {
+      "bookUser": {
+        "errorTitle": "",
+        "successMessage": "",
+        "successTitle": ""
+      },
+      "cancel": {
+        "errorTitle": ""
+      },
+      "cancelReservations": {
+        "errorTitle": "",
+        "successMessage": "",
+        "successTitle": ""
+      },
+      "delete": {
+        "errorTitle": ""
+      },
+      "promote": {
+        "errorTitle": ""
+      },
+      "recordAttendance": {
+        "errorTitle": ""
+      },
+      "resendEmail": {
+        "errorTitle": "",
+        "successMessage": "",
+        "successTitle": ""
+      },
+      "reserveUsers": {
+        "errorTitle": "",
+        "successMessage": "",
+        "successTitle": ""
+      }
+    },
+    "adminOverviews": {
+      "errorTitle": ""
+    },
+    "attendance": {
+      "cancelledEventNotice": "",
+      "markAbsentButton": "",
+      "markAttendedButton": "",
+      "table": {
+        "attendanceHeader": "",
+        "medicalRequirementsHeader": "",
+        "surnameFilterPlaceholder": ""
+      },
+      "title": ""
+    },
+    "availability": {
+      "requestAvailable": "",
+      "waitingListAvailable": ""
+    },
+    "book": {
+      "confirmReservation": "",
+      "joinWaitingList": "",
+      "requestPlace": ""
+    },
+    "booking": {
+      "accessibilityHelp": "",
+      "accountSection": "",
+      "cancelConfirmMessage": "Are you sure you want to cancel your booking on this event? You may not be able to re-book, especially if there is a waiting list.",
+      "detailsTitle": "",
+      "dietary": "",
+      "dietaryHelp": "",
+      "emailSent": "We have sent an email to {{email}}. Please follow the instructions in the email prior to booking.",
+      "emailVerifyOther": "WARNING: This email is not verified. The details about the event might not reach the user.",
+      "emailVerifySelf": "You must verify your email address to book on events. This is so we can send you details about the event.",
+      "emergency": "",
+      "emergencyPhone": "",
+      "formTitle": "",
+      "jobTitle": "",
+      "loginToApply": "",
+      "loginToBook": "",
+      "manageReservations": "",
+      "naOther": "",
+      "naTeacher": "",
+      "teacherReservationWarning": "Places on this event can only be reserved by teachers. Please ask your teacher to reserve a place for you. You will need to be accompanied by a teacher to the event.",
+      "teachingExperience": "",
+      "terms": "By requesting to book on this event, you are granting event organisers access to the information provided in the form above. You are also giving them permission to set you pre-event work and view your progress. You can manage access to your progress data in your <teacherConnectionsLink>account settings</teacherConnectionsLink>.<br1/>Your data will be processed in accordance with {{siteTitle}}'s <privacyPolicyLink>privacy policy</privacyPolicyLink>.<br2/>If you have unsubscribed from assignment email notifications you may miss out on pre-work set for the event. You can enable this in your <emailPreferencesLink>account settings</emailPreferencesLink>.",
+      "updateInfo": "",
+      "verifyEmailBtn": "",
+      "year10": "",
+      "year11": "",
+      "year12": "",
+      "year13": "",
+      "year9": "",
+      "yearGroup": ""
+    },
+    "bookingValidation": {
+      "emergencyContactRequiredBody": "",
+      "emergencyContactRequiredTitle": "",
+      "jobTitleRequiredBody": "",
+      "jobTitleRequiredTitle": "",
+      "schoolRequiredBody": "",
+      "schoolRequiredTitle": "",
+      "yearGroupRequiredBody": "",
+      "yearGroupRequiredTitle": ""
+    },
+    "bookings": {
+      "fetch": {
+        "errorTitle": ""
+      }
+    },
+    "bookingsTable": {
+      "accountType": "",
+      "bookingCreated": "",
+      "bookingUpdated": "",
+      "emergencyName": "",
+      "emergencyPhone": "",
+      "jobYearGroup": ""
+    },
+    "cancel": {
+      "booking": "",
+      "request": "",
+      "reservation": "",
+      "waitingList": ""
+    },
+    "date": {
+      "seriesStarts": ""
+    },
+    "details": {
+      "bookedConfirmation": "",
+      "completeRegistration": "",
+      "deadlinePassed": "",
+      "full": "",
+      "fullStudentOnly": "",
+      "pastNotice": "",
+      "reservedConfirmation": "",
+      "spacesAvailable": "",
+      "studentBadge": "",
+      "teacherBadge": ""
+    },
+    "emptyState": "",
+    "fetch": {
+      "errorTitle": ""
+    },
+    "label": {
+      "when": ""
+    },
+    "leaderRestriction": "",
+    "loadErrorTitle": "",
+    "loadMoreButton": "",
+    "manage": {
+      "addToWaitingList": "",
+      "bookingRequest": "",
+      "confirmReservation": ""
+    },
+    "manageBookings": {
+      "actions": {
+        "promote": "",
+        "resendEmail": ""
+      },
+      "confirmCancel": "",
+      "confirmDelete": "",
+      "confirmPromote": "",
+      "confirmResendEmail": "",
+      "emailDropdown": {
+        "item": ""
+      },
+      "emptyState": "",
+      "exportCsv": "",
+      "table": {
+        "medicalDietary": "",
+        "reservedById": ""
+      },
+      "title": ""
+    },
+    "modal": {
+      "applyPastDeadline": "",
+      "bookNow": ""
+    },
+    "notFound": "",
+    "overview": {
+      "title": ""
+    },
+    "page": {
+      "errorLoading": "",
+      "help": "",
+      "listHeading": "",
+      "noResults": "",
+      "showingCount": ""
+    },
+    "reservations": {
+      "additionalInfoDescription": "Add additional information about the group booking, for example contact details of other group supervisors. Please be aware that the students will remain the responsibility of the accompanying teachers. Please make sure that you have enough staff for the number of students you are bringing. We recommend at least 2 members of staff per group.",
+      "additionalInfoTitle": "",
+      "cancelButton": "",
+      "contactEmail": "",
+      "createGroupsPrompt": "",
+      "currentReservations": "",
+      "emailNotVerified": "",
+      "limitWarning": "",
+      "loadingMembers": "",
+      "noBookings": "",
+      "noGroupReservations": "",
+      "noMembers": "This group has no members. Please select another group.",
+      "otherStudents": "",
+      "reserveButton": "",
+      "reservedBy": "",
+      "reservedByYou": "",
+      "selectGroup": "",
+      "selectGroupHint": "",
+      "supervisorContactDescription": "",
+      "supervisorContactTitle": "",
+      "title": ""
+    },
+    "selectedDetails": {
+      "eventLabel": "",
+      "placesAvailableLabel": "",
+      "prepWorkDeadlineLabel": "",
+      "startDateLabel": "",
+      "statusLabel": "",
+      "title": ""
+    },
+    "selfBooking": {
+      "book": {
+        "successMessage": "",
+        "successTitle": ""
+      },
+      "cancel": {
+        "errorTitle": "",
+        "successMessage": "",
+        "successTitle": ""
+      },
+      "waitingList": {
+        "confirmedMessage": "",
+        "confirmedTitle": "",
+        "requestReceivedTitle": ""
+      }
+    },
+    "showingCount": "",
+    "status": {
+      "bookingDeadlineSoon": "",
+      "expired": "",
+      "onWaitingList": ""
+    },
+    "studentOnly": {
+      "contact": "This event is aimed at students. If you are not a student but still wish to attend, please <contactLink>contact us</contactLink>."
+    },
+    "tableAttendedHeader": "",
+    "tableConfirmedHeader": "",
+    "tableDateHeader": "",
+    "tableWaitingHeader": "",
+    "userBooking": {
+      "authorisationLabel": "",
+      "bookingTitle": "",
+      "dataWarning": "Warning, by booking a user on this event, it may eventually lead to their personal information being shared with a third party. You must therefore confirm how this booking has been authorised. The data owner is always the {{siteTitle}} user being booked on to the event.",
+      "errorMessage": "",
+      "optionEmailOwner": "",
+      "optionOther": "",
+      "optionTelephoneOwner": "",
+      "waitingListTitle": ""
+    }
+  }
+}
