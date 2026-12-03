@@ -2,6 +2,7 @@ import type { Plugin, UserConfig } from 'vite';
 import react from '@vitejs/plugin-react';
 import checker from 'vite-plugin-checker';
 import fs from 'fs/promises';
+import path from 'path';
 import { viteStaticCopy } from 'vite-plugin-static-copy';
 
 // Vite requires an index.html file at the project root. Since we have two sites and each needs its own index.html,
@@ -57,6 +58,7 @@ const renameIndexPlugin = (indexPath: string): Plugin => {
 
 interface GenerateConfigOptions {
     additionalPlugins?: Plugin[];
+    isCypressComponentTest?: boolean;
 }
 
 const generateConfigInternal = (site: "sci" | "ada", renderer = false, options: GenerateConfigOptions = {}) => (env: Record<string, any>) => {
@@ -128,6 +130,10 @@ const generateConfigInternal = (site: "sci" | "ada", renderer = false, options: 
         // TODO: this fixes e.g. inequality locally when using yarn link. does this affect anything else?
         resolve: {
             preserveSymlinks: true,
+            alias: {
+                // This site's English strings (bundled); the other site's file is never imported. See src/i18n.ts.
+                "@i18n/en-site": path.resolve(`src/app/locales/en/${site}.json`),
+            },
         },
 
         define: {
@@ -135,12 +141,13 @@ const generateConfigInternal = (site: "sci" | "ada", renderer = false, options: 
             ENV_QUIZ_FEATURE_FLAG: process.env.QUIZ_FEATURE && process.env.QUIZ_FEATURE.trim() === "true",
             EDITOR_PREVIEW: JSON.stringify(renderer),
             ISAAC_SITE: JSON.stringify(site),
+            IS_CYPRESS_COMPONENT_TEST: options.isCypressComponentTest ?? false,
         }
     } satisfies UserConfig;
 };
 
 export const generateCypressCompatibleViteConfig = (site: "sci" | "ada", renderer = false) => (env: Record<string, any>) => {
-    return generateConfigInternal(site, renderer)(env);
+    return generateConfigInternal(site, renderer, {isCypressComponentTest: true})(env);
 };
 
 export const generateViteConfig = (site: "sci" | "ada", renderer = false) => async (env: Record<string, any>) => {
