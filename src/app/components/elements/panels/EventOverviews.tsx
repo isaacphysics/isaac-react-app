@@ -43,7 +43,7 @@ export const EventOverviews = ({setSelectedEventId, user}: {user: PotentialUser;
         }
     }, [total]);
 
-    return <Accordion trustedTitle={t("events:events.overview.title")} index={0} startOpen>
+    return <Accordion trustedTitle={t("events:events.overview.title")} index={0} disableIndexDisplay startOpen>
         {isEventLeader(user) && <div className="bg-grey p-2 mb-4 text-center">
             {t("events:events.leaderRestriction")}
         </div>}

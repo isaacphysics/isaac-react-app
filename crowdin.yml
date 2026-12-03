@@ -1,5 +1,8 @@
 files:
   - source: /src/app/locales/en/*.json
     translation: /src/app/locales/%locale%/%file_name%.%file_extension%
+    type: i18next_json
     ignore:
       - /src/app/locales/en/sci.json
+export_languages:
+  - cy

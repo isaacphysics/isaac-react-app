@@ -95,7 +95,7 @@ jobs:
             const pulls = await github.rest.pulls.list({
               owner: owner,
               repo: repo,
-              head: "${{ env.UPDATE_BRANCH_NAME }}",
+              head: `${owner}:${{ env.UPDATE_BRANCH_NAME }}`,
               base: "${{ env.TARGET_REF }}",
               state: 'open',
             });

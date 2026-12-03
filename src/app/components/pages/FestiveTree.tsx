@@ -199,6 +199,7 @@ export const FestiveTree = () => {
                 checked={textOnly} onChange={event => setTextOnly(event.currentTarget.checked)} 
             />
         </div>
+        <PageFragment fragmentId="tree_toptext" />
         <ol className={classNames("festive-text-list", {"d-none": !textOnly})}>
             {textDoors.map(door => <li key={door.day} className={door.active ? undefined : "text-muted"}>
                 <span>Day {door.day}: </span>
