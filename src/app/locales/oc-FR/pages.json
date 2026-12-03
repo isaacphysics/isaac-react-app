@@ -1,0 +1,69 @@
+{
+  "contact": {
+    "faq": {
+      "heading": "Question frequentament pausada?",
+      "text": "Vos agradarà benlèu de consultar nòstras paginas de FAQ per veire se pòdon vos ajudar : <studentFaqLink>FAQ dels escolans</studentFaqLink> | <teacherFaqLink>FAQs del professor</teacherFaqLink>"
+    },
+    "form": {
+      "errorMessage": "{{errorMessage}} Nos podètz contactar a <webmasterEmailLink>{{webmasterEmail}}</webmasterEmailLink>",
+      "heading": "Mandatz-nos un messatge",
+      "maxLengthWarning": "Vòstre messatge a atench la longor maximala.",
+      "messageLabel": "Messatge",
+      "subjectLabel": "Subjècte del messatge",
+      "successMessage": "Mercé per vòstre messatge."
+    },
+    "formErrorTitle": "Error al moment del mandadís del formulari Contactatz-nos",
+    "preset": {
+      "accountDeletionMessage": "Bonjorn,\n\nPodètz suprimir mon compte {{siteTitle}}.\n\nMercés, \n\n",
+      "accountDeletionSubject": "Demanda de supression del compte",
+      "contentProblemPlaceholder": "Descrivètz lo problèma aicí.",
+      "contentProblemSection": ", seccion \"{{sectionName}}\"",
+      "contentProblemSubject": "Problèma de contengut",
+      "pageNotFoundMessage": "Pagina: \"{{pageName}}\"\n\n[Apondètz tot detalh sus cossí avètz trobat aquesta pagina mancanta aicí.]",
+      "pageNotFoundSubject": "Pagina pas trobada",
+      "teacherAccountMessage": "Bonjorn,\n\nPodètz convertir mon compte {{siteTitle}} en un compte de professor.\n\nMy school is: \nI have changed my account email address to be my school email: [Yes/No]\nA link to my school website with a staff list showing my name and email (or a phone number to contact the school) is: \n\nThanks, \n\n"
+    },
+    "problems": {
+      "heading": "De problèmas amb lo sit?",
+      "text": "Volèm totjorn melhorar doncas mercés de raportar los problèmas a <webmasterEmailLink>{{webmasterEmail}}</webmasterEmailLink>"
+    },
+    "social": {
+      "text": "Seguissètz-nos sus:"
+    }
+  },
+  "contextPicker": {
+    "resetButton": "Reïnicializar lo contèxte de visualizacion"
+  },
+  "homepage": {
+    "video": {
+      "altText": "Vidèo d'introduccion de Isaac Fisica",
+      "copyLink": "Copiar lo ligam",
+      "linkCopied": "Copiat!",
+      "thumbnailAlt": "Un grop d'escolans que resòlvon de problèmas a un eveniment Isaac en persona.",
+      "title": "Perqué utilizar Isaac Physics?"
+    }
+  },
+  "news": {
+    "displayErrorTitle": "Impossible d'afichar las novèlas",
+    "emptyState": "Pas de novèlas a afichar...",
+    "errorTitle": "Error al moment de la recuperacion d'informacions"
+  },
+  "profiles": {
+    "featured": {
+      "emailLinkLabel": "Corrièl {{name}}"
+    }
+  },
+  "quantumMechanicsPrimer": {
+    "title": "Primer de mecanica quantica"
+  },
+  "revision": {
+    "alert": {
+      "correctAnswerTimespan": "Avètz respondut corrèctament a aquesta question {{timespan}}.",
+      "lastMonth": "dins lo darrièr mes",
+      "lastTwelveMonths": "dins los darrièrs 12 meses",
+      "lastWeek": "dins la darrièra setmana",
+      "modeNotice": "Sètz actualament en <revisionModeLink>mòde de revision</revisionModeLink> çò qu'amaga vòstres ensags precedents.",
+      "overOneYear": "fa mai d'1 an"
+    }
+  }
+}
