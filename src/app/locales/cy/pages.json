@@ -1,1 +1,69 @@
-{}
+{
+  "contact": {
+    "faq": {
+      "heading": "",
+      "text": ""
+    },
+    "form": {
+      "errorMessage": "",
+      "heading": "",
+      "maxLengthWarning": "",
+      "messageLabel": "",
+      "subjectLabel": "",
+      "successMessage": ""
+    },
+    "formErrorTitle": "",
+    "preset": {
+      "accountDeletionMessage": "Hello,\n\nPlease could you delete my {{siteTitle}} account.\n\nThanks, \n\n",
+      "accountDeletionSubject": "",
+      "contentProblemPlaceholder": "",
+      "contentProblemSection": "",
+      "contentProblemSubject": "",
+      "pageNotFoundMessage": "",
+      "pageNotFoundSubject": "",
+      "teacherAccountMessage": "Hello,\n\nPlease could you convert my {{siteTitle}} account into a teacher account.\n\nMy school is: \nI have changed my account email address to be my school email: [Yes/No]\nA link to my school website with a staff list showing my name and email (or a phone number to contact the school) is: \n\nThanks, \n\n"
+    },
+    "problems": {
+      "heading": "",
+      "text": ""
+    },
+    "social": {
+      "text": ""
+    }
+  },
+  "contextPicker": {
+    "resetButton": ""
+  },
+  "homepage": {
+    "video": {
+      "altText": "",
+      "copyLink": "",
+      "linkCopied": "",
+      "thumbnailAlt": "",
+      "title": ""
+    }
+  },
+  "news": {
+    "displayErrorTitle": "",
+    "emptyState": "",
+    "errorTitle": ""
+  },
+  "profiles": {
+    "featured": {
+      "emailLinkLabel": ""
+    }
+  },
+  "quantumMechanicsPrimer": {
+    "title": ""
+  },
+  "revision": {
+    "alert": {
+      "correctAnswerTimespan": "",
+      "lastMonth": "",
+      "lastTwelveMonths": "",
+      "lastWeek": "",
+      "modeNotice": "",
+      "overOneYear": ""
+    }
+  }
+}
