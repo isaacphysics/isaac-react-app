@@ -1,0 +1,270 @@
+{
+  "admin": {
+    "anonymisation": {
+      "groupsLabel": "crwdns2457484:0crwdne2457484:0",
+      "usersOnlyLabel": "crwdns2457486:0crwdne2457486:0"
+    },
+    "console": {
+      "apiVersionLabel": "crwdns2457488:0crwdne2457488:0",
+      "title": "crwdns2457490:0crwdne2457490:0"
+    },
+    "content": {
+      "errorLoading": "crwdns2457492:0crwdne2457492:0",
+      "errorMessage": "crwdns2457494:0crwdne2457494:0",
+      "inputAriaLabel": "crwdns2457496:0crwdne2457496:0",
+      "inputPlaceholder": "crwdns2457498:0crwdne2457498:0",
+      "liveVersionLabel": "crwdns2457500:0crwdne2457500:0",
+      "previewButton": "crwdns2457502:0crwdne2457502:0",
+      "setVersionButton": "crwdns2457504:0crwdne2457504:0",
+      "successMessage": "crwdns2457506:0crwdne2457506:0",
+      "title": "crwdns2457508:0crwdne2457508:0",
+      "updatingMessage": "crwdns2457510:0{{currentVersion}}crwdnd2457510:0{{newVersion}}crwdne2457510:0",
+      "updatingTitle": "crwdns2457512:0crwdne2457512:0"
+    },
+    "contentEmails": {
+      "recipientWarning": "crwdns2457514:0{{recipientCount}}crwdne2457514:0",
+      "sendConfirm_one": "crwdns2457516:0{{emailType}}crwdnd2457516:0{{count}}crwdne2457516:0",
+      "sendConfirm_other": "crwdns2457518:0{{emailType}}crwdnd2457518:0{{count}}crwdne2457518:0",
+      "sendVia": {
+        "isaac": "crwdns2457520:0crwdne2457520:0",
+        "label": "crwdns2457522:0crwdne2457522:0",
+        "mailgun": "crwdns2457524:0crwdne2457524:0",
+        "title": "crwdns2457526:0crwdne2457526:0"
+      },
+      "template": {
+        "htmlLabel": "crwdns2457528:0crwdne2457528:0",
+        "iframeTitle": "crwdns2457530:0crwdne2457530:0",
+        "plaintextLabel": "crwdns2457532:0crwdne2457532:0",
+        "previewLabel": "crwdns2457534:0crwdne2457534:0",
+        "title": "crwdns2457536:0crwdne2457536:0"
+      },
+      "title": "crwdns2457538:0crwdne2457538:0"
+    },
+    "contentErrors": {
+      "errorTitle": "crwdns2457540:0crwdne2457540:0",
+      "filters": {
+        "errorMessageLabel": "crwdns2457542:0crwdne2457542:0",
+        "errorMessagePlaceholder": "crwdns2457544:0crwdne2457544:0",
+        "filePathLabel": "crwdns2457546:0crwdne2457546:0",
+        "filePathPlaceholder": "crwdns2457548:0crwdne2457548:0",
+        "publishedStatusLabel": "crwdns2457550:0crwdne2457550:0",
+        "severityLabel": "crwdns2457552:0crwdne2457552:0"
+      },
+      "loadingError": "crwdns2457554:0crwdne2457554:0",
+      "row": {
+        "tooltipContentId": "crwdns2457556:0{{contentId}}crwdne2457556:0"
+      },
+      "stats": {
+        "contentVersionLabel": "crwdns2457558:0crwdne2457558:0",
+        "criticalErrorsLabel": "crwdns2457560:0crwdne2457560:0",
+        "filesWithErrorsLabel": "crwdns2457562:0crwdne2457562:0",
+        "totalErrorsLabel": "crwdns2457564:0crwdne2457564:0"
+      },
+      "table": {
+        "criticalErrorHeader": "crwdns2457566:0crwdne2457566:0",
+        "errorMessagesHeader": "crwdns2457568:0crwdne2457568:0",
+        "fileHeader": "crwdns2457570:0crwdne2457570:0",
+        "publishedHeader": "crwdns2457572:0crwdne2457572:0",
+        "publishedTooltip": "crwdns2457574:0crwdne2457574:0"
+      }
+    },
+    "demonstration": {
+      "title": "crwdns2457576:0crwdne2457576:0"
+    },
+    "email": {
+      "sendErrorTitle": "crwdns2457578:0crwdne2457578:0",
+      "sendSuccessMessage": "crwdns2457580:0crwdne2457580:0",
+      "sendSuccessTitle": "crwdns2457582:0crwdne2457582:0",
+      "sendWithIdsErrorTitle": "crwdns2457584:0crwdne2457584:0",
+      "templateErrorTitle": "crwdns2457586:0crwdne2457586:0"
+    },
+    "emails": {
+      "contentObject": {
+        "loadButton": "crwdns2457588:0crwdne2457588:0",
+        "placeholder": "crwdns2457590:0crwdne2457590:0",
+        "title": "crwdns2457592:0crwdne2457592:0"
+      },
+      "details": {
+        "fromLabel": "crwdns2457594:0crwdne2457594:0",
+        "noSubject": "crwdns2457596:0crwdne2457596:0",
+        "replyToLabel": "crwdns2457598:0crwdne2457598:0",
+        "sentViaLabel": "crwdns2457600:0crwdne2457600:0",
+        "subjectLabel": "crwdns2457602:0crwdne2457602:0"
+      },
+      "htmlPreview": {
+        "frameTitle": "crwdns2457604:0crwdne2457604:0",
+        "title": "crwdns2457606:0crwdne2457606:0"
+      },
+      "plainTextPreview": {
+        "title": "crwdns2457608:0crwdne2457608:0"
+      },
+      "send": {
+        "confirm_one": "crwdns2457610:0{{emailType}}crwdnd2457610:0{{contentObjectId}}crwdnd2457610:0{{count}}crwdne2457610:0",
+        "confirm_other": "crwdns2457612:0{{emailType}}crwdnd2457612:0{{contentObjectId}}crwdnd2457612:0{{count}}crwdne2457612:0",
+        "recipientsWarning": "crwdns2457614:0{{recipientCount}}crwdne2457614:0"
+      }
+    },
+    "greeting": "crwdns2457616:0{{givenName}}crwdne2457616:0",
+    "groups": {
+      "resetPassword": {
+        "failureMessage": "crwdns2457618:0crwdne2457618:0"
+      }
+    },
+    "misuse": {
+      "emptyState": "crwdns2457620:0crwdne2457620:0 crwdns2457622:0crwdne2457622:0",
+      "selectEventLabel": "crwdns2457624:0crwdne2457624:0",
+      "statusAlmost": "crwdns2457626:0crwdne2457626:0",
+      "tableHeader": {
+        "agentIdentifier": "crwdns2457628:0crwdne2457628:0",
+        "currentCounter": "crwdns2457630:0crwdne2457630:0",
+        "lastEvent": "crwdns2457632:0crwdne2457632:0",
+        "status": "crwdns2457634:0crwdne2457634:0"
+      },
+      "title": "crwdns2457636:0crwdne2457636:0"
+    },
+    "misuseMonitor": {
+      "resetErrorTitle": "crwdns2457638:0crwdne2457638:0",
+      "resetSuccessMessage": "crwdns2457640:0{{eventLabel}}crwdne2457640:0",
+      "resetSuccessTitle": "crwdns2457642:0crwdne2457642:0"
+    },
+    "misuseStatistics": {
+      "errorTitle": "crwdns2457644:0crwdne2457644:0"
+    },
+    "siteStatistics": {
+      "errorTitle": "crwdns2457646:0crwdne2457646:0"
+    },
+    "stats": {
+      "answering": {
+        "heading": "crwdns2457648:0crwdne2457648:0"
+      },
+      "breadcrumb": "crwdns2457650:0crwdne2457650:0",
+      "content": {
+        "conceptPageViews": "crwdns2457652:0{{count}}crwdne2457652:0",
+        "heading": "crwdns2457654:0crwdne2457654:0",
+        "questionAttempts": "crwdns2457656:0{{count}}crwdne2457656:0",
+        "questionPageViews": "crwdns2457658:0{{count}}crwdne2457658:0"
+      },
+      "counts": {
+        "all": "crwdns2457660:0{{count}}crwdne2457660:0",
+        "students": "crwdns2457662:0{{count}}crwdne2457662:0",
+        "teachers": "crwdns2457664:0{{count}}crwdne2457664:0"
+      },
+      "lastSeen": {
+        "heading": "crwdns2457666:0crwdne2457666:0"
+      },
+      "overview": "crwdns2457668:0crwdne2457668:0",
+      "period": {
+        "ninetyDays": "crwdns2457670:0crwdne2457670:0",
+        "sevenDays": "crwdns2457672:0crwdne2457672:0",
+        "thirtyDays": "crwdns2457674:0crwdne2457674:0"
+      },
+      "title": "crwdns2457676:0{{siteTitle}}crwdne2457676:0",
+      "users": {
+        "gender": {
+          "female": "crwdns2457678:0{{count}}crwdnd2457678:0{{percentage}}crwdne2457678:0",
+          "male": "crwdns2457680:0{{count}}crwdnd2457680:0{{percentage}}crwdne2457680:0",
+          "missing": "crwdns2457682:0{{count}}crwdnd2457682:0{{percentage}}crwdne2457682:0",
+          "other": "crwdns2457684:0{{count}}crwdnd2457684:0{{percentage}}crwdne2457684:0",
+          "preferNotToSay": "crwdns2457686:0{{count}}crwdnd2457686:0{{percentage}}crwdne2457686:0"
+        },
+        "heading": "crwdns2457688:0crwdne2457688:0",
+        "profileCompletion": {
+          "noSchool": "crwdns2457690:0{{count}}crwdne2457690:0",
+          "otherSchool": "crwdns2457692:0{{count}}crwdne2457692:0",
+          "ukIeSchool": "crwdns2457694:0{{count}}crwdne2457694:0"
+        },
+        "profileCompletionTitle": "crwdns2457696:0crwdne2457696:0",
+        "role": {
+          "admin": "crwdns2457698:0{{count}}crwdne2457698:0",
+          "contentEditor": "crwdns2457700:0{{count}}crwdne2457700:0",
+          "eventLeader": "crwdns2457702:0{{count}}crwdne2457702:0",
+          "eventManager": "crwdns2457704:0{{count}}crwdne2457704:0",
+          "student": "crwdns2457706:0{{count}}crwdne2457706:0",
+          "teacher": "crwdns2457708:0{{count}}crwdne2457708:0",
+          "tutor": "crwdns2457710:0{{count}}crwdne2457710:0"
+        },
+        "sixMonths": "crwdns2457712:0{{activeUsersSixMonths}}crwdne2457712:0",
+        "total": "crwdns2457714:0{{totalUsers}}crwdne2457714:0",
+        "twoYears": "crwdns2457716:0{{activeUsersTwoYears}}crwdne2457716:0"
+      }
+    },
+    "title": "crwdns2457718:0{{siteTitle}}crwdne2457718:0",
+    "tools": {
+      "title": "crwdns2457720:0crwdne2457720:0"
+    },
+    "usefulLinks": {
+      "equationBuilder": "crwdns2457722:0crwdne2457722:0",
+      "freeTextBuilder": "crwdns2457724:0crwdne2457724:0",
+      "title": "crwdns2457726:0crwdne2457726:0",
+      "userManager": "crwdns2457728:0crwdne2457728:0"
+    },
+    "userManager": {
+      "actions": {
+        "email": "crwdns2457730:0crwdne2457730:0",
+        "emailStatus": "crwdns2457732:0crwdne2457732:0",
+        "emailStatusHeader": "crwdns2457734:0crwdne2457734:0",
+        "modifyRole": "crwdns2457736:0crwdne2457736:0",
+        "promoteDemoteHeader": "crwdns2457738:0crwdne2457738:0"
+      },
+      "delete": {
+        "confirm": "crwdns2457740:0crwdne2457740:0"
+      },
+      "merge": {
+        "button": "crwdns2457742:0crwdne2457742:0",
+        "confirm": "crwdns2457744:0{{sourceId}}crwdnd2457744:0{{targetId}}crwdne2457744:0 crwdns2457746:0{{deletedId}}crwdne2457746:0",
+        "deletePlaceholder": "crwdns2457748:0crwdne2457748:0",
+        "keepPlaceholder": "crwdns2457750:0crwdne2457750:0",
+        "title": "crwdns2457752:0crwdne2457752:0"
+      },
+      "results": {
+        "table": {
+          "edit": "crwdns2457754:0crwdne2457754:0",
+          "select": "crwdns2457756:0crwdne2457756:0",
+          "verificationStatus": "crwdns2457758:0crwdne2457758:0",
+          "view": "crwdns2457760:0crwdne2457760:0"
+        },
+        "title": "crwdns2457762:0{{resultCount}}crwdnd2457762:0{{selectedCount}}crwdne2457762:0"
+      },
+      "search": {
+        "button": "crwdns2457764:0crwdne2457764:0",
+        "emailPlaceholder": "crwdns2457766:0crwdne2457766:0",
+        "familyNamePlaceholder": "crwdns2457768:0crwdne2457768:0",
+        "roleAny": "crwdns2457770:0crwdne2457770:0",
+        "roleEventLeader": "crwdns2457772:0crwdne2457772:0",
+        "roleEventManager": "crwdns2457774:0crwdne2457774:0",
+        "schoolOtherLabel": "crwdns2457776:0crwdne2457776:0",
+        "schoolUrnLabel": "crwdns2457778:0crwdne2457778:0",
+        "validation": "crwdns2457780:0crwdne2457780:0",
+        "verificationStatusAny": "crwdns2457782:0crwdne2457782:0",
+        "verificationStatusDeliveryFailed": "crwdns2457784:0crwdne2457784:0",
+        "verificationStatusLabel": "crwdns2457786:0crwdne2457786:0",
+        "verificationStatusNotVerified": "crwdns2457788:0crwdne2457788:0",
+        "verificationStatusVerified": "crwdns2457790:0crwdne2457790:0"
+      }
+    },
+    "users": {
+      "deleteErrorTitle": "crwdns2457792:0crwdne2457792:0",
+      "deleteSuccessMessage": "crwdns2457794:0crwdne2457794:0",
+      "deleteSuccessTitle": "crwdns2457796:0crwdne2457796:0",
+      "getSchoolLookupErrorTitle": "crwdns2457798:0crwdne2457798:0",
+      "getUserErrorTitle": "crwdns2457800:0crwdne2457800:0",
+      "mergeErrorTitle": "crwdns2457802:0crwdne2457802:0",
+      "mergeSuccessMessage": "crwdns2457804:0{{sourceId}}crwdnd2457804:0{{targetId}}crwdne2457804:0",
+      "mergeSuccessTitle": "crwdns2457806:0crwdne2457806:0",
+      "modifyEmailVerificationErrorTitle": "crwdns2457808:0crwdne2457808:0",
+      "modifyRoleErrorTitle": "crwdns2457810:0crwdne2457810:0",
+      "searchErrorTitle": "crwdns2457812:0crwdne2457812:0"
+    }
+  },
+  "featureFlags": {
+    "modal": {
+      "applyButton": "crwdns2457814:0crwdne2457814:0",
+      "description": "crwdns2457816:0crwdne2457816:0 crwdns2457818:0crwdne2457818:0",
+      "emptyState": "crwdns2457820:0crwdne2457820:0",
+      "howItWorks": "crwdns2457822:0crwdne2457822:0 crwdns2457824:0crwdne2457824:0",
+      "overrideNote": "crwdns2457826:0crwdne2457826:0",
+      "overridesLabel": "crwdns2457828:0crwdne2457828:0",
+      "toggleAuto": "crwdns2457830:0crwdne2457830:0"
+    }
+  }
+}
