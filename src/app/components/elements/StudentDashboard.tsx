@@ -20,13 +20,15 @@ export const RevisionModeToggle = () => {
 
     return <>
         <div className="d-flex align-items-center justify-content-center">
-            Revision mode
-            <i id="question-attempts-help" className="icon icon-info icon-inline ms-1" />
+            <span id="revision-mode-label">Revision mode</span>
+            <i id="question-attempts-help" aria-hidden="true" className="icon icon-info icon-inline ms-1" />
             <UncontrolledTooltip placement="top" target="question-attempts-help">
                 When set to on, your previous answers are hidden. This can be helpful when revising a topic.
             </UncontrolledTooltip>
         </div>
         <StyledToggle
+            role="switch"
+            aria-labelledby="revision-mode-label"
             checked={userPreferences?.DISPLAY_SETTING?.HIDE_QUESTION_ATTEMPTS ?? false}
             falseLabel="On"
             trueLabel="Off"
