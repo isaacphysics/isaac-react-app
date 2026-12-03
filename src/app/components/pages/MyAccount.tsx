@@ -471,11 +471,11 @@ export const MyAccount = ({user}: AccountPageProps) => {
                                     userAuthSettings={userAuthSettings}
                                 />
                             </TabPane>}
-                            {!isTabHidden(ACCOUNT_TAB.theme) && <TabPane
-                                tabId={ACCOUNT_TAB.theme}
+                            {!isTabHidden(ACCOUNT_TAB.preferences) && <TabPane
+                                tabId={ACCOUNT_TAB.preferences}
                                 role="tabpanel"
-                                id={accountPanelId(ACCOUNT_TAB.theme)}
-                                aria-labelledby={accountTabId(ACCOUNT_TAB.theme)}
+                                id={accountPanelId(ACCOUNT_TAB.preferences)}
+                                aria-labelledby={accountTabId(ACCOUNT_TAB.preferences)}
                             >
                                 <UserPreferences displaySettings={myUserPreferences?.DISPLAY_SETTING ?? {}} setDisplaySettings={setDisplaySettings} editingOtherUser={editingOtherUser} />
                             </TabPane>}
