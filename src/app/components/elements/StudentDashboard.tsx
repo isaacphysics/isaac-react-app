@@ -30,8 +30,8 @@ export const RevisionModeToggle = () => {
             role="switch"
             aria-labelledby="revision-mode-label"
             checked={userPreferences?.DISPLAY_SETTING?.HIDE_QUESTION_ATTEMPTS ?? false}
-            falseLabel="On"
-            trueLabel="Off"
+            falseLabel="Off"
+            trueLabel="On"
             onChange={event => {
                 if (!user?.loggedIn) return;
                 void updateCurrentUser({
