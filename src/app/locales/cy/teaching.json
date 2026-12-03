@@ -1,1 +1,532 @@
-{}
+{
+  "AssignmentProgressGroupsListing": {
+    "no-groups-match-your-criteria": "",
+    "search-for-a-group": "",
+    "you-have-no-teaching-groups-yet": ""
+  },
+  "assignments": {
+    "assign": {
+      "errorTitle": "",
+      "savedTitle_one": "",
+      "savedTitle_other": "",
+      "successTitle_one": "",
+      "successTitle_other": ""
+    },
+    "cancel": {
+      "confirmMessage": "Are you sure you want to cancel \"{{quizTitle}}\"?\r\n\r\nStudents will no longer be able to take the test or see any feedback, and all student attempts at this test will be lost."
+    },
+    "card": {
+      "assignerLabel": "",
+      "groupLabel": ""
+    },
+    "counts": {
+      "assignments_one": "",
+      "assignments_other": "",
+      "tests_one": "",
+      "tests_other": ""
+    },
+    "downloadPrivacyTitle": "",
+    "dueDatePlaceholder": "",
+    "error": {
+      "fetchError": "",
+      "loadAttemptFailed": "",
+      "loadQuizFailed": "",
+      "saveFailed": ""
+    },
+    "extendDueDate": {
+      "confirmationText": "Are you sure you want to change the due date? This will extend the due date for all users this test is assigned to.",
+      "inputLabel": "",
+      "successToastMessage": "",
+      "successToastTitle": "",
+      "validationError": ""
+    },
+    "feedbackMode": {
+      "description": "You can adjust the type of feedback given to students after they complete this test. Changes to this setting are applied immediately and will affect all students, regardless of completion status.",
+      "title": "",
+      "updateSuccess": ""
+    },
+    "help": {
+      "overdueExplanation": "Any quizzes you have been set will appear here.<br/>Overdue quizzes which have not been fully attempted will be treated as quizzes <statusTodo>To do</statusTodo> until they are due, after which they are considered <statusOlder>Older</statusOlder> quizzes."
+    },
+    "notesMaxLengthError": "",
+    "pagination": {
+      "showMore": "",
+      "showingCount": ""
+    },
+    "progress": {
+      "detailedTab": {
+        "title": ""
+      },
+      "dueDate": "",
+      "errorFetching": "",
+      "fullMarks": "",
+      "groupTab": {
+        "description": ""
+      },
+      "loadErrorTitle": "",
+      "questionCard": {
+        "attemptedBadge": ""
+      },
+      "questionLink": {
+        "ariaLabel": ""
+      }
+    },
+    "setModal": {
+      "dueDateAfterStart": "",
+      "dueDateRequired": "",
+      "noGroups": "",
+      "notesCharacterCount": "",
+      "schedulingInfo": "Scheduled assignments appear to students on the morning of the day chosen, otherwise assignments appear immediately. Assignments are due by the end of the day indicated.",
+      "startDateFuture": "",
+      "title": "",
+      "unassignGroup": ""
+    },
+    "startDatePlaceholder": "",
+    "table": {
+      "lastViewed": ""
+    },
+    "warning": {
+      "assignmentDetail": "",
+      "outsideAssignment": "This question has been set to you as part of an active assignment. Answering it here will <strong>not</strong> count towards the assignment."
+    }
+  },
+  "gameboard": {
+    "assign": {
+      "noGroupsErrorTitle": ""
+    },
+    "assignments": {
+      "assignUnassignButton": ""
+    },
+    "builder": {
+      "addQuestionsButton": "",
+      "createErrorDetail": "",
+      "deselect": "",
+      "idError": "",
+      "idPlaceholder": "",
+      "leaveConfirm": "",
+      "previewTooltip": "",
+      "questionsLimit": "",
+      "redoLabel": "",
+      "select": "",
+      "tagLabel": "",
+      "titleError": "",
+      "titleHelp": "",
+      "undoLabel": "",
+      "wildcardLabel": "",
+      "wildcardNone": ""
+    },
+    "card": {
+      "groupsAssigned": ""
+    },
+    "cards": {
+      "showingAll": "",
+      "showingFiltered": ""
+    },
+    "clone": {
+      "copiedTitle": ""
+    },
+    "fastTrack": {
+      "conceptTitleSuffix": "",
+      "connectionTopTenToUpperMessage": "",
+      "connectionUpperToLowerMessage": ""
+    },
+    "save": {
+      "unsaveConfirm": ""
+    },
+    "wildcards": {
+      "errorTitle": ""
+    }
+  },
+  "groups": {
+    "archive": {
+      "confirmButton": "",
+      "title": "",
+      "unarchiveHint": ""
+    },
+    "authorisations": {
+      "connectionErrorMessage": "The code may be invalid or the group may no longer exist. Codes are usually uppercase and 6-8 characters in length.",
+      "connectionErrorTitle": "",
+      "grantSuccessMessage": "",
+      "grantSuccessTitle": "",
+      "loadStudentsErrorTitle": "",
+      "loadTeachersErrorTitle": "",
+      "rateLimitMessage": "You have entered too many group codes. Please check your code with your teacher and try again later!",
+      "releaseAllSuccessMessage": "",
+      "releaseErrorTitle": "",
+      "releaseSuccessMessage": "",
+      "releaseSuccessTitle": "",
+      "revokeErrorTitle": "",
+      "revokeSuccessMessage": "",
+      "revokeSuccessTitle": ""
+    },
+    "create": {
+      "errorTitle": "",
+      "nameLabel": "",
+      "submitButton": ""
+    },
+    "delete": {
+      "errorTitle": "",
+      "nonOwnerConfirm": "You cannot delete this group, because you are not the group owner.  Do you want to remove yourself as a manager of '{{groupName}}'?",
+      "ownerConfirm": "Are you sure you want to permanently delete the group '{{groupName}}' and remove all associated assignments?\n\nThis action cannot be undone!"
+    },
+    "editor": {
+      "emailButton": "",
+      "managersTitle": "",
+      "memberCount_one": "",
+      "memberCount_other": "",
+      "membersTitle": "",
+      "moreInfoButton": "",
+      "nameAriaLabel": "",
+      "nameEmpty": "",
+      "ownerLabel": "",
+      "renameErrorDetail": "",
+      "renameErrorTitle": "",
+      "renameLabel": "",
+      "selfRemovalLabel": "",
+      "youLabel": ""
+    },
+    "email": {
+      "infoText": ""
+    },
+    "fetch": {
+      "errorTitle": ""
+    },
+    "invite": {
+      "addManagers": "",
+      "codeDescription": "Students can enter this code in their {{siteTitle}} account. They’ll need to go to <accountPage>My account</accountPage>, then <teacherConnections>Teacher Connections</teacherConnections>.",
+      "codeHeading": "",
+      "createdTitle": "",
+      "errorTitle": "",
+      "linkDescription": "",
+      "linkHeading": "",
+      "membersHeading": "",
+      "nextSteps": "",
+      "qrButton": "",
+      "qrDescription": "",
+      "qrHeading": "",
+      "shareIntro": "",
+      "studentInfo": ""
+    },
+    "managers": {
+      "add": {
+        "errorTitle": ""
+      },
+      "addButton": "",
+      "addInstructions": "Enter the email of another {{siteTitle}} teacher account below to add them as a group manager. Note that this will share their email address with the students.",
+      "addSectionTitle": "",
+      "cautionHeader": "",
+      "currentHeading": "",
+      "emailPlaceholder": "",
+      "emptyState": "",
+      "enableIntro": "",
+      "extraPrivilegesLabel": "",
+      "listIntro": "",
+      "makeOwner": "",
+      "onlySelf": "",
+      "ownerHeading": "",
+      "permissions": {
+        "heading": "",
+        "intro": "",
+        "progress": "",
+        "students": ""
+      },
+      "privilegeArchiveRename": "",
+      "privilegeManageManagers": "",
+      "privilegeModifyAssignments": "",
+      "privilegeRemoveMembers": "",
+      "promote": {
+        "confirmWithPrivileges": "\nAre you sure you want to promote this manager to group owner?\n\n• They will inherit the ability to add additional managers to, archive and delete this group.\n\n• You will be demoted to an additional group manager.\n\n• You will no longer be able to add or remove other managers, but you will still be able to modify or delete assignments, archive or rename the group or remove group members.\n            ",
+        "confirmWithoutPrivileges": "\nAre you sure you want to promote this manager to group owner?\n\n• They will inherit the ability to add additional managers to, archive and delete this group.\n\n• You will be demoted to an additional group manager, and will not be able to modify or delete assignments, archive or rename the group or remove group members.\n\n• If you wish to retain these privileges, but transfer ownership, click 'cancel' here and then tick the box to give additional managers extra privileges before transferring ownership.\n            ",
+        "errorTitle": "",
+        "successMessage": "",
+        "successTitle": ""
+      },
+      "removeManager": {
+        "errorTitle": ""
+      },
+      "removeSelf": {
+        "title": ""
+      },
+      "selectedGroup": "",
+      "uncheckInstruction": ""
+    },
+    "member": {
+      "emailDeliveryFailedTooltip": "This user's account email address is invalid or not accepting email.<br/>They will not be able to reset their password or receive update emails. Ask them to login and update it, or contact us to help resolve the issue.",
+      "emailUnverifiedTooltip": "",
+      "inactiveLabel": "",
+      "inactiveTooltip": "This user has set their status to inactive for this group. This means they will no longer see new assignments.",
+      "nameNotSharing": "",
+      "passwordReset": {
+        "cannotSend": "",
+        "deliveryFailedTooltip": "",
+        "sendTooltip": "",
+        "sentLabel": "",
+        "sentTooltip": ""
+      },
+      "removeAriaLabel": "",
+      "removeConfirm": "",
+      "removeTooltip": ""
+    },
+    "members": {
+      "fetch": {
+        "errorTitle": ""
+      },
+      "remove": {
+        "errorMessage": "",
+        "errorTitle": "",
+        "successMessage": "",
+        "successTitle": ""
+      }
+    },
+    "memberships": {
+      "fetch": {
+        "errorTitle": ""
+      },
+      "updateStatus": {
+        "errorTitle": "",
+        "successMessage": "",
+        "successTitle": ""
+      }
+    },
+    "page": {
+      "addTeachersInfo": "You can add other teachers to help you manage a group. You cannot directly add students, but you can invite them to join.",
+      "helpText": "Use this page to manage groups. You can add users to a group by giving them the group code and asking them paste it into their account settings page.<br/>You can find the code for an existing group by selecting the group and clicking <inviteUsersText>Invite Users</inviteUsersText>."
+    },
+    "progress": {
+      "fallbackTitle": "",
+      "scheduledBadge": "",
+      "searchLabel": "",
+      "sectionDescription": "",
+      "sectionTitle": "",
+      "sortLabel": "",
+      "startDate": "",
+      "studentCount_one": "",
+      "studentCount_other": "",
+      "title": "",
+      "unknownCount": ""
+    },
+    "qr": {
+      "loadError": ""
+    },
+    "qrCode": {
+      "altText": ""
+    },
+    "selector": {
+      "createButton": "",
+      "groupIdTitle": ""
+    },
+    "share": {
+      "title": ""
+    },
+    "shared": {
+      "title": ""
+    },
+    "token": {
+      "fetch": {
+        "errorTitle": ""
+      }
+    },
+    "update": {
+      "errorTitle": "",
+      "successTitle": ""
+    }
+  },
+  "progress": {
+    "charts": {
+      "byTopicTitle": ""
+    },
+    "correctOfAttempts": "",
+    "marking": {
+      "accountSettings": "",
+      "notMarkedFor": ""
+    },
+    "mostRecentTitle": "",
+    "noneAttempted": "",
+    "oldestUnsolvedTitle": "",
+    "otherUserTitle": "",
+    "partBreakdown": {
+      "partColumn": ""
+    },
+    "questionPartsTitle": "",
+    "questionTypeLabel": "",
+    "returnAttempt": {
+      "action": "",
+      "body": "",
+      "title": ""
+    },
+    "table": {
+      "emptyState": "This group is empty, so has no progress data available. You can invite users through the <manageGroupsLink>Manage groups</manageGroupsLink> page.",
+      "notSharing": "",
+      "totalAttemptedQuestionsLabel": "",
+      "totalCorrectQuestionsLabel": "",
+      "viewAnswers": ""
+    }
+  },
+  "teacherFeatures": {
+    "request": {
+      "alreadyTutor": "",
+      "moreInfo": "",
+      "teacherRequirement": "",
+      "title": "",
+      "tutorButton": "",
+      "tutorRequirement": "",
+      "upgradeIntro": "Upgrading your {{siteTitle}} account gives you access to teaching resources, the ability to assign work to groups of students, and more! To continue, please tell us whether you are a teacher or a tutor:"
+    }
+  },
+  "teacherNotes": {
+    "label": ""
+  },
+  "tests": {
+    "alreadySubmitted": {
+      "body": "",
+      "title": ""
+    },
+    "api": {
+      "loadAssignedToMeFailed": "",
+      "loadAssignmentFeedbackFailed": "",
+      "loadAssignmentsSetByMeFailed": "",
+      "loadAvailableFailed": "",
+      "loadFreelyAttemptedFailed": "",
+      "loadMyFeedbackFailed": "",
+      "loadPreviewFailed": "",
+      "loadRubricFailed": "",
+      "loadStudentFeedbackFailed": "",
+      "returnWorkFailed": "",
+      "startAttemptFailed": "",
+      "startFreeAttemptFailed": "",
+      "submitAnswersFailed": "",
+      "updateAssignmentFailed": "",
+      "updateDueDateFailed": "",
+      "updateFeedbackModeFailed": ""
+    },
+    "assign": {
+      "errorTitle": ""
+    },
+    "assignedEmpty": {
+      "none": ""
+    },
+    "assignedLoadError": "",
+    "assignedTable": {
+      "dueDate": "",
+      "setDate": ""
+    },
+    "attempt": {
+      "allComplete": "",
+      "assignedErrorBody": "Your teacher has set this test to you. You may not practise it in advance.<br/>If you are ready to take the test, click on it in your <assignedTestsLink>assigned tests</assignedTestsLink> page.",
+      "assignedErrorTitle": "",
+      "finish": "",
+      "loadErrorTitle": "",
+      "reviewAnswers": "",
+      "sectionsComplete": "",
+      "submitAnyway": "",
+      "submitConfirmIncomplete": "Are you sure? You haven't answered all of the questions",
+      "submitToastBody": ""
+    },
+    "button": {
+      "continue": "",
+      "noFeedback": "",
+      "start": "",
+      "viewFeedback": ""
+    },
+    "cancelAssignment": {
+      "errorTitle": ""
+    },
+    "details": {
+      "overallMark": "",
+      "overallMarkLabel": "",
+      "sectionBreakdown": ""
+    },
+    "feedback": {
+      "error": {
+        "heading": ""
+      },
+      "errorTitle": "",
+      "footer": {
+        "finalLabel": ""
+      },
+      "helpText": "",
+      "notStartedHeading": "",
+      "releaseDate": "",
+      "title": ""
+    },
+    "header": {
+      "completedDate": "",
+      "freeAttempt": "",
+      "preview": "",
+      "setBy": "",
+      "wasDue": ""
+    },
+    "info": {
+      "assigner": "",
+      "completed": "",
+      "dueDate": "",
+      "set": "",
+      "started": ""
+    },
+    "pageHelp": "Use this page to see tests you need to take and your test results.<br/>You can also take some tests freely whenever you want to test your knowledge.",
+    "pagination": {
+      "position": ""
+    },
+    "practiceEmpty": {
+      "noMatch": "",
+      "none": "You have no practice tests. Take some new tests <viewTestsLink>here</viewTestsLink>!"
+    },
+    "practiceLoadError": "",
+    "practiceTable": {
+      "startDate": ""
+    },
+    "preview": {
+      "attemptYourself": "",
+      "backToContents": "",
+      "previewQuestions": ""
+    },
+    "rubric": {
+      "buttonTooltip": "",
+      "modalTitle": "",
+      "showButton": ""
+    },
+    "section": {
+      "fallbackTitle": "",
+      "notFound": ""
+    },
+    "setQuiz": {
+      "dueDateAfterStart": "",
+      "dueDateAfterToday": "",
+      "dueDateSelect": "",
+      "feedbackLabel": "",
+      "feedbackRequired": "",
+      "groupPlaceholder": "",
+      "startDateError": "",
+      "startDateHelp": "You can schedule a test to appear in the future by setting a start date. The test will be visible to students from this date onwards.<br/>If you do not set a start date, the test will be visible immediately.",
+      "title": ""
+    },
+    "sidebar": {
+      "fallbackTitle": "",
+      "sectionsButton": "",
+      "statusCompleted": "",
+      "statusInProgress": "",
+      "statusNotStarted": ""
+    },
+    "status": {
+      "completed": "",
+      "feedbackAvailable": "",
+      "started": ""
+    },
+    "submission": {
+      "failureMessage": "",
+      "successTitle": ""
+    },
+    "title": {
+      "studentSuffix": ""
+    },
+    "view": {
+      "emptyState": "",
+      "loginRequired": "",
+      "takeTest": ""
+    },
+    "viewingAs": {
+      "notification": "",
+      "returnLink": ""
+    }
+  }
+}
