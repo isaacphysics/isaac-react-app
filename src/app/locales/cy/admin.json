@@ -1,1 +1,270 @@
-{}
+{
+  "admin": {
+    "anonymisation": {
+      "groupsLabel": "",
+      "usersOnlyLabel": ""
+    },
+    "console": {
+      "apiVersionLabel": "",
+      "title": ""
+    },
+    "content": {
+      "errorLoading": "",
+      "errorMessage": "",
+      "inputAriaLabel": "",
+      "inputPlaceholder": "",
+      "liveVersionLabel": "",
+      "previewButton": "",
+      "setVersionButton": "",
+      "successMessage": "",
+      "title": "",
+      "updatingMessage": "",
+      "updatingTitle": ""
+    },
+    "contentEmails": {
+      "recipientWarning": "",
+      "sendConfirm_one": "",
+      "sendConfirm_other": "",
+      "sendVia": {
+        "isaac": "",
+        "label": "",
+        "mailgun": "",
+        "title": ""
+      },
+      "template": {
+        "htmlLabel": "",
+        "iframeTitle": "",
+        "plaintextLabel": "",
+        "previewLabel": "",
+        "title": ""
+      },
+      "title": ""
+    },
+    "contentErrors": {
+      "errorTitle": "",
+      "filters": {
+        "errorMessageLabel": "",
+        "errorMessagePlaceholder": "",
+        "filePathLabel": "",
+        "filePathPlaceholder": "",
+        "publishedStatusLabel": "",
+        "severityLabel": ""
+      },
+      "loadingError": "",
+      "row": {
+        "tooltipContentId": ""
+      },
+      "stats": {
+        "contentVersionLabel": "",
+        "criticalErrorsLabel": "",
+        "filesWithErrorsLabel": "",
+        "totalErrorsLabel": ""
+      },
+      "table": {
+        "criticalErrorHeader": "",
+        "errorMessagesHeader": "",
+        "fileHeader": "",
+        "publishedHeader": "",
+        "publishedTooltip": ""
+      }
+    },
+    "demonstration": {
+      "title": ""
+    },
+    "email": {
+      "sendErrorTitle": "",
+      "sendSuccessMessage": "",
+      "sendSuccessTitle": "",
+      "sendWithIdsErrorTitle": "",
+      "templateErrorTitle": ""
+    },
+    "emails": {
+      "contentObject": {
+        "loadButton": "",
+        "placeholder": "",
+        "title": ""
+      },
+      "details": {
+        "fromLabel": "",
+        "noSubject": "",
+        "replyToLabel": "",
+        "sentViaLabel": "",
+        "subjectLabel": ""
+      },
+      "htmlPreview": {
+        "frameTitle": "",
+        "title": ""
+      },
+      "plainTextPreview": {
+        "title": ""
+      },
+      "send": {
+        "confirm_one": "",
+        "confirm_other": "",
+        "recipientsWarning": ""
+      }
+    },
+    "greeting": "",
+    "groups": {
+      "resetPassword": {
+        "failureMessage": ""
+      }
+    },
+    "misuse": {
+      "emptyState": "No misuse statistics for this event type! 🎉",
+      "selectEventLabel": "",
+      "statusAlmost": "",
+      "tableHeader": {
+        "agentIdentifier": "",
+        "currentCounter": "",
+        "lastEvent": "",
+        "status": ""
+      },
+      "title": ""
+    },
+    "misuseMonitor": {
+      "resetErrorTitle": "",
+      "resetSuccessMessage": "",
+      "resetSuccessTitle": ""
+    },
+    "misuseStatistics": {
+      "errorTitle": ""
+    },
+    "siteStatistics": {
+      "errorTitle": ""
+    },
+    "stats": {
+      "answering": {
+        "heading": ""
+      },
+      "breadcrumb": "",
+      "content": {
+        "conceptPageViews": "",
+        "heading": "",
+        "questionAttempts": "",
+        "questionPageViews": ""
+      },
+      "counts": {
+        "all": "",
+        "students": "",
+        "teachers": ""
+      },
+      "lastSeen": {
+        "heading": ""
+      },
+      "overview": "",
+      "period": {
+        "ninetyDays": "",
+        "sevenDays": "",
+        "thirtyDays": ""
+      },
+      "title": "",
+      "users": {
+        "gender": {
+          "female": "",
+          "male": "",
+          "missing": "",
+          "other": "",
+          "preferNotToSay": ""
+        },
+        "heading": "",
+        "profileCompletion": {
+          "noSchool": "",
+          "otherSchool": "",
+          "ukIeSchool": ""
+        },
+        "profileCompletionTitle": "",
+        "role": {
+          "admin": "",
+          "contentEditor": "",
+          "eventLeader": "",
+          "eventManager": "",
+          "student": "",
+          "teacher": "",
+          "tutor": ""
+        },
+        "sixMonths": "",
+        "total": "",
+        "twoYears": ""
+      }
+    },
+    "title": "",
+    "tools": {
+      "title": ""
+    },
+    "usefulLinks": {
+      "equationBuilder": "",
+      "freeTextBuilder": "",
+      "title": "",
+      "userManager": ""
+    },
+    "userManager": {
+      "actions": {
+        "email": "",
+        "emailStatus": "",
+        "emailStatusHeader": "",
+        "modifyRole": "",
+        "promoteDemoteHeader": ""
+      },
+      "delete": {
+        "confirm": ""
+      },
+      "merge": {
+        "button": "",
+        "confirm": "Are you sure you want to merge user {{sourceId}} into user {{targetId}}? This will delete user {{deletedId}}.",
+        "deletePlaceholder": "",
+        "keepPlaceholder": "",
+        "title": ""
+      },
+      "results": {
+        "table": {
+          "edit": "",
+          "select": "",
+          "verificationStatus": "",
+          "view": ""
+        },
+        "title": ""
+      },
+      "search": {
+        "button": "",
+        "emailPlaceholder": "",
+        "familyNamePlaceholder": "",
+        "roleAny": "",
+        "roleEventLeader": "",
+        "roleEventManager": "",
+        "schoolOtherLabel": "",
+        "schoolUrnLabel": "",
+        "validation": "",
+        "verificationStatusAny": "",
+        "verificationStatusDeliveryFailed": "",
+        "verificationStatusLabel": "",
+        "verificationStatusNotVerified": "",
+        "verificationStatusVerified": ""
+      }
+    },
+    "users": {
+      "deleteErrorTitle": "",
+      "deleteSuccessMessage": "",
+      "deleteSuccessTitle": "",
+      "getSchoolLookupErrorTitle": "",
+      "getUserErrorTitle": "",
+      "mergeErrorTitle": "",
+      "mergeSuccessMessage": "",
+      "mergeSuccessTitle": "",
+      "modifyEmailVerificationErrorTitle": "",
+      "modifyRoleErrorTitle": "",
+      "searchErrorTitle": ""
+    }
+  },
+  "featureFlags": {
+    "modal": {
+      "applyButton": "",
+      "description": "Feature flags are staff-only runtime switches that enable or disable features that are under development. They will only appear on staging and dev (not test).",
+      "emptyState": "",
+      "howItWorks": "Relevant flags will typically be enabled by default on a given branch. However, if you wish to see how multiple settings interact, you can override which flags are enabled below.",
+      "overrideNote": "",
+      "overridesLabel": "",
+      "toggleAuto": ""
+    }
+  }
+}
