@@ -1,12 +1,14 @@
 import {
     CONTEXT_SOURCE,
     calculateNewUserContext,
+    determineAudienceViews,
     EXAM_BOARD,
     GameboardAndPathInfo,
     getFilteredStageOptions,
     isPhy,
     STAGE,
-    hasDefaultPreferences
+    hasDefaultPreferences,
+    LearningStage
 } from "../../app/services";
 import {UserContext, Stage, ExamBoard} from "../../IsaacApiTypes";
 
@@ -217,5 +219,29 @@ describe("Get filtered stage", () => {
 
         // Assert
         expect(result.some((e) =>  {return e.value == STAGE.ALL;})).toBe(true);
+    });
+});
+
+describe("Audience stage selection", () => {
+    const audience = [{stage: [STAGE.GCSE, STAGE.A_LEVEL]}];
+    const registered = [{stage: STAGE.GCSE}, {stage: STAGE.A_LEVEL}];
+    const page = {stage: [STAGE.UNIVERSITY as LearningStage]};
+
+    it("uses a matching page stage even when the registered context differs", () => {
+        const matchingPage = {stage: [STAGE.GCSE as LearningStage]};
+        expect(determineAudienceViews(audience, [{stage: STAGE.A_LEVEL}], matchingPage)).toEqual([{stage: STAGE.GCSE}]);
+    });
+
+    it("uses every matching registered stage when the page stage is absent", () => {
+        expect(determineAudienceViews(audience, registered)).toEqual(registered);
+    });
+
+    it("uses the closest stage to an unmatched page stage even when the registered stage matches", () => {
+        expect(determineAudienceViews(audience, [{stage: STAGE.GCSE}], page)).toEqual([{stage: STAGE.A_LEVEL}]);
+    });
+
+    it("uses the closest stage to the registered stages when there is no exact match and no page stage", () => {
+        const context = [{stage: isPhy ? STAGE.YEAR_9 : STAGE.SCOTLAND_NATIONAL_5}];
+        expect(determineAudienceViews(audience, context)).toEqual([{stage: isPhy ? STAGE.GCSE : STAGE.A_LEVEL}]);
     });
 });
