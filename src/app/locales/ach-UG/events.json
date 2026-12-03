@@ -1,0 +1,272 @@
+{
+  "events": {
+    "addUsers": {
+      "bookingExists": "crwdns2458516:0crwdne2458516:0",
+      "disabledMessage": "crwdns2458518:0crwdne2458518:0",
+      "noResults": "crwdns2458520:0crwdne2458520:0",
+      "roleAny": "crwdns2458522:0crwdne2458522:0",
+      "schoolSetNone": "crwdns2458524:0crwdne2458524:0",
+      "schoolSetOther": "crwdns2458526:0crwdne2458526:0",
+      "searchButton": "crwdns2458528:0crwdne2458528:0",
+      "searchEmailPlaceholder": "crwdns2458530:0crwdne2458530:0",
+      "searchFamilyNamePlaceholder": "crwdns2458532:0crwdne2458532:0",
+      "tableHeaderSchoolSet": "crwdns2458534:0crwdne2458534:0",
+      "title": "crwdns2458536:0crwdne2458536:0"
+    },
+    "admin": {
+      "title": "crwdns2458538:0crwdne2458538:0"
+    },
+    "adminBooking": {
+      "bookUser": {
+        "errorTitle": "crwdns2458540:0crwdne2458540:0",
+        "successMessage": "crwdns2458542:0crwdne2458542:0",
+        "successTitle": "crwdns2458544:0crwdne2458544:0"
+      },
+      "cancel": {
+        "errorTitle": "crwdns2458546:0crwdne2458546:0"
+      },
+      "cancelReservations": {
+        "errorTitle": "crwdns2458548:0crwdne2458548:0",
+        "successMessage": "crwdns2458550:0crwdne2458550:0",
+        "successTitle": "crwdns2458552:0crwdne2458552:0"
+      },
+      "delete": {
+        "errorTitle": "crwdns2458554:0crwdne2458554:0"
+      },
+      "promote": {
+        "errorTitle": "crwdns2458556:0crwdne2458556:0"
+      },
+      "recordAttendance": {
+        "errorTitle": "crwdns2458558:0crwdne2458558:0"
+      },
+      "resendEmail": {
+        "errorTitle": "crwdns2458560:0crwdne2458560:0",
+        "successMessage": "crwdns2458562:0{{userId}}crwdne2458562:0",
+        "successTitle": "crwdns2458564:0crwdne2458564:0"
+      },
+      "reserveUsers": {
+        "errorTitle": "crwdns2458566:0crwdne2458566:0",
+        "successMessage": "crwdns2458568:0crwdne2458568:0",
+        "successTitle": "crwdns2458570:0crwdne2458570:0"
+      }
+    },
+    "adminOverviews": {
+      "errorTitle": "crwdns2458572:0crwdne2458572:0"
+    },
+    "attendance": {
+      "cancelledEventNotice": "crwdns2458574:0crwdne2458574:0",
+      "markAbsentButton": "crwdns2458576:0crwdne2458576:0",
+      "markAttendedButton": "crwdns2458578:0crwdne2458578:0",
+      "table": {
+        "attendanceHeader": "crwdns2458580:0crwdne2458580:0",
+        "medicalRequirementsHeader": "crwdns2458582:0crwdne2458582:0",
+        "surnameFilterPlaceholder": "crwdns2458584:0crwdne2458584:0"
+      },
+      "title": "crwdns2458586:0crwdne2458586:0"
+    },
+    "availability": {
+      "requestAvailable": "crwdns2458588:0crwdne2458588:0",
+      "waitingListAvailable": "crwdns2458590:0crwdne2458590:0"
+    },
+    "book": {
+      "confirmReservation": "crwdns2458592:0crwdne2458592:0",
+      "joinWaitingList": "crwdns2458594:0crwdne2458594:0",
+      "requestPlace": "crwdns2458596:0crwdne2458596:0"
+    },
+    "booking": {
+      "accessibilityHelp": "crwdns2458598:0crwdne2458598:0",
+      "accountSection": "crwdns2458600:0crwdne2458600:0",
+      "cancelConfirmMessage": "crwdns2458602:0crwdne2458602:0 crwdns2458604:0crwdne2458604:0",
+      "detailsTitle": "crwdns2458606:0crwdne2458606:0",
+      "dietary": "crwdns2458608:0crwdne2458608:0",
+      "dietaryHelp": "crwdns2458610:0crwdne2458610:0",
+      "emailSent": "crwdns2458612:0{{email}}crwdne2458612:0 crwdns2458614:0crwdne2458614:0",
+      "emailVerifyOther": "crwdns2458616:0crwdne2458616:0 crwdns2458618:0crwdne2458618:0",
+      "emailVerifySelf": "crwdns2458620:0crwdne2458620:0 crwdns2458622:0crwdne2458622:0",
+      "emergency": "crwdns2458624:0crwdne2458624:0",
+      "emergencyPhone": "crwdns2458626:0crwdne2458626:0",
+      "formTitle": "crwdns2458628:0crwdne2458628:0",
+      "jobTitle": "crwdns2458630:0crwdne2458630:0",
+      "loginToApply": "crwdns2458632:0crwdne2458632:0",
+      "loginToBook": "crwdns2458634:0crwdne2458634:0",
+      "manageReservations": "crwdns2458636:0crwdne2458636:0",
+      "naOther": "crwdns2458638:0crwdne2458638:0",
+      "naTeacher": "crwdns2458640:0crwdne2458640:0",
+      "teacherReservationWarning": "crwdns2458642:0crwdne2458642:0 crwdns2458644:0crwdne2458644:0 crwdns2458646:0crwdne2458646:0",
+      "teachingExperience": "crwdns2458648:0crwdne2458648:0",
+      "terms": "crwdns2458650:0crwdne2458650:0 crwdns2458652:0crwdne2458652:0 crwdns2458654:0crwdne2458654:0crwdns2458656:0{{siteTitle}}crwdne2458656:0crwdns2458658:0crwdne2458658:0 crwdns2458660:0crwdne2458660:0",
+      "updateInfo": "crwdns2458662:0crwdne2458662:0",
+      "verifyEmailBtn": "crwdns2458664:0crwdne2458664:0",
+      "year10": "crwdns2458666:0crwdne2458666:0",
+      "year11": "crwdns2458668:0crwdne2458668:0",
+      "year12": "crwdns2458670:0crwdne2458670:0",
+      "year13": "crwdns2458672:0crwdne2458672:0",
+      "year9": "crwdns2458674:0crwdne2458674:0",
+      "yearGroup": "crwdns2458676:0crwdne2458676:0"
+    },
+    "bookingValidation": {
+      "emergencyContactRequiredBody": "crwdns2458678:0crwdne2458678:0",
+      "emergencyContactRequiredTitle": "crwdns2458680:0crwdne2458680:0",
+      "jobTitleRequiredBody": "crwdns2458682:0crwdne2458682:0",
+      "jobTitleRequiredTitle": "crwdns2458684:0crwdne2458684:0",
+      "schoolRequiredBody": "crwdns2458686:0crwdne2458686:0",
+      "schoolRequiredTitle": "crwdns2458688:0crwdne2458688:0",
+      "yearGroupRequiredBody": "crwdns2458690:0crwdne2458690:0",
+      "yearGroupRequiredTitle": "crwdns2458692:0crwdne2458692:0"
+    },
+    "bookings": {
+      "fetch": {
+        "errorTitle": "crwdns2458694:0crwdne2458694:0"
+      }
+    },
+    "bookingsTable": {
+      "accountType": "crwdns2458696:0crwdne2458696:0",
+      "bookingCreated": "crwdns2458698:0crwdne2458698:0",
+      "bookingUpdated": "crwdns2458700:0crwdne2458700:0",
+      "emergencyName": "crwdns2458702:0crwdne2458702:0",
+      "emergencyPhone": "crwdns2458704:0crwdne2458704:0",
+      "jobYearGroup": "crwdns2458706:0crwdne2458706:0"
+    },
+    "cancel": {
+      "booking": "crwdns2458708:0crwdne2458708:0",
+      "request": "crwdns2458710:0crwdne2458710:0",
+      "reservation": "crwdns2458712:0crwdne2458712:0",
+      "waitingList": "crwdns2458714:0crwdne2458714:0"
+    },
+    "date": {
+      "seriesStarts": "crwdns2458716:0crwdne2458716:0"
+    },
+    "details": {
+      "bookedConfirmation": "crwdns2458718:0crwdne2458718:0",
+      "completeRegistration": "crwdns2458720:0crwdne2458720:0",
+      "deadlinePassed": "crwdns2458722:0crwdne2458722:0",
+      "full": "crwdns2458724:0crwdne2458724:0",
+      "fullStudentOnly": "crwdns2458726:0crwdne2458726:0",
+      "pastNotice": "crwdns2458728:0crwdne2458728:0",
+      "reservedConfirmation": "crwdns2458730:0crwdne2458730:0",
+      "spacesAvailable": "crwdns2458732:0{{spacesAvailable}}crwdne2458732:0",
+      "studentBadge": "crwdns2458734:0crwdne2458734:0",
+      "teacherBadge": "crwdns2458736:0crwdne2458736:0"
+    },
+    "emptyState": "crwdns2458738:0crwdne2458738:0",
+    "fetch": {
+      "errorTitle": "crwdns2458740:0crwdne2458740:0"
+    },
+    "label": {
+      "when": "crwdns2458742:0crwdne2458742:0"
+    },
+    "leaderRestriction": "crwdns2458744:0crwdne2458744:0",
+    "loadErrorTitle": "crwdns2458746:0crwdne2458746:0",
+    "loadMoreButton": "crwdns2458748:0crwdne2458748:0",
+    "manage": {
+      "addToWaitingList": "crwdns2458750:0crwdne2458750:0",
+      "bookingRequest": "crwdns2458752:0crwdne2458752:0",
+      "confirmReservation": "crwdns2458754:0crwdne2458754:0"
+    },
+    "manageBookings": {
+      "actions": {
+        "promote": "crwdns2458756:0crwdne2458756:0",
+        "resendEmail": "crwdns2458758:0crwdne2458758:0"
+      },
+      "confirmCancel": "crwdns2458760:0crwdne2458760:0",
+      "confirmDelete": "crwdns2458762:0crwdne2458762:0",
+      "confirmPromote": "crwdns2458764:0crwdne2458764:0",
+      "confirmResendEmail": "crwdns2458766:0crwdne2458766:0",
+      "emailDropdown": {
+        "item": "crwdns2458768:0{{bookingStatus}}crwdne2458768:0"
+      },
+      "emptyState": "crwdns2458770:0crwdne2458770:0",
+      "exportCsv": "crwdns2458772:0crwdne2458772:0",
+      "table": {
+        "medicalDietary": "crwdns2458774:0crwdne2458774:0",
+        "reservedById": "crwdns2458776:0crwdne2458776:0"
+      },
+      "title": "crwdns2458778:0crwdne2458778:0"
+    },
+    "modal": {
+      "applyPastDeadline": "crwdns2458780:0crwdne2458780:0",
+      "bookNow": "crwdns2458782:0crwdne2458782:0"
+    },
+    "notFound": "crwdns2458784:0crwdne2458784:0",
+    "overview": {
+      "title": "crwdns2458786:0crwdne2458786:0"
+    },
+    "page": {
+      "errorLoading": "crwdns2458788:0crwdne2458788:0",
+      "help": "crwdns2458790:0crwdne2458790:0",
+      "listHeading": "crwdns2458792:0crwdne2458792:0",
+      "noResults": "crwdns2458794:0crwdne2458794:0",
+      "showingCount": "crwdns2458796:0{{loadedCount}}crwdnd2458796:0{{total}}crwdne2458796:0"
+    },
+    "reservations": {
+      "additionalInfoDescription": "crwdns2458798:0crwdne2458798:0 crwdns2458800:0crwdne2458800:0 crwdns2458802:0crwdne2458802:0 crwdns2458804:0crwdne2458804:0",
+      "additionalInfoTitle": "crwdns2458806:0crwdne2458806:0",
+      "cancelButton": "crwdns2458808:0crwdne2458808:0",
+      "contactEmail": "crwdns2458810:0crwdne2458810:0",
+      "createGroupsPrompt": "crwdns2458812:0crwdne2458812:0",
+      "currentReservations": "crwdns2458814:0crwdne2458814:0",
+      "emailNotVerified": "crwdns2458816:0crwdne2458816:0",
+      "limitWarning": "crwdns2458818:0{{maxReservations}}crwdne2458818:0",
+      "loadingMembers": "crwdns2458820:0crwdne2458820:0",
+      "noBookings": "crwdns2458822:0crwdne2458822:0",
+      "noGroupReservations": "crwdns2458824:0crwdne2458824:0",
+      "noMembers": "crwdns2458826:0crwdne2458826:0 crwdns2458828:0crwdne2458828:0",
+      "otherStudents": "crwdns2458830:0crwdne2458830:0",
+      "reserveButton": "crwdns2458832:0crwdne2458832:0",
+      "reservedBy": "crwdns2458834:0crwdne2458834:0",
+      "reservedByYou": "crwdns2458836:0crwdne2458836:0",
+      "selectGroup": "crwdns2458838:0crwdne2458838:0",
+      "selectGroupHint": "crwdns2458840:0crwdne2458840:0",
+      "supervisorContactDescription": "crwdns2458842:0crwdne2458842:0",
+      "supervisorContactTitle": "crwdns2458844:0crwdne2458844:0",
+      "title": "crwdns2458846:0crwdne2458846:0"
+    },
+    "selectedDetails": {
+      "eventLabel": "crwdns2458848:0crwdne2458848:0",
+      "placesAvailableLabel": "crwdns2458850:0crwdne2458850:0",
+      "prepWorkDeadlineLabel": "crwdns2458852:0crwdne2458852:0",
+      "startDateLabel": "crwdns2458854:0crwdne2458854:0",
+      "statusLabel": "crwdns2458856:0crwdne2458856:0",
+      "title": "crwdns2458858:0crwdne2458858:0"
+    },
+    "selfBooking": {
+      "book": {
+        "successMessage": "crwdns2458860:0crwdne2458860:0",
+        "successTitle": "crwdns2458862:0crwdne2458862:0"
+      },
+      "cancel": {
+        "errorTitle": "crwdns2458864:0crwdne2458864:0",
+        "successMessage": "crwdns2458866:0crwdne2458866:0",
+        "successTitle": "crwdns2458868:0crwdne2458868:0"
+      },
+      "waitingList": {
+        "confirmedMessage": "crwdns2458870:0crwdne2458870:0",
+        "confirmedTitle": "crwdns2458872:0crwdne2458872:0",
+        "requestReceivedTitle": "crwdns2458874:0crwdne2458874:0"
+      }
+    },
+    "showingCount": "crwdns2458876:0{{shownCount}}crwdnd2458876:0{{totalCount}}crwdne2458876:0",
+    "status": {
+      "bookingDeadlineSoon": "crwdns2458878:0crwdne2458878:0",
+      "expired": "crwdns2458880:0crwdne2458880:0",
+      "onWaitingList": "crwdns2458882:0crwdne2458882:0"
+    },
+    "studentOnly": {
+      "contact": "crwdns2458884:0crwdne2458884:0 crwdns2458886:0crwdne2458886:0"
+    },
+    "tableAttendedHeader": "crwdns2458888:0crwdne2458888:0",
+    "tableConfirmedHeader": "crwdns2458890:0crwdne2458890:0",
+    "tableDateHeader": "crwdns2458892:0crwdne2458892:0",
+    "tableWaitingHeader": "crwdns2458894:0crwdne2458894:0",
+    "userBooking": {
+      "authorisationLabel": "crwdns2458896:0crwdne2458896:0",
+      "bookingTitle": "crwdns2458898:0{{givenName}}crwdnd2458898:0{{familyName}}crwdne2458898:0",
+      "dataWarning": "crwdns2458900:0crwdne2458900:0 crwdns2458902:0crwdne2458902:0 crwdns2458904:0{{siteTitle}}crwdne2458904:0",
+      "errorMessage": "crwdns2458906:0crwdne2458906:0",
+      "optionEmailOwner": "crwdns2458908:0crwdne2458908:0",
+      "optionOther": "crwdns2458910:0crwdne2458910:0",
+      "optionTelephoneOwner": "crwdns2458912:0crwdne2458912:0",
+      "waitingListTitle": "crwdns2458914:0{{givenName}}crwdnd2458914:0{{familyName}}crwdne2458914:0"
+    }
+  }
+}
