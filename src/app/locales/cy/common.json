@@ -1,1 +1,442 @@
-{}
+{
+  "accessibility": {
+    "dragAndDropLabel": "",
+    "dropdownLabel": "",
+    "inputModeTitle": ""
+  },
+  "accordion": {
+    "completion": {
+      "allCorrect": "",
+      "allIncorrect": "",
+      "notAttempted": "",
+      "someIncorrect": ""
+    },
+    "partLabel": ""
+  },
+  "banners": {
+    "emailVerification": {
+      "dismissButton": "",
+      "heading": ""
+    },
+    "research": {
+      "dismissButton": ""
+    }
+  },
+  "button": {
+    "addMatchingRule": "",
+    "assign": "",
+    "back": "",
+    "bookPlace": "",
+    "cancel": "",
+    "changePassword": "",
+    "close": "",
+    "closeModal": "",
+    "confirm": "",
+    "connect": "",
+    "continue": "",
+    "createAccount": "",
+    "createGroup": "",
+    "createNewGroup": "",
+    "delete": "",
+    "deleteAllCurves": "",
+    "deleteGroup": "",
+    "deleteMatchingRule": "",
+    "deleteSelectedCurve": "",
+    "details": "",
+    "downloadAssignmentsCsv": "",
+    "downloadCsv": "",
+    "downloadTestsCsv": "",
+    "duplicateAndEdit": "",
+    "emailUsers": "",
+    "expand": "",
+    "extendDueDate": "",
+    "findOutMore": "",
+    "getTeacherAccount": "",
+    "help": "",
+    "home": "",
+    "iAmATeacher": "",
+    "inviteUsers": "",
+    "leaveGroup": "",
+    "loadMore": "",
+    "logIn": "",
+    "logOut": "",
+    "manage": "",
+    "manageGroups": "",
+    "menu": "",
+    "next": "",
+    "ok": "",
+    "preview": "",
+    "previous": "",
+    "printPage": "",
+    "readMore": "",
+    "remove": "",
+    "resendVerificationEmail": "",
+    "reset": "",
+    "resetPassword": "",
+    "seeMoreEvents": "",
+    "sendEmails": "",
+    "setAsAssignment": "",
+    "setTest": "",
+    "show": "",
+    "signUp": "",
+    "submit": "",
+    "unassign": "",
+    "unsave": "",
+    "update": "",
+    "viewMore": "",
+    "viewTests": ""
+  },
+  "cards": {
+    "imageAlt": ""
+  },
+  "clientError": {
+    "concepts": {
+      "loadError": ""
+    },
+    "contentNotFound": "",
+    "defaultTitle": "",
+    "fragmentNotFound": "",
+    "heading": "",
+    "notFound": {
+      "message": "",
+      "offlineMessage": "It looks like you're offline. You may want to check your internet connection, and then refresh this page to try again.<br/>If you are still having issues, please <webmasterEmail>let us know</webmasterEmail>.",
+      "offlineTitle": "",
+      "reportPrompt": "Expecting to find something here?<contactAction>Let us know<srOnly> about this missing page</srOnly></contactAction>.",
+      "title": ""
+    },
+    "offlineMessage": "It looks like you're offline. You may want to check your internet connection, and then refresh this page to try again.<br/>If you are still having issues, please <contactLink>let us know</contactLink>.",
+    "offlineWarning": "",
+    "recoveryOptions": "",
+    "sessionExpired": {
+      "breadcrumbTitle": "",
+      "contactSupport": "",
+      "heading": "",
+      "retryInstructions": ""
+    },
+    "skills": {
+      "loadError": "",
+      "saveError": ""
+    },
+    "statusCode": "",
+    "userInfo": {
+      "errorDetails": "",
+      "sectionTitle": ""
+    }
+  },
+  "clipboard": {
+    "copiedTooltip": "",
+    "copyAriaLabel": "",
+    "copyButton": ""
+  },
+  "cookieConsent": {
+    "accept": "",
+    "anvil": {
+      "title": ""
+    },
+    "desmos": {
+      "title": ""
+    },
+    "geogebra": {
+      "title": ""
+    },
+    "youtube": {
+      "title": ""
+    }
+  },
+  "dateInput": {
+    "clearButtonLabel": "",
+    "clearButtonLabel_birth": "",
+    "dayLabel": "",
+    "dayLabel_birth": "",
+    "monthLabel": "",
+    "monthLabel_birth": "",
+    "yearLabel": "",
+    "yearLabel_birth": ""
+  },
+  "error": {
+    "emailRequestFailed": "",
+    "eventBookingFailed": "",
+    "fetchGroups": "",
+    "invalidCharacters": "",
+    "invalidEmailAddress": "",
+    "loadConcept": "",
+    "loadPage": "",
+    "loadQuestion": "",
+    "loadTopic": "",
+    "noEmailToVerify": "",
+    "selectGroup": "",
+    "tooManyAttempts": "",
+    "updateAccount": "",
+    "validName": ""
+  },
+  "form": {
+    "elements": {
+      "requiredError": "",
+      "trueFalseAccessibilityLabel": ""
+    },
+    "requiredField": ""
+  },
+  "label": {
+    "aLevel": "",
+    "accessibilityRequirements": "",
+    "accountVerificationNote": "We will be in touch shortly. Please note that account verification is a manual process and may take a few days.",
+    "all": "",
+    "any": "",
+    "assignments": "",
+    "bookingDeadline": "",
+    "bookingDeadlineLabel": "",
+    "cambridgeUniversity": "",
+    "contactName": "",
+    "created": "",
+    "difficultiesTooltip": "",
+    "difficulty": "",
+    "dragToReorder": "",
+    "due": "",
+    "dueDateLabel": "",
+    "emailAddress": "",
+    "emailOptOutNote": "Users who have opted out of this type of email will not receive anything. Administrative emails cannot be opted out of and should be avoided.",
+    "emailPreferencesDescription": "Get important information about the {{siteTitle}} programme delivered to your inbox. These settings can be changed at any time.",
+    "emailPreviewNote": "",
+    "emailSubject": "",
+    "emailType": "",
+    "emailTypeAdminUrgent": "",
+    "emailTypeDescription": "",
+    "emailTypeNewsUpdates": "",
+    "eventLeaderRestriction": "",
+    "eventLocation": "",
+    "feedbackMode": "",
+    "filterByAssigner": "",
+    "filterByGroup": "",
+    "filterByStatus": "",
+    "filterByTitle": "",
+    "filters": "",
+    "findByUserRole": "",
+    "findUserByEmail": "",
+    "findUserByFamilyName": "",
+    "firstName": "",
+    "followUs": "",
+    "gender": "",
+    "groupName": "",
+    "groups": "",
+    "key": "",
+    "lastName": "",
+    "location": "",
+    "makeSelection": "",
+    "newPassword": "",
+    "none": "",
+    "notes": "",
+    "password": "",
+    "passwordMinLength": "",
+    "passwordStrength": "",
+    "questionNumber": "",
+    "questions": "",
+    "rememberMe": "",
+    "role": "",
+    "school": "",
+    "selectOrCreateGroup": "",
+    "setBy": "",
+    "sidebar": "",
+    "skipToContent": "",
+    "someoneElse": "",
+    "sortBy": "",
+    "stage": "",
+    "startDate": "",
+    "startDateLabel": "",
+    "status": "",
+    "teacherAccountRequestSubject": "",
+    "teacherConnectionCode": "",
+    "topic": "",
+    "unit": "",
+    "university": "",
+    "userAgent": "",
+    "userId": "",
+    "userSelectionDescription": "",
+    "value": "",
+    "verificationCode": ""
+  },
+  "listViews": {
+    "action": {
+      "takeTest": "",
+      "viewTest": ""
+    },
+    "hiddenFromTeachers": "",
+    "moveDown": "",
+    "moveUp": "",
+    "noTitle": "",
+    "question": {
+      "label": ""
+    },
+    "visibleToStudents": ""
+  },
+  "modal": {
+    "help": {
+      "title": ""
+    },
+    "nextPageAriaLabel": "",
+    "pageIndicatorAriaLabel": "",
+    "questionReminder": {
+      "hideButton": "",
+      "showButton": ""
+    }
+  },
+  "navigation": {
+    "scrollToTop": "",
+    "search": {
+      "closeLabel": "",
+      "openLabel": ""
+    },
+    "supersededDeprecated": {
+      "bookBoardTip": "",
+      "deprecatedTitle": "",
+      "deprecatedUnsupported": "",
+      "deprecatedWarning": "",
+      "supersededEditPrompt": "",
+      "supersededTitle": "",
+      "teacherNote": ""
+    }
+  },
+  "notifications": {
+    "assignmentTitle": "",
+    "dueDateMessage": "",
+    "goToAssignmentButton": "",
+    "goToTestButton": "",
+    "survey": {
+      "acceptButton": "",
+      "declineButton": "",
+      "postponeButton": "",
+      "prompt": ""
+    },
+    "testTitle": ""
+  },
+  "pageMetadata": {
+    "visuallyHiddenTitle": ""
+  },
+  "printButton": {
+    "withHints": {
+      "label": "",
+      "title": ""
+    },
+    "withoutHints": {
+      "label": "",
+      "title": ""
+    }
+  },
+  "reportButton": {
+    "label": ""
+  },
+  "role": {
+    "admin": "",
+    "contentEditor": "",
+    "student": "",
+    "teacher": "",
+    "tutor": ""
+  },
+  "search": {
+    "error": {
+      "failed": "Failed to search. Please try again later."
+    },
+    "errorTitle": "",
+    "filter": {
+      "placeholder": ""
+    },
+    "results": {
+      "heading": ""
+    },
+    "shortcuts": {
+      "teacherConnect": {
+        "summary": "",
+        "title": ""
+      }
+    }
+  },
+  "serverError": {
+    "heading": "",
+    "suggestions": ""
+  },
+  "shareLink": {
+    "buttonTitle": "",
+    "hideButtonLabel": "",
+    "inputAriaLabel": "",
+    "showButtonLabel": ""
+  },
+  "status": {
+    "accountUpdated": "",
+    "attempted": "",
+    "checkInbox": "",
+    "comingSoon": "",
+    "completed": "",
+    "correct": "",
+    "emailRequestMade": "",
+    "incorrect": "",
+    "loading": "",
+    "no": "",
+    "noData": "",
+    "noFeedback": "",
+    "noGroupsAssigned": "",
+    "noResults": "",
+    "notAttempted": "",
+    "notLoggedIn": "",
+    "notStarted": "",
+    "off": "",
+    "on": "",
+    "online": "",
+    "overdue": "",
+    "requestedPlace": "",
+    "sortDisabled": "Sorting is disabled until all question decks have been loaded. Increase the display limit to load all question decks.",
+    "testSubmitted": "",
+    "yes": ""
+  },
+  "table": {
+    "actions": "",
+    "bookingStatus": "",
+    "dueDate": "",
+    "email": "",
+    "groups": "",
+    "lastSeen": "",
+    "memberSince": "",
+    "name": "",
+    "role": "",
+    "stagesAndDifficulties": "",
+    "title": ""
+  },
+  "tabs": {
+    "fallbackTitle": ""
+  },
+  "title": {
+    "accountDetails": "",
+    "accountSettings": "",
+    "adaComputerScience": "",
+    "admin": "",
+    "adminEmails": "",
+    "adminTools": "",
+    "authenticationError": "",
+    "contactUs": "",
+    "contentErrors": "",
+    "emailPreferences": "",
+    "error": "",
+    "eventDetails": "",
+    "events": "",
+    "featureFlags": "",
+    "glossary": "",
+    "markdownBuilder": "",
+    "myAda": "",
+    "myProgress": "",
+    "overview": "",
+    "preferences": "",
+    "questions": "",
+    "relatedQuestions": "",
+    "research": "",
+    "resources": "",
+    "search": "",
+    "searchGlossary": "",
+    "searchQuestions": "",
+    "searchTests": "",
+    "sessionExpired": "",
+    "staging": "",
+    "teacherSupport": "",
+    "test": "",
+    "tests": "",
+    "userManager": "",
+    "userSelection": ""
+  }
+}
