@@ -20,16 +20,16 @@ export const RevisionModeToggle = () => {
 
     return <>
         <div className="d-flex align-items-center justify-content-center">
-            Question attempts
+            Revision mode
             <i id="question-attempts-help" className="icon icon-info icon-inline ms-1" />
             <UncontrolledTooltip placement="top" target="question-attempts-help">
-                This feature lets you answer questions that you have answered before, without seeing your old answer. It&apos;s useful if you are reviewing a topic before a test or exam.
+                When set to on, your previous answers are hidden. This can be helpful when revising a topic.
             </UncontrolledTooltip>
         </div>
         <StyledToggle
             checked={userPreferences?.DISPLAY_SETTING?.HIDE_QUESTION_ATTEMPTS ?? false}
-            falseLabel="Show previous"
-            trueLabel="Hide previous"
+            falseLabel="On"
+            trueLabel="Off"
             onChange={event => {
                 if (!user?.loggedIn) return;
                 void updateCurrentUser({
