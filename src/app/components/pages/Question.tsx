@@ -88,7 +88,7 @@ export const Question = ({questionIdOverride, preview}: QuestionPageProps) => {
         ifNotFound={<NotFound />}
         thenRender={doc => {
             const isFastTrack = doc && doc.type === DOCUMENT_TYPE.FAST_TRACK_QUESTION;
-            const audienceViews = determineAudienceViews(doc.audience, registeredContext, pageContext);
+            const audienceViews = determineAudienceViews(doc.audience, registeredContext, gameboardId ? undefined : pageContext);
 
             return <GameboardContext.Provider value={navigation.currentGameboard}>
                 <PageContainer className="no-shadow" data-bs-theme={pageContext?.subject}

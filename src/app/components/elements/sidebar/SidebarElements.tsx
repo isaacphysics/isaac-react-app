@@ -171,7 +171,7 @@ export const QuestionLink = (props: React.HTMLAttributes<HTMLLIElement> & Questi
 
     const registeredContext = user && user.loggedIn && user.registeredContexts || undefined;
     const pageContext = useAppSelector(selectors.pageContext.context);
-    const audienceViews = determineAudienceViews(question.audience, registeredContext, !isDefined(gameboardId) ? pageContext : undefined);
+    const audienceViews = determineAudienceViews(question.audience, registeredContext, isDefined(gameboardId) ? undefined : pageContext);
     const filteredAudienceViews = filterAudienceViewsByProperties(audienceViews, AUDIENCE_DISPLAY_FIELDS);
 
     const boardUrlParams = isDefined(gameboardId) ? `?board=${gameboardId}` : "";
