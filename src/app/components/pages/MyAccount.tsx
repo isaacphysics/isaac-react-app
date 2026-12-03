@@ -64,7 +64,7 @@ import {showEmailChangeModal} from "../elements/modals/EmailChangeModal";
 import { PageContainer } from '../elements/layout/PageContainer';
 import { MyAccountSidebar } from '../elements/sidebar/MyAccountSidebar';
 import { MyAdaSidebar } from '../elements/sidebar/MyAdaSidebar';
-import { UserTheme } from '../elements/panels/UserTheme';
+import { UserPreferences } from '../elements/panels/UserPreferences';
 
 // Avoid loading the (large) QRCode library unless necessary:
 const UserMFA = lazy(() => import("../elements/panels/UserMFA"));
@@ -477,7 +477,7 @@ export const MyAccount = ({user}: AccountPageProps) => {
                                 id={accountPanelId(ACCOUNT_TAB.theme)}
                                 aria-labelledby={accountTabId(ACCOUNT_TAB.theme)}
                             >
-                                <UserTheme setDisplaySettings={setDisplaySettings} />
+                                <UserPreferences displaySettings={myUserPreferences?.DISPLAY_SETTING ?? {}} setDisplaySettings={setDisplaySettings} editingOtherUser={editingOtherUser} />
                             </TabPane>}
                             {!isTabHidden(ACCOUNT_TAB.passwordreset) && <TabPane
                                 tabId={ACCOUNT_TAB.passwordreset}

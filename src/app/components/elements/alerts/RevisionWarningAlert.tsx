@@ -2,6 +2,7 @@ import React from "react";
 import {AppState, selectors, useAppSelector} from "../../../state";
 import {RenderNothing} from "../RenderNothing";
 import { Alert } from "reactstrap";
+import { siteSpecific } from "../../../services";
 
 export function RevisionWarningAlert() {
 
@@ -23,7 +24,7 @@ export function RevisionWarningAlert() {
                         : "in the last week";
 
         return <Alert color="warning" className={"no-print"}>
-            <span>You are currently in <a href="\account#betafeatures">revision mode</a> which hides your previous attempts.</span>
+            <span>You are currently in <a href={siteSpecific("/account#preferences", "/account#betafeatures")}>revision mode</a> which hides your previous attempts.</span>
             {timespan && <>
                 <br/><br/><span>You answered this question correctly {timespan}.</span>
             </>}

@@ -5,9 +5,12 @@ import { Alert, Label } from "reactstrap";
 import { LightnessTheme, lightnessThemes, useLightnessTheme } from "../../../services/theme";
 import classNames from "classnames";
 import { Link } from "react-router-dom";
+import { RevisionModeInput } from "./UserBetaFeatures";
 
-interface UserThemeProps {
+interface UserPreferencesProps {
+    displaySettings: DisplaySettings;
     setDisplaySettings: (ds: DisplaySettings | ((oldDs?: DisplaySettings) => DisplaySettings)) => void;
+    editingOtherUser: boolean;
 }
 
 interface ThemeSelectorProps {
@@ -23,14 +26,20 @@ const ThemeSelector = ({theme, isCurrentTheme, onChange}: ThemeSelectorProps) =>
     </button>;
 };
 
-export const UserTheme = ({setDisplaySettings}: UserThemeProps) => {
+export const UserPreferences = ({displaySettings, setDisplaySettings, editingOtherUser}: UserPreferencesProps) => {
     const currentTheme = useLightnessTheme();
 
     return <MyAccountTab
         leftColumn={<>
-            <h2 className="h3">Theme</h2>
+            <h2 className="h3">Preferences</h2>
         </>}
         rightColumn={<>
+            {!editingOtherUser && <section className="mb-4">
+                <h3 className="h5 mb-3">Revision mode</h3>
+                <b><RevisionModeInput displaySettings={displaySettings} setDisplaySettings={setDisplaySettings}/></b>
+                <p id="revision-helptext">{`This feature lets you answer questions again, even if you've answered them before. It's useful if you are reviewing a topic before a test or exam.`}</p>
+            </section>}
+            <h3 className="h5">Theme</h3>
             <span>Here you can select your preferred site theme.</span>
             <div className="d-flex gap-4 mt-4">
                 {Object.values(lightnessThemes).map((theme) => <ThemeSelector 
