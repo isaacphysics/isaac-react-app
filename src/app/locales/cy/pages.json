@@ -1,1 +1,69 @@
-{}
+{
+  "contact": {
+    "faq": {
+      "heading": "",
+      "text": ""
+    },
+    "form": {
+      "errorMessage": "",
+      "heading": "",
+      "maxLengthWarning": "",
+      "messageLabel": "",
+      "subjectLabel": "",
+      "successMessage": ""
+    },
+    "formErrorTitle": "",
+    "preset": {
+      "accountDeletionMessage": "",
+      "accountDeletionSubject": "",
+      "contentProblemPlaceholder": "",
+      "contentProblemSection": "",
+      "contentProblemSubject": "",
+      "pageNotFoundMessage": "",
+      "pageNotFoundSubject": "",
+      "teacherAccountMessage": ""
+    },
+    "problems": {
+      "heading": "",
+      "text": ""
+    },
+    "social": {
+      "text": ""
+    }
+  },
+  "contextPicker": {
+    "resetButton": ""
+  },
+  "homepage": {
+    "video": {
+      "altText": "",
+      "copyLink": "",
+      "linkCopied": "",
+      "thumbnailAlt": "",
+      "title": ""
+    }
+  },
+  "news": {
+    "displayErrorTitle": "",
+    "emptyState": "",
+    "errorTitle": ""
+  },
+  "profiles": {
+    "featured": {
+      "emailLinkLabel": ""
+    }
+  },
+  "quantumMechanicsPrimer": {
+    "title": ""
+  },
+  "revision": {
+    "alert": {
+      "correctAnswerTimespan": "",
+      "lastMonth": "",
+      "lastTwelveMonths": "",
+      "lastWeek": "",
+      "modeNotice": "",
+      "overOneYear": ""
+    }
+  }
+}
