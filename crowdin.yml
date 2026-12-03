@@ -3,3 +3,5 @@ files:
     translation: /src/app/locales/%locale%/%file_name%.%file_extension%
     ignore:
       - /src/app/locales/en/sci.json
+export_languages:
+  - cy
