@@ -1,1 +1,436 @@
-{}
+{
+  "account": {
+    "accessibility": {
+      "description": "",
+      "inaccessibleWarning": {
+        "helpText": "",
+        "label": ""
+      },
+      "mathml": {
+        "helpText": "",
+        "label": ""
+      },
+      "nonDraggingInputs": {
+        "helpText": "",
+        "label": ""
+      },
+      "reducedMotion": {
+        "helpText": "Enabling this will reduce motion effects on the platform. Browser preference will take priority over this setting.",
+        "label": ""
+      },
+      "title": ""
+    },
+    "betaFeatures": {
+      "description": "",
+      "hideAttemptsLabel": "",
+      "openAiConsentLabel": "",
+      "openAiHelp": "We use a large language model (LLM) to mark free-text questions on the site. We only send your answer to OpenAI, we do not send any personal data.",
+      "title": ""
+    },
+    "changeSchools": {
+      "checkConnections": "Check your <strong><connectionsLink>connections</connectionsLink></strong>. Remove any connections with old colleagues and students.",
+      "checkGroups": "Check your <strong><groupsLink>groups</groupsLink></strong>. Delete any groups that you will no longer teach.",
+      "faqReference": "",
+      "intro": "",
+      "title": ""
+    },
+    "context": {
+      "removeRow": ""
+    },
+    "country": {
+      "label": "",
+      "validationError": ""
+    },
+    "customise": {
+      "description": "Answering these questions will help us personalise the platform for you. You can skip this or change your answers at any time.",
+      "title": ""
+    },
+    "deletion": {
+      "confirmButton": "",
+      "confirmWarning": "",
+      "deleteButton": "",
+      "errorTitle": "",
+      "failedTitle": "",
+      "noToken": "You must have a valid token to delete your account. Visit your <accountLink>account page</accountLink> to generate a new email with a token.",
+      "notLoggedIn": "",
+      "reasonAccidental": "",
+      "reasonMultiple": "",
+      "reasonNewAccount": "",
+      "reasonNoLongerNeed": "",
+      "reasonOther": "",
+      "selectReason": "",
+      "successMessage": "",
+      "successTitle": "",
+      "title": "",
+      "tutorRestriction": "Only student accounts can be deleted automatically. Please <contactLink>contact us</contactLink> to request account deletion."
+    },
+    "deletionSuccess": {
+      "title": ""
+    },
+    "editUser": {
+      "title": ""
+    },
+    "emailChange": {
+      "confirmQuestion": "",
+      "explanation": "You have changed your account email address. This new email address won't be used until you click the verification link sent to it. Until then, we will use the old email address and you will still need to use that when logging in by email and password.",
+      "title": ""
+    },
+    "emailPreferences": {
+      "validationError": ""
+    },
+    "gender": {
+      "options": {
+        "female": "",
+        "male": "",
+        "other": "",
+        "preferNotToSay": ""
+      }
+    },
+    "linkedAccounts": {
+      "link": "",
+      "otherTitle": "",
+      "unlink": ""
+    },
+    "logOut": {
+      "description": "This button will log you out on all devices, including this one. You might want to do this if you forgot to log out on a shared device like a school computer.",
+      "title": ""
+    },
+    "mfa": {
+      "changeDeviceButton": "",
+      "configureTitle": "",
+      "disableForUserButton": "",
+      "enableButton": "",
+      "qrAltText": "",
+      "statusDisabled": "",
+      "statusEnabled": "",
+      "statusLabel": "",
+      "stepOne": "",
+      "stepTwo": "",
+      "title": ""
+    },
+    "preferences": {
+      "booleanNotationLabel": "",
+      "description": "Answering these questions will help us personalise the platform for you. You can skip this or change your answers at any time under My Account.",
+      "preferredLanguageLabel": "",
+      "saveButton": "",
+      "skipButton": "",
+      "title": ""
+    },
+    "profile": {
+      "description": "",
+      "disableWarnings": "",
+      "disableWarningsWarning": "If your IT department is unable to assist, you can disable banner warnings on the site for this browser. We strongly recommend against this. Unverified email addresses may lead to issues with account recovery and you may miss important security notifications from {{siteTitle}}.",
+      "emailBlockedInfo": "In some situations, schools or departments block email from external sites like ours, which may prevent you from receiving verification emails. If this is the case, please contact your IT department to see if they can allow emails from {{siteTitle}}. We have a <emailHelpLink>help page</emailHelpLink> regarding our email setup that may be of use.",
+      "emailSent": "",
+      "emailUnverified": "Your email address is unverified. This may affect your ability to receive important notifications, and you will not be eligible to enter events and competitions.",
+      "optionReversible": "",
+      "otherOptions": "",
+      "requestVerification": "",
+      "restoreWarnings": "",
+      "success": "",
+      "warningsDisabledMessage": "",
+      "warningsDisabledTitle": "",
+      "warningsRestoredMessage": "",
+      "warningsRestoredTitle": ""
+    },
+    "releaseAccess": {
+      "confirmBody": "Are you sure you want to end your access to <strong>{{firstName}} {{lastName}}</strong>'s data?<br/>You will need to ask them to grant access again in the future if you change your mind.",
+      "title": ""
+    },
+    "releaseAll": {
+      "confirmBody": "Are you sure you want to end your access to all students' data?<br/>You will need to ask them to grant access again in the future if you change your mind.",
+      "title": ""
+    },
+    "requiredInfo": {
+      "privacyNote": "Providing a few extra pieces of information helps us understand the usage of {{siteTitle}} across the UK and beyond. Full details on how we use your personal information can be found in our <privacyPolicyLink>Privacy Policy</privacyPolicyLink>.",
+      "updateButtonDesktop": ""
+    },
+    "revokeAccess": {
+      "confirmBody": "The user <strong>{{teacherName}}</strong> will no longer be able to access your data.<br/>Are you sure you want to revoke access for this user?",
+      "title": ""
+    },
+    "roleMessage": "",
+    "saveButton": "",
+    "school": {
+      "placeholder": "",
+      "useAsName": "",
+      "validationError": ""
+    },
+    "security": {
+      "addPasswordButton": "",
+      "currentPasswordLabel": "",
+      "description": "",
+      "resetProcessing": "",
+      "title": ""
+    },
+    "sharingData": {
+      "confirmBody": "",
+      "privacyNote": "",
+      "rememberNote": "",
+      "title": ""
+    },
+    "theme": {
+      "darkModeWarning": "Please note that dark mode is a new and extensive feature and, as such, certain areas of the site may not yet be fully optimised for this theme. We also cannot guarantee e.g. AA accessibility compliance for dark mode at this time.<lineBreak1/><lineBreak2/>If you encounter any issues, particularly regarding legibility, please report them to us via the <contactLink>contact form</contactLink> for further investigation. Please include a link to the page containing the issue if possible.",
+      "description": "",
+      "title": ""
+    },
+    "tutorRequest": {
+      "alreadyTutor": "",
+      "errorContact": "",
+      "formInstruction": "",
+      "formIntro": "{{siteTitle}}You must have verified your account email address. If any of the information is incorrect or missing, you can amend it on your <accountLink>My account</accountLink> page.",
+      "reasonLabel": "",
+      "submittedThanks": "",
+      "title": ""
+    },
+    "unsavedChanges": {
+      "leaveConfirm": "If you leave this page without saving, your account changes will be lost. Are you sure you would like to leave?",
+      "tabSwitchConfirm": "You have unsaved changes on this page. Are you sure you want to leave without saving?"
+    },
+    "update": {
+      "fillAllFields": "",
+      "incompleteFields": "",
+      "notUpdatedTitle": "",
+      "otherSuccessMessage": "",
+      "submitButton": "",
+      "successTitle": ""
+    },
+    "updateError": {
+      "genericToastMessage": "Something went wrong. Please make sure all required fields have been filled in and try again.",
+      "toastMessage": "",
+      "toastTitle": ""
+    },
+    "upgrade": {
+      "errorTitle": "",
+      "successMessage": "",
+      "successTitle": ""
+    }
+  },
+  "auth": {
+    "accountLink": {
+      "ariaLabel": ""
+    },
+    "ageCheckFailed": {
+      "heading": "",
+      "restrictionMessage": ""
+    },
+    "callback": {
+      "signingIn": ""
+    },
+    "consent": {
+      "explanation": "",
+      "readMore": "",
+      "schoolNote": "",
+      "title": ""
+    },
+    "contact": {
+      "ariaLabel": "",
+      "link": ""
+    },
+    "continueGuest": "",
+    "dob": {
+      "invalidDate": "",
+      "label": ""
+    },
+    "emailInput": {
+      "validationError": ""
+    },
+    "emailVerification": {
+      "requestSuccessMessage": "",
+      "requestSuccessTitle": "",
+      "successMessage": "",
+      "successTitle": ""
+    },
+    "formIntro": "",
+    "google": {
+      "logoAlt": ""
+    },
+    "linkAccount": {
+      "failureMessage": ""
+    },
+    "login": {
+      "heading": "",
+      "passwordLength": ""
+    },
+    "loginFailure": {
+      "toastMessage": ""
+    },
+    "loginRedirect": {
+      "failureMessage": ""
+    },
+    "logout": {
+      "failureMessage": "",
+      "loggingOut": ""
+    },
+    "logoutEverywhere": {
+      "failureMessage": ""
+    },
+    "mfa": {
+      "disableErrorTitle": "",
+      "disableSuccessMessage": "",
+      "disableSuccessTitle": "",
+      "errorWithVerificationCode": "",
+      "secretErrorTitle": "",
+      "setupErrorTitle": "",
+      "setupSuccessMessage": "",
+      "setupSuccessTitle": ""
+    },
+    "microsoft": {
+      "buttonLabel": "",
+      "logoAlt": ""
+    },
+    "modalBody": "You need to be logged in to your account to <saveProgress>save your answers and progress</saveProgress>. If you don't have an account, you can <signUpFree>sign up today for free</signUpFree>.",
+    "modalTitle": "",
+    "notLinked": {
+      "explanation": "We've found an {{siteName}} account with the email address from this {{provider}} account. However, the {{siteAccountName}} account isn't configured to allow access to this {{providerAccount}} account. You've either not enabled sign-in with {{signInProvider}} on your {{siteAccount}} account, or you used a different {{alternateProvider}} account to log in.",
+      "readMore": "",
+      "switchAccount": "",
+      "title": ""
+    },
+    "orSection": "",
+    "page": {
+      "ariaLabel": "",
+      "ssoHeading": ""
+    },
+    "pageTitle": "",
+    "password": {
+      "forgotten": "",
+      "minLengthHint": ""
+    },
+    "passwordInput": {
+      "hideButton": "",
+      "invalidFeedback": ""
+    },
+    "passwordReset": {
+      "breadcrumbTitle": "",
+      "completedTitle": "",
+      "errorTitle": "",
+      "failedTitle": "",
+      "failureMessage": "",
+      "noTokenMessage": "",
+      "noTokenTitle": "",
+      "successBody": "If an account exists with the email address {{email}}, we have sent you a password reset email. If you don’t receive an email, you may not have an account with this email address.",
+      "successMessage": "",
+      "successTitle": "",
+      "title": "",
+      "verifyingToken": ""
+    },
+    "passwordStrength": {
+      "breachedFeedback": ""
+    },
+    "register": {
+      "existingAccount": ""
+    },
+    "registration": {
+      "ageCheck": {
+        "ageQuestion": "",
+        "optionBetween": "",
+        "optionOver": "",
+        "optionUnder": "",
+        "selectionRequired": "",
+        "terms": ""
+      },
+      "emailSection": {
+        "button": "",
+        "title": ""
+      },
+      "errorHeading": "",
+      "goBackConfirm": "Are you sure you want go back? Any information you have entered will be lost.",
+      "pageTitle": "",
+      "socialSignIn": {
+        "title": ""
+      },
+      "success": {
+        "continue": "",
+        "viewAccount": "",
+        "welcome": "You're all set up. Welcome!"
+      },
+      "termsAccept": "",
+      "termsRequired": ""
+    },
+    "registrationSuccess": {
+      "title": ""
+    },
+    "sessionError": {
+      "breadcrumbTitle": "",
+      "message": "You have logged out in another tab or browser window, so we've logged you out here. Use the button below to continue where you left off.",
+      "tip": "",
+      "title": ""
+    },
+    "sessionExpired": {
+      "message": "Your {{siteTitle}} session has expired, so we've logged you out. Use the button below to continue where you left off.",
+      "title": ""
+    },
+    "teacherConnect": {
+      "codeError": "",
+      "connectedTeachers": "",
+      "heading": ""
+    },
+    "tfa": {
+      "codeInvalid": "",
+      "codePlaceholder": "",
+      "description": "",
+      "title": "",
+      "verifyButton": ""
+    },
+    "unauthorised": {
+      "breadcrumbTitle": "",
+      "message": "",
+      "title": ""
+    },
+    "unlinkAccount": {
+      "failureMessage": "",
+      "successTitle": ""
+    }
+  },
+  "connections": {
+    "connect": {
+      "codeInstruction": "",
+      "codePlaceholder": "",
+      "codeTooltip": "",
+      "invalidCodeMessage": "The group code you entered is not valid. Group codes are 6-8 characters in length and contain only letters and numbers.",
+      "invalidCodeTitle": "",
+      "noCodeMessage": "",
+      "noCodeTitle": "",
+      "title": ""
+    },
+    "groups": {
+      "emptyState": "",
+      "fallbackName": "",
+      "heading": "",
+      "headingTooltip": "These are the groups you are currently a member of. Groups on {{siteTitle}} let teachers set assignments to multiple students in one go.",
+      "inactiveLabel": "",
+      "leaveButton": "",
+      "leaveInfo": "",
+      "listTitle": "",
+      "rejoinButton": "",
+      "searchPlaceholder": ""
+    },
+    "students": {
+      "emptyState": "",
+      "heading": "",
+      "headingTooltip": "These are the students who have shared their {{siteTitle}} data with you. These students are also able to view your name and email address on their Teacher connections page.",
+      "listTitle": "",
+      "removeAllButton": "",
+      "searchPlaceholder": "",
+      "studentTooltip": "You have access to this user's data and they can see your name and email address. To remove this access, click 'Remove'."
+    },
+    "teachers": {
+      "emptyState": "",
+      "heading": "",
+      "revokeButton": "",
+      "searchPlaceholder": "",
+      "tooltip": "This user ({{teacherEmail}}) has access to your data. To remove this access, click 'Revoke'."
+    }
+  },
+  "subjectInterests": {
+    "aLevelHeader": "",
+    "chemistryShort": "",
+    "engineering": "",
+    "engineeringShort": "",
+    "gcseHeader": "",
+    "physicsShort": "",
+    "title": "",
+    "universityHeader": ""
+  }
+}
