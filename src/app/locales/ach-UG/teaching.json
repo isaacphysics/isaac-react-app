@@ -1,0 +1,532 @@
+{
+  "AssignmentProgressGroupsListing": {
+    "no-groups-match-your-criteria": "crwdns2459478:0crwdne2459478:0",
+    "search-for-a-group": "crwdns2459480:0crwdne2459480:0",
+    "you-have-no-teaching-groups-yet": "crwdns2459482:0crwdne2459482:0"
+  },
+  "assignments": {
+    "assign": {
+      "errorTitle": "crwdns2459484:0{{groupName}}crwdne2459484:0",
+      "savedTitle_one": "crwdns2459486:0crwdne2459486:0",
+      "savedTitle_other": "crwdns2459488:0crwdne2459488:0",
+      "successTitle_one": "crwdns2459490:0crwdne2459490:0",
+      "successTitle_other": "crwdns2459492:0crwdne2459492:0"
+    },
+    "cancel": {
+      "confirmMessage": "crwdns2459494:0{{quizTitle}}crwdne2459494:0\r\n\r\ncrwdns2459496:0crwdne2459496:0"
+    },
+    "card": {
+      "assignerLabel": "crwdns2459498:0crwdne2459498:0",
+      "groupLabel": "crwdns2459500:0crwdne2459500:0"
+    },
+    "counts": {
+      "assignments_one": "crwdns2459502:0{{count}}crwdne2459502:0",
+      "assignments_other": "crwdns2459504:0{{count}}crwdne2459504:0",
+      "tests_one": "crwdns2459506:0{{count}}crwdne2459506:0",
+      "tests_other": "crwdns2459508:0{{count}}crwdne2459508:0"
+    },
+    "downloadPrivacyTitle": "crwdns2459510:0crwdne2459510:0",
+    "dueDatePlaceholder": "crwdns2459512:0crwdne2459512:0",
+    "error": {
+      "fetchError": "crwdns2459514:0crwdne2459514:0",
+      "loadAttemptFailed": "crwdns2459516:0crwdne2459516:0",
+      "loadQuizFailed": "crwdns2459518:0crwdne2459518:0",
+      "saveFailed": "crwdns2459520:0crwdne2459520:0"
+    },
+    "extendDueDate": {
+      "confirmationText": "crwdns2459522:0crwdne2459522:0 crwdns2459524:0crwdne2459524:0",
+      "inputLabel": "crwdns2459526:0crwdne2459526:0",
+      "successToastMessage": "crwdns2459528:0{{dueDate}}crwdne2459528:0",
+      "successToastTitle": "crwdns2459530:0crwdne2459530:0",
+      "validationError": "crwdns2459532:0crwdne2459532:0"
+    },
+    "feedbackMode": {
+      "description": "crwdns2459534:0crwdne2459534:0 crwdns2459536:0crwdne2459536:0",
+      "title": "crwdns2459538:0crwdne2459538:0",
+      "updateSuccess": "crwdns2459540:0crwdne2459540:0"
+    },
+    "help": {
+      "overdueExplanation": "crwdns2459542:0crwdne2459542:0crwdns2459544:0crwdne2459544:0"
+    },
+    "notesMaxLengthError": "crwdns2459546:0crwdne2459546:0",
+    "pagination": {
+      "showMore": "crwdns2459548:0crwdne2459548:0",
+      "showingCount": "crwdns2459550:0{{shownCount}}crwdnd2459550:0{{totalCount}}crwdne2459550:0"
+    },
+    "progress": {
+      "detailedTab": {
+        "title": "crwdns2459552:0crwdne2459552:0"
+      },
+      "dueDate": "crwdns2459554:0{{dueDate}}crwdne2459554:0",
+      "errorFetching": "crwdns2459556:0crwdne2459556:0",
+      "fullMarks": "crwdns2459558:0{{completedCount}}crwdnd2459558:0{{totalCount}}crwdne2459558:0",
+      "groupTab": {
+        "description": "crwdns2459560:0crwdne2459560:0"
+      },
+      "loadErrorTitle": "crwdns2459562:0crwdne2459562:0",
+      "questionCard": {
+        "attemptedBadge": "crwdns2459564:0{{attemptedCount}}crwdnd2459564:0{{totalCount}}crwdne2459564:0"
+      },
+      "questionLink": {
+        "ariaLabel": "crwdns2459566:0crwdne2459566:0"
+      }
+    },
+    "setModal": {
+      "dueDateAfterStart": "crwdns2459568:0crwdne2459568:0",
+      "dueDateRequired": "crwdns2459570:0crwdne2459570:0",
+      "noGroups": "crwdns2459572:0crwdne2459572:0",
+      "notesCharacterCount": "crwdns2459574:0{{characterCount}}crwdne2459574:0",
+      "schedulingInfo": "crwdns2459576:0crwdne2459576:0 crwdns2459578:0crwdne2459578:0",
+      "startDateFuture": "crwdns2459580:0crwdne2459580:0",
+      "title": "crwdns2459582:0{{boardTitle}}crwdne2459582:0",
+      "unassignGroup": "crwdns2459584:0crwdne2459584:0"
+    },
+    "startDatePlaceholder": "crwdns2459586:0crwdne2459586:0",
+    "table": {
+      "lastViewed": "crwdns2459588:0crwdne2459588:0"
+    },
+    "warning": {
+      "assignmentDetail": "crwdns2459590:0{{assignmentTitle}}crwdnd2459590:0{{groupName}}crwdnd2459590:0{{teacherName}}crwdne2459590:0",
+      "outsideAssignment": "crwdns2459592:0crwdne2459592:0 crwdns2459594:0crwdne2459594:0"
+    }
+  },
+  "gameboard": {
+    "assign": {
+      "noGroupsErrorTitle": "crwdns2459596:0crwdne2459596:0"
+    },
+    "assignments": {
+      "assignUnassignButton": "crwdns2459598:0crwdne2459598:0"
+    },
+    "builder": {
+      "addQuestionsButton": "crwdns2459600:0crwdne2459600:0",
+      "createErrorDetail": "crwdns2459602:0crwdne2459602:0",
+      "deselect": "crwdns2459604:0crwdne2459604:0",
+      "idError": "crwdns2459606:0crwdne2459606:0",
+      "idPlaceholder": "crwdns2459608:0crwdne2459608:0",
+      "leaveConfirm": "crwdns2459610:0crwdne2459610:0",
+      "previewTooltip": "crwdns2459612:0{{questionId}}crwdne2459612:0",
+      "questionsLimit": "crwdns2459614:0{{maxQuestions}}crwdne2459614:0",
+      "redoLabel": "crwdns2459616:0crwdne2459616:0",
+      "select": "crwdns2459618:0crwdne2459618:0",
+      "tagLabel": "crwdns2459620:0crwdne2459620:0",
+      "titleError": "crwdns2459622:0crwdne2459622:0",
+      "titleHelp": "crwdns2459624:0crwdne2459624:0",
+      "undoLabel": "crwdns2459626:0crwdne2459626:0",
+      "wildcardLabel": "crwdns2459628:0crwdne2459628:0",
+      "wildcardNone": "crwdns2459630:0crwdne2459630:0"
+    },
+    "card": {
+      "groupsAssigned": "crwdns2459632:0crwdne2459632:0"
+    },
+    "cards": {
+      "showingAll": "crwdns2459634:0{{loadedCount}}crwdnd2459634:0{{totalCount}}crwdne2459634:0",
+      "showingFiltered": "crwdns2459636:0{{matchedCount}}crwdnd2459636:0{{loadedCount}}crwdne2459636:0"
+    },
+    "clone": {
+      "copiedTitle": "crwdns2459638:0{{gameboardTitle}}crwdne2459638:0"
+    },
+    "fastTrack": {
+      "conceptTitleSuffix": "crwdns2459640:0{{conceptTitle}}crwdne2459640:0",
+      "connectionTopTenToUpperMessage": "crwdns2459642:0crwdne2459642:0",
+      "connectionUpperToLowerMessage": "crwdns2459644:0crwdne2459644:0"
+    },
+    "save": {
+      "unsaveConfirm": "crwdns2459646:0{{boardTitle}}crwdne2459646:0"
+    },
+    "wildcards": {
+      "errorTitle": "crwdns2459648:0crwdne2459648:0"
+    }
+  },
+  "groups": {
+    "archive": {
+      "confirmButton": "crwdns2459650:0crwdne2459650:0",
+      "title": "crwdns2459652:0crwdne2459652:0",
+      "unarchiveHint": "crwdns2459654:0crwdne2459654:0"
+    },
+    "authorisations": {
+      "connectionErrorMessage": "crwdns2459656:0crwdne2459656:0 crwdns2459658:0crwdne2459658:0",
+      "connectionErrorTitle": "crwdns2459660:0crwdne2459660:0",
+      "grantSuccessMessage": "crwdns2459662:0crwdne2459662:0",
+      "grantSuccessTitle": "crwdns2459664:0crwdne2459664:0",
+      "loadStudentsErrorTitle": "crwdns2459666:0crwdne2459666:0",
+      "loadTeachersErrorTitle": "crwdns2459668:0crwdne2459668:0",
+      "rateLimitMessage": "crwdns2459670:0crwdne2459670:0 crwdns2459672:0crwdne2459672:0",
+      "releaseAllSuccessMessage": "crwdns2459674:0crwdne2459674:0",
+      "releaseErrorTitle": "crwdns2459676:0crwdne2459676:0",
+      "releaseSuccessMessage": "crwdns2459678:0crwdne2459678:0",
+      "releaseSuccessTitle": "crwdns2459680:0crwdne2459680:0",
+      "revokeErrorTitle": "crwdns2459682:0crwdne2459682:0",
+      "revokeSuccessMessage": "crwdns2459684:0crwdne2459684:0",
+      "revokeSuccessTitle": "crwdns2459686:0crwdne2459686:0"
+    },
+    "create": {
+      "errorTitle": "crwdns2459688:0crwdne2459688:0",
+      "nameLabel": "crwdns2459690:0crwdne2459690:0",
+      "submitButton": "crwdns2459692:0crwdne2459692:0"
+    },
+    "delete": {
+      "errorTitle": "crwdns2459694:0crwdne2459694:0",
+      "nonOwnerConfirm": "crwdns2459696:0crwdne2459696:0  crwdns2459698:0{{groupName}}crwdne2459698:0",
+      "ownerConfirm": "crwdns2459700:0{{groupName}}crwdne2459700:0\n\ncrwdns2459702:0crwdne2459702:0"
+    },
+    "editor": {
+      "emailButton": "crwdns2459704:0crwdne2459704:0",
+      "managersTitle": "crwdns2459706:0crwdne2459706:0",
+      "memberCount_one": "crwdns2459708:0{{count}}crwdne2459708:0",
+      "memberCount_other": "crwdns2459710:0{{count}}crwdne2459710:0",
+      "membersTitle": "crwdns2459712:0crwdne2459712:0",
+      "moreInfoButton": "crwdns2459714:0crwdne2459714:0",
+      "nameAriaLabel": "crwdns2459716:0crwdne2459716:0",
+      "nameEmpty": "crwdns2459718:0crwdne2459718:0",
+      "ownerLabel": "crwdns2459720:0crwdne2459720:0",
+      "renameErrorDetail": "crwdns2459722:0crwdne2459722:0",
+      "renameErrorTitle": "crwdns2459724:0crwdne2459724:0",
+      "renameLabel": "crwdns2459726:0crwdne2459726:0",
+      "selfRemovalLabel": "crwdns2459728:0crwdne2459728:0",
+      "youLabel": "crwdns2459730:0crwdne2459730:0"
+    },
+    "email": {
+      "infoText": "crwdns2459732:0crwdne2459732:0"
+    },
+    "fetch": {
+      "errorTitle": "crwdns2459734:0crwdne2459734:0"
+    },
+    "invite": {
+      "addManagers": "crwdns2459736:0crwdne2459736:0",
+      "codeDescription": "crwdns2459738:0{{siteTitle}}crwdne2459738:0 crwdns2459740:0crwdne2459740:0",
+      "codeHeading": "crwdns2459742:0crwdne2459742:0",
+      "createdTitle": "crwdns2459744:0crwdne2459744:0",
+      "errorTitle": "crwdns2459746:0crwdne2459746:0",
+      "linkDescription": "crwdns2459748:0crwdne2459748:0",
+      "linkHeading": "crwdns2459750:0crwdne2459750:0",
+      "membersHeading": "crwdns2459752:0crwdne2459752:0",
+      "nextSteps": "crwdns2459754:0crwdne2459754:0",
+      "qrButton": "crwdns2459756:0crwdne2459756:0",
+      "qrDescription": "crwdns2459758:0crwdne2459758:0",
+      "qrHeading": "crwdns2459760:0crwdne2459760:0",
+      "shareIntro": "crwdns2459762:0crwdne2459762:0",
+      "studentInfo": "crwdns2459764:0crwdne2459764:0"
+    },
+    "managers": {
+      "add": {
+        "errorTitle": "crwdns2459766:0crwdne2459766:0"
+      },
+      "addButton": "crwdns2459768:0crwdne2459768:0",
+      "addInstructions": "crwdns2459770:0{{siteTitle}}crwdne2459770:0 crwdns2459772:0crwdne2459772:0",
+      "addSectionTitle": "crwdns2459774:0crwdne2459774:0",
+      "cautionHeader": "crwdns2459776:0crwdne2459776:0",
+      "currentHeading": "crwdns2459778:0crwdne2459778:0",
+      "emailPlaceholder": "crwdns2459780:0crwdne2459780:0",
+      "emptyState": "crwdns2459782:0crwdne2459782:0",
+      "enableIntro": "crwdns2459784:0crwdne2459784:0",
+      "extraPrivilegesLabel": "crwdns2459786:0crwdne2459786:0",
+      "listIntro": "crwdns2459788:0crwdne2459788:0",
+      "makeOwner": "crwdns2459790:0crwdne2459790:0",
+      "onlySelf": "crwdns2459792:0crwdne2459792:0",
+      "ownerHeading": "crwdns2459794:0crwdne2459794:0",
+      "permissions": {
+        "heading": "crwdns2459796:0crwdne2459796:0",
+        "intro": "crwdns2459798:0crwdne2459798:0",
+        "progress": "crwdns2459800:0crwdne2459800:0",
+        "students": "crwdns2459802:0crwdne2459802:0"
+      },
+      "privilegeArchiveRename": "crwdns2459804:0crwdne2459804:0",
+      "privilegeManageManagers": "crwdns2459806:0crwdne2459806:0",
+      "privilegeModifyAssignments": "crwdns2459808:0crwdne2459808:0",
+      "privilegeRemoveMembers": "crwdns2459810:0crwdne2459810:0",
+      "promote": {
+        "confirmWithPrivileges": "\ncrwdns2459812:0crwdne2459812:0\n\ncrwdns2459814:0crwdne2459814:0\n\ncrwdns2459816:0crwdne2459816:0\n\ncrwdns2459818:0crwdne2459818:0\n            ",
+        "confirmWithoutPrivileges": "\ncrwdns2459820:0crwdne2459820:0\n\ncrwdns2459822:0crwdne2459822:0\n\ncrwdns2459824:0crwdne2459824:0\n\ncrwdns2459826:0crwdne2459826:0\n            ",
+        "errorTitle": "crwdns2459828:0crwdne2459828:0",
+        "successMessage": "crwdns2459830:0crwdne2459830:0",
+        "successTitle": "crwdns2459832:0crwdne2459832:0"
+      },
+      "removeManager": {
+        "errorTitle": "crwdns2459834:0crwdne2459834:0"
+      },
+      "removeSelf": {
+        "title": "crwdns2459836:0crwdne2459836:0"
+      },
+      "selectedGroup": "crwdns2459838:0{{groupName}}crwdne2459838:0",
+      "uncheckInstruction": "crwdns2459840:0crwdne2459840:0"
+    },
+    "member": {
+      "emailDeliveryFailedTooltip": "crwdns2459842:0crwdne2459842:0crwdns2459844:0crwdne2459844:0 crwdns2459846:0crwdne2459846:0",
+      "emailUnverifiedTooltip": "crwdns2459848:0crwdne2459848:0",
+      "inactiveLabel": "crwdns2459850:0crwdne2459850:0",
+      "inactiveTooltip": "crwdns2459852:0crwdne2459852:0 crwdns2459854:0crwdne2459854:0",
+      "nameNotSharing": "crwdns2459856:0{{givenName}}crwdnd2459856:0{{familyName}}crwdne2459856:0",
+      "passwordReset": {
+        "cannotSend": "crwdns2459858:0crwdne2459858:0",
+        "deliveryFailedTooltip": "crwdns2459860:0crwdne2459860:0",
+        "sendTooltip": "crwdns2459862:0crwdne2459862:0",
+        "sentLabel": "crwdns2459864:0crwdne2459864:0",
+        "sentTooltip": "crwdns2459866:0crwdne2459866:0"
+      },
+      "removeAriaLabel": "crwdns2459868:0crwdne2459868:0",
+      "removeConfirm": "crwdns2459870:0{{groupName}}crwdne2459870:0",
+      "removeTooltip": "crwdns2459872:0crwdne2459872:0"
+    },
+    "members": {
+      "fetch": {
+        "errorTitle": "crwdns2459874:0crwdne2459874:0"
+      },
+      "remove": {
+        "errorMessage": "crwdns2459876:0crwdne2459876:0",
+        "errorTitle": "crwdns2459878:0crwdne2459878:0",
+        "successMessage": "crwdns2459880:0crwdne2459880:0",
+        "successTitle": "crwdns2459882:0crwdne2459882:0"
+      }
+    },
+    "memberships": {
+      "fetch": {
+        "errorTitle": "crwdns2459884:0crwdne2459884:0"
+      },
+      "updateStatus": {
+        "errorTitle": "crwdns2459886:0crwdne2459886:0",
+        "successMessage": "crwdns2459888:0crwdne2459888:0",
+        "successTitle": "crwdns2459890:0crwdne2459890:0"
+      }
+    },
+    "page": {
+      "addTeachersInfo": "crwdns2459892:0crwdne2459892:0 crwdns2459894:0crwdne2459894:0",
+      "helpText": "crwdns2459896:0crwdne2459896:0 crwdns2459898:0crwdne2459898:0crwdns2459900:0crwdne2459900:0"
+    },
+    "progress": {
+      "fallbackTitle": "crwdns2459902:0crwdne2459902:0",
+      "scheduledBadge": "crwdns2459904:0crwdne2459904:0",
+      "searchLabel": "crwdns2459906:0crwdne2459906:0",
+      "sectionDescription": "crwdns2459908:0crwdne2459908:0",
+      "sectionTitle": "crwdns2459910:0crwdne2459910:0",
+      "sortLabel": "crwdns2459912:0crwdne2459912:0",
+      "startDate": "crwdns2459914:0{{startDate}}crwdne2459914:0",
+      "studentCount_one": "crwdns2459916:0{{count}}crwdne2459916:0",
+      "studentCount_other": "crwdns2459918:0{{count}}crwdne2459918:0",
+      "title": "crwdns2459920:0crwdne2459920:0",
+      "unknownCount": "crwdns2459922:0crwdne2459922:0"
+    },
+    "qr": {
+      "loadError": "crwdns2459924:0crwdne2459924:0"
+    },
+    "qrCode": {
+      "altText": "crwdns2459926:0{{url}}crwdne2459926:0"
+    },
+    "selector": {
+      "createButton": "crwdns2459928:0crwdne2459928:0",
+      "groupIdTitle": "crwdns2459930:0{{groupId}}crwdne2459930:0"
+    },
+    "share": {
+      "title": "crwdns2459932:0crwdne2459932:0"
+    },
+    "shared": {
+      "title": "crwdns2459934:0crwdne2459934:0"
+    },
+    "token": {
+      "fetch": {
+        "errorTitle": "crwdns2459936:0crwdne2459936:0"
+      }
+    },
+    "update": {
+      "errorTitle": "crwdns2459938:0crwdne2459938:0",
+      "successTitle": "crwdns2459940:0crwdne2459940:0"
+    }
+  },
+  "progress": {
+    "charts": {
+      "byTopicTitle": "crwdns2459942:0crwdne2459942:0"
+    },
+    "correctOfAttempts": "crwdns2459944:0{{correct}}crwdnd2459944:0{{attempts}}crwdne2459944:0",
+    "marking": {
+      "accountSettings": "crwdns2459946:0crwdne2459946:0",
+      "notMarkedFor": "crwdns2459948:0{{context}}crwdne2459948:0"
+    },
+    "mostRecentTitle": "crwdns2459950:0crwdne2459950:0",
+    "noneAttempted": "crwdns2459952:0crwdne2459952:0",
+    "oldestUnsolvedTitle": "crwdns2459954:0crwdne2459954:0",
+    "otherUserTitle": "crwdns2459956:0{{userName}}crwdne2459956:0",
+    "partBreakdown": {
+      "partColumn": "crwdns2459958:0{{partNumber}}crwdne2459958:0"
+    },
+    "questionPartsTitle": "crwdns2459960:0crwdne2459960:0",
+    "questionTypeLabel": "crwdns2459962:0{{questionType}}crwdne2459962:0",
+    "returnAttempt": {
+      "action": "crwdns2459964:0crwdne2459964:0",
+      "body": "crwdns2459966:0crwdne2459966:0",
+      "title": "crwdns2459968:0crwdne2459968:0"
+    },
+    "table": {
+      "emptyState": "crwdns2459970:0crwdne2459970:0 crwdns2459972:0crwdne2459972:0",
+      "notSharing": "crwdns2459974:0crwdne2459974:0",
+      "totalAttemptedQuestionsLabel": "crwdns2459976:0crwdne2459976:0",
+      "totalCorrectQuestionsLabel": "crwdns2459978:0crwdne2459978:0",
+      "viewAnswers": "crwdns2459980:0crwdne2459980:0"
+    }
+  },
+  "teacherFeatures": {
+    "request": {
+      "alreadyTutor": "crwdns2459982:0crwdne2459982:0",
+      "moreInfo": "crwdns2459984:0crwdne2459984:0",
+      "teacherRequirement": "crwdns2459986:0crwdne2459986:0",
+      "title": "crwdns2459988:0crwdne2459988:0",
+      "tutorButton": "crwdns2459990:0crwdne2459990:0",
+      "tutorRequirement": "crwdns2459992:0crwdne2459992:0",
+      "upgradeIntro": "crwdns2459994:0{{siteTitle}}crwdne2459994:0 crwdns2459996:0crwdne2459996:0"
+    }
+  },
+  "teacherNotes": {
+    "label": "crwdns2459998:0crwdne2459998:0"
+  },
+  "tests": {
+    "alreadySubmitted": {
+      "body": "crwdns2460000:0crwdne2460000:0",
+      "title": "crwdns2460002:0crwdne2460002:0"
+    },
+    "api": {
+      "loadAssignedToMeFailed": "crwdns2460004:0crwdne2460004:0",
+      "loadAssignmentFeedbackFailed": "crwdns2460006:0crwdne2460006:0",
+      "loadAssignmentsSetByMeFailed": "crwdns2460008:0crwdne2460008:0",
+      "loadAvailableFailed": "crwdns2460010:0crwdne2460010:0",
+      "loadFreelyAttemptedFailed": "crwdns2460012:0crwdne2460012:0",
+      "loadMyFeedbackFailed": "crwdns2460014:0crwdne2460014:0",
+      "loadPreviewFailed": "crwdns2460016:0crwdne2460016:0",
+      "loadRubricFailed": "crwdns2460018:0crwdne2460018:0",
+      "loadStudentFeedbackFailed": "crwdns2460020:0crwdne2460020:0",
+      "returnWorkFailed": "crwdns2460022:0crwdne2460022:0",
+      "startAttemptFailed": "crwdns2460024:0crwdne2460024:0",
+      "startFreeAttemptFailed": "crwdns2460026:0crwdne2460026:0",
+      "submitAnswersFailed": "crwdns2460028:0crwdne2460028:0",
+      "updateAssignmentFailed": "crwdns2460030:0crwdne2460030:0",
+      "updateDueDateFailed": "crwdns2460032:0crwdne2460032:0",
+      "updateFeedbackModeFailed": "crwdns2460034:0crwdne2460034:0"
+    },
+    "assign": {
+      "errorTitle": "crwdns2460036:0crwdne2460036:0"
+    },
+    "assignedEmpty": {
+      "none": "crwdns2460038:0crwdne2460038:0"
+    },
+    "assignedLoadError": "crwdns2460040:0crwdne2460040:0",
+    "assignedTable": {
+      "dueDate": "crwdns2460042:0crwdne2460042:0",
+      "setDate": "crwdns2460044:0crwdne2460044:0"
+    },
+    "attempt": {
+      "allComplete": "crwdns2460046:0crwdne2460046:0",
+      "assignedErrorBody": "crwdns2460048:0crwdne2460048:0 crwdns2460050:0crwdne2460050:0crwdns2460052:0crwdne2460052:0",
+      "assignedErrorTitle": "crwdns2460054:0crwdne2460054:0",
+      "finish": "crwdns2460056:0crwdne2460056:0",
+      "loadErrorTitle": "crwdns2460058:0crwdne2460058:0",
+      "reviewAnswers": "crwdns2460060:0crwdne2460060:0",
+      "sectionsComplete": "crwdns2460062:0{{completedCount}}crwdnd2460062:0{{totalCount}}crwdne2460062:0",
+      "submitAnyway": "crwdns2460064:0crwdne2460064:0",
+      "submitConfirmIncomplete": "crwdns2460066:0crwdne2460066:0 crwdns2460068:0crwdne2460068:0",
+      "submitToastBody": "crwdns2460070:0crwdne2460070:0"
+    },
+    "button": {
+      "continue": "crwdns2460072:0crwdne2460072:0",
+      "noFeedback": "crwdns2460074:0crwdne2460074:0",
+      "start": "crwdns2460076:0crwdne2460076:0",
+      "viewFeedback": "crwdns2460078:0crwdne2460078:0"
+    },
+    "cancelAssignment": {
+      "errorTitle": "crwdns2460080:0crwdne2460080:0"
+    },
+    "details": {
+      "overallMark": "crwdns2460082:0{{correct}}crwdnd2460082:0{{total}}crwdne2460082:0",
+      "overallMarkLabel": "crwdns2460084:0crwdne2460084:0",
+      "sectionBreakdown": "crwdns2460086:0crwdne2460086:0"
+    },
+    "feedback": {
+      "error": {
+        "heading": "crwdns2460088:0crwdne2460088:0"
+      },
+      "errorTitle": "crwdns2460090:0crwdne2460090:0",
+      "footer": {
+        "finalLabel": "crwdns2460092:0crwdne2460092:0"
+      },
+      "helpText": "crwdns2460094:0crwdne2460094:0",
+      "notStartedHeading": "crwdns2460096:0crwdne2460096:0",
+      "releaseDate": "crwdns2460098:0{{startDate}}crwdne2460098:0",
+      "title": "crwdns2460100:0crwdne2460100:0"
+    },
+    "header": {
+      "completedDate": "crwdns2460102:0{{date}}crwdne2460102:0",
+      "freeAttempt": "crwdns2460104:0crwdne2460104:0",
+      "preview": "crwdns2460106:0crwdne2460106:0",
+      "setBy": "crwdns2460108:0{{teacherName}}crwdne2460108:0",
+      "wasDue": "crwdns2460110:0crwdne2460110:0"
+    },
+    "info": {
+      "assigner": "crwdns2460112:0{{teacherName}}crwdne2460112:0",
+      "completed": "crwdns2460114:0{{completedDate}}crwdne2460114:0",
+      "dueDate": "crwdns2460116:0{{dueDate}}crwdne2460116:0",
+      "set": "crwdns2460118:0{{setDate}}crwdne2460118:0",
+      "started": "crwdns2460120:0{{startDate}}crwdne2460120:0"
+    },
+    "pageHelp": "crwdns2460122:0crwdne2460122:0crwdns2460124:0crwdne2460124:0",
+    "pagination": {
+      "position": "crwdns2460126:0{{page}}crwdnd2460126:0{{sectionCount}}crwdne2460126:0"
+    },
+    "practiceEmpty": {
+      "noMatch": "crwdns2460128:0crwdne2460128:0",
+      "none": "crwdns2460130:0crwdne2460130:0 crwdns2460132:0crwdne2460132:0"
+    },
+    "practiceLoadError": "crwdns2460134:0crwdne2460134:0",
+    "practiceTable": {
+      "startDate": "crwdns2460136:0crwdne2460136:0"
+    },
+    "preview": {
+      "attemptYourself": "crwdns2460138:0crwdne2460138:0",
+      "backToContents": "crwdns2460140:0crwdne2460140:0",
+      "previewQuestions": "crwdns2460142:0crwdne2460142:0"
+    },
+    "rubric": {
+      "buttonTooltip": "crwdns2460144:0crwdne2460144:0",
+      "modalTitle": "crwdns2460146:0crwdne2460146:0",
+      "showButton": "crwdns2460148:0crwdne2460148:0"
+    },
+    "section": {
+      "fallbackTitle": "crwdns2460150:0{{page}}crwdne2460150:0",
+      "notFound": "crwdns2460152:0{{page}}crwdne2460152:0"
+    },
+    "setQuiz": {
+      "dueDateAfterStart": "crwdns2460154:0crwdne2460154:0",
+      "dueDateAfterToday": "crwdns2460156:0crwdne2460156:0",
+      "dueDateSelect": "crwdns2460158:0crwdne2460158:0",
+      "feedbackLabel": "crwdns2460160:0crwdne2460160:0",
+      "feedbackRequired": "crwdns2460162:0crwdne2460162:0",
+      "groupPlaceholder": "crwdns2460164:0crwdne2460164:0",
+      "startDateError": "crwdns2460166:0crwdne2460166:0",
+      "startDateHelp": "crwdns2460168:0crwdne2460168:0 crwdns2460170:0crwdne2460170:0crwdns2460172:0crwdne2460172:0",
+      "title": "crwdns2460174:0{{testTitle}}crwdne2460174:0"
+    },
+    "sidebar": {
+      "fallbackTitle": "crwdns2460176:0{{id}}crwdne2460176:0",
+      "sectionsButton": "crwdns2460178:0crwdne2460178:0",
+      "statusCompleted": "crwdns2460180:0crwdne2460180:0",
+      "statusInProgress": "crwdns2460182:0crwdne2460182:0",
+      "statusNotStarted": "crwdns2460184:0crwdne2460184:0"
+    },
+    "status": {
+      "completed": "crwdns2460186:0crwdne2460186:0",
+      "feedbackAvailable": "crwdns2460188:0crwdne2460188:0",
+      "started": "crwdns2460190:0crwdne2460190:0"
+    },
+    "submission": {
+      "failureMessage": "crwdns2460192:0crwdne2460192:0",
+      "successTitle": "crwdns2460194:0crwdne2460194:0"
+    },
+    "title": {
+      "studentSuffix": "crwdns2460196:0{{givenName}}crwdnd2460196:0{{familyName}}crwdne2460196:0"
+    },
+    "view": {
+      "emptyState": "crwdns2460198:0crwdne2460198:0",
+      "loginRequired": "crwdns2460200:0crwdne2460200:0",
+      "takeTest": "crwdns2460202:0crwdne2460202:0"
+    },
+    "viewingAs": {
+      "notification": "crwdns2460204:0{{givenName}}crwdnd2460204:0{{familyName}}crwdne2460204:0",
+      "returnLink": "crwdns2460206:0crwdne2460206:0"
+    }
+  }
+}
