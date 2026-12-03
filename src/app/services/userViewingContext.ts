@@ -308,45 +308,34 @@ export function determineAudienceViews(audience?: AudienceContext[], registeredC
 
     const allViews: AudienceView[] = [];
 
-    const hasPageStage = !!pageContext?.stage?.length;
-    const hasRegisteredStage = !!(registeredContext?.length && registeredContext.some(context => context.stage) && registeredContext.every(context => context.stage !== "all"));
+    const pageStages = pageContext?.stage?.flatMap(stage => LEARNING_STAGE_TO_STAGES[stage]) ?? [];
+    const registeredStages = registeredContext?.map(context => context.stage).filter(isDefined) ?? [];
 
     // Create a list of all intended viewing context combinations from the audience
     audience.forEach(audienceContext => {
         allViews.push(...produceAudienceViewingCombinations(audienceContext));
     });
 
-    // Filter the list to the page context if given, or the registered user context if given otherwise.
-    let viewsFilteredByContext = allViews;
-    if (hasPageStage) {
-        viewsFilteredByContext = viewsFilteredByContext.filter(view => view.stage &&
-            pageContext.stage?.some(stage => LEARNING_STAGE_TO_STAGES[stage].some(learningStage => learningStage === view.stage)));
-    } else if (hasRegisteredStage) {
-        viewsFilteredByContext = viewsFilteredByContext.filter(view => registeredContext.some(context => context.stage === view.stage));
-    }
+    const preferredStages = pageStages.length > 0 ? pageStages : registeredStages;
+    let viewsFilteredByContext = preferredStages.length === 0 || preferredStages.includes(STAGE.ALL)
+        ? allViews
+        : allViews.filter(view => view.stage && preferredStages.includes(view.stage));
 
     // If there are no matches, fall back to the closest available stage
-    if (viewsFilteredByContext.length === 0 && (hasPageStage || hasRegisteredStage)) {
-        const preferredStages = hasPageStage
-            ? pageContext.stage?.flatMap(stage => LEARNING_STAGE_TO_STAGES[stage])
-            : registeredContext?.map(context => context.stage).filter((stage) => isDefined(stage));
+    if (viewsFilteredByContext.length === 0) {
+        const preferredIndices = preferredStages.map(stage => stagesOrdered.indexOf(stage)).filter(index => index >= 0);
+        const availableStages = [...new Set(allViews.map(view => view.stage).filter(isDefined))]
+            .filter(stage => stagesOrdered.includes(stage));
 
-        const availableStages = [...new Set(allViews.map(view => view.stage).filter((stage) => isDefined(stage)))];
-
-        if (preferredStages && preferredStages.length > 0) {
-            const closestStage = availableStages.sort((a, b) => {
-                const stageIndex = (stage: string) => stagesOrdered.indexOf(stage as (typeof stagesOrdered)[number]);
-                const distance = (stage: string) => Math.min(...preferredStages.map(ps => Math.abs(stageIndex(stage) - stageIndex(ps))));
-                return distance(a) - distance(b);
-            })[0];
-
-            if (closestStage !== undefined) {
-                viewsFilteredByContext = allViews.filter(view => view.stage === closestStage);
-            }
+        if (preferredIndices.length > 0 && availableStages.length > 0) {
+            const distance = (stage: Stage) => Math.min(...preferredIndices.map(index => Math.abs(stagesOrdered.indexOf(stage) - index)));
+            const closestStage = availableStages.sort((a, b) => distance(a) - distance(b))[0];
+            viewsFilteredByContext = allViews.filter(view => view.stage === closestStage);
         }
     }
 
-    return viewsFilteredByContext.sort((a, b) =>
+    const views = viewsFilteredByContext.length > 0 ? viewsFilteredByContext : allViews;
+    return views.sort((a, b) =>
         comparatorFromOrderedValues(stagesOrdered)(a.stage, b.stage));
 }
 
