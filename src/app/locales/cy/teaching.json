@@ -1,1 +1,556 @@
-{}
+{
+  "AssignmentProgressGroupsListing": {
+    "no-groups-match-your-criteria": "",
+    "search-for-a-group": "",
+    "you-have-no-teaching-groups-yet": ""
+  },
+  "assignments": {
+    "assign": {
+      "errorTitle": "",
+      "savedTitle_zero": "",
+      "savedTitle_one": "",
+      "savedTitle_two": "",
+      "savedTitle_few": "",
+      "savedTitle_many": "",
+      "savedTitle_other": "",
+      "successTitle_zero": "",
+      "successTitle_one": "",
+      "successTitle_two": "",
+      "successTitle_few": "",
+      "successTitle_many": "",
+      "successTitle_other": ""
+    },
+    "cancel": {
+      "confirmMessage": ""
+    },
+    "card": {
+      "assignerLabel": "",
+      "groupLabel": ""
+    },
+    "counts": {
+      "assignments_zero": "",
+      "assignments_one": "",
+      "assignments_two": "",
+      "assignments_few": "",
+      "assignments_many": "",
+      "assignments_other": "",
+      "tests_zero": "",
+      "tests_one": "",
+      "tests_two": "",
+      "tests_few": "",
+      "tests_many": "",
+      "tests_other": ""
+    },
+    "downloadPrivacyTitle": "",
+    "dueDatePlaceholder": "",
+    "error": {
+      "fetchError": "",
+      "loadAttemptFailed": "",
+      "loadQuizFailed": "",
+      "saveFailed": ""
+    },
+    "extendDueDate": {
+      "confirmationText": "",
+      "inputLabel": "",
+      "successToastMessage": "",
+      "successToastTitle": "",
+      "validationError": ""
+    },
+    "feedbackMode": {
+      "description": "",
+      "title": "",
+      "updateSuccess": ""
+    },
+    "help": {
+      "overdueExplanation": ""
+    },
+    "notesMaxLengthError": "",
+    "pagination": {
+      "showMore": "",
+      "showingCount": ""
+    },
+    "progress": {
+      "detailedTab": {
+        "title": ""
+      },
+      "dueDate": "",
+      "errorFetching": "",
+      "fullMarks": "",
+      "groupTab": {
+        "description": ""
+      },
+      "loadErrorTitle": "",
+      "questionCard": {
+        "attemptedBadge": ""
+      },
+      "questionLink": {
+        "ariaLabel": ""
+      }
+    },
+    "setModal": {
+      "dueDateAfterStart": "",
+      "dueDateRequired": "",
+      "noGroups": "",
+      "notesCharacterCount": "",
+      "schedulingInfo": "",
+      "startDateFuture": "",
+      "title": "",
+      "unassignGroup": ""
+    },
+    "startDatePlaceholder": "",
+    "table": {
+      "lastViewed": ""
+    },
+    "warning": {
+      "assignmentDetail": "",
+      "outsideAssignment": ""
+    }
+  },
+  "gameboard": {
+    "assign": {
+      "noGroupsErrorTitle": ""
+    },
+    "assignments": {
+      "assignUnassignButton": ""
+    },
+    "builder": {
+      "addQuestionsButton": "",
+      "createErrorDetail": "",
+      "deselect": "",
+      "idError": "",
+      "idPlaceholder": "",
+      "leaveConfirm": "",
+      "previewTooltip": "",
+      "questionsLimit": "",
+      "redoLabel": "",
+      "select": "",
+      "tagLabel": "",
+      "titleError": "",
+      "titleHelp": "",
+      "undoLabel": "",
+      "wildcardLabel": "",
+      "wildcardNone": ""
+    },
+    "card": {
+      "groupsAssigned": ""
+    },
+    "cards": {
+      "showingAll": "",
+      "showingFiltered": ""
+    },
+    "clone": {
+      "copiedTitle": ""
+    },
+    "fastTrack": {
+      "conceptTitleSuffix": "",
+      "connectionTopTenToUpperMessage": "",
+      "connectionUpperToLowerMessage": ""
+    },
+    "save": {
+      "unsaveConfirm": ""
+    },
+    "wildcards": {
+      "errorTitle": ""
+    }
+  },
+  "groups": {
+    "archive": {
+      "confirmButton": "",
+      "title": "",
+      "unarchiveHint": ""
+    },
+    "authorisations": {
+      "connectionErrorMessage": "",
+      "connectionErrorTitle": "",
+      "grantSuccessMessage": "",
+      "grantSuccessTitle": "",
+      "loadStudentsErrorTitle": "",
+      "loadTeachersErrorTitle": "",
+      "rateLimitMessage": "",
+      "releaseAllSuccessMessage": "",
+      "releaseErrorTitle": "",
+      "releaseSuccessMessage": "",
+      "releaseSuccessTitle": "",
+      "revokeErrorTitle": "",
+      "revokeSuccessMessage": "",
+      "revokeSuccessTitle": ""
+    },
+    "create": {
+      "errorTitle": "",
+      "nameLabel": "",
+      "submitButton": ""
+    },
+    "delete": {
+      "errorTitle": "",
+      "nonOwnerConfirm": "",
+      "ownerConfirm": ""
+    },
+    "editor": {
+      "emailButton": "",
+      "managersTitle": "",
+      "membersTitle": "",
+      "moreInfoButton": "",
+      "nameAriaLabel": "",
+      "nameEmpty": "",
+      "ownerLabel": "",
+      "renameErrorDetail": "",
+      "renameErrorTitle": "",
+      "renameLabel": "",
+      "selfRemovalLabel": "",
+      "youLabel": "",
+      "memberCount_zero": "",
+      "memberCount_one": "",
+      "memberCount_two": "",
+      "memberCount_few": "",
+      "memberCount_many": "",
+      "memberCount_other": ""
+    },
+    "email": {
+      "infoText": ""
+    },
+    "fetch": {
+      "errorTitle": ""
+    },
+    "invite": {
+      "addManagers": "",
+      "codeDescription": "",
+      "codeHeading": "",
+      "createdTitle": "",
+      "errorTitle": "",
+      "linkDescription": "",
+      "linkHeading": "",
+      "membersHeading": "",
+      "nextSteps": "",
+      "qrButton": "",
+      "qrDescription": "",
+      "qrHeading": "",
+      "shareIntro": "",
+      "studentInfo": ""
+    },
+    "managers": {
+      "add": {
+        "errorTitle": ""
+      },
+      "addButton": "",
+      "addInstructions": "",
+      "addSectionTitle": "",
+      "cautionHeader": "",
+      "currentHeading": "",
+      "emailPlaceholder": "",
+      "emptyState": "",
+      "enableIntro": "",
+      "extraPrivilegesLabel": "",
+      "listIntro": "",
+      "makeOwner": "",
+      "onlySelf": "",
+      "ownerHeading": "",
+      "permissions": {
+        "heading": "",
+        "intro": "",
+        "progress": "",
+        "students": ""
+      },
+      "privilegeArchiveRename": "",
+      "privilegeManageManagers": "",
+      "privilegeModifyAssignments": "",
+      "privilegeRemoveMembers": "",
+      "promote": {
+        "confirmWithPrivileges": "",
+        "confirmWithoutPrivileges": "",
+        "errorTitle": "",
+        "successMessage": "",
+        "successTitle": ""
+      },
+      "removeManager": {
+        "errorTitle": ""
+      },
+      "removeSelf": {
+        "title": ""
+      },
+      "selectedGroup": "",
+      "uncheckInstruction": ""
+    },
+    "member": {
+      "emailDeliveryFailedTooltip": "",
+      "emailUnverifiedTooltip": "",
+      "inactiveLabel": "",
+      "inactiveTooltip": "",
+      "nameNotSharing": "",
+      "passwordReset": {
+        "cannotSend": "",
+        "deliveryFailedTooltip": "",
+        "sendTooltip": "",
+        "sentLabel": "",
+        "sentTooltip": ""
+      },
+      "removeAriaLabel": "",
+      "removeConfirm": "",
+      "removeTooltip": ""
+    },
+    "members": {
+      "fetch": {
+        "errorTitle": ""
+      },
+      "remove": {
+        "errorMessage": "",
+        "errorTitle": "",
+        "successMessage": "",
+        "successTitle": ""
+      }
+    },
+    "memberships": {
+      "fetch": {
+        "errorTitle": ""
+      },
+      "updateStatus": {
+        "errorTitle": "",
+        "successMessage": "",
+        "successTitle": ""
+      }
+    },
+    "page": {
+      "addTeachersInfo": "",
+      "helpText": ""
+    },
+    "progress": {
+      "fallbackTitle": "",
+      "scheduledBadge": "",
+      "searchLabel": "",
+      "sectionDescription": "",
+      "sectionTitle": "",
+      "sortLabel": "",
+      "startDate": "",
+      "title": "",
+      "unknownCount": "",
+      "studentCount_zero": "",
+      "studentCount_one": "",
+      "studentCount_two": "",
+      "studentCount_few": "",
+      "studentCount_many": "",
+      "studentCount_other": ""
+    },
+    "qr": {
+      "loadError": ""
+    },
+    "qrCode": {
+      "altText": ""
+    },
+    "selector": {
+      "createButton": "",
+      "groupIdTitle": ""
+    },
+    "share": {
+      "title": ""
+    },
+    "shared": {
+      "title": ""
+    },
+    "token": {
+      "fetch": {
+        "errorTitle": ""
+      }
+    },
+    "update": {
+      "errorTitle": "",
+      "successTitle": ""
+    }
+  },
+  "progress": {
+    "charts": {
+      "byTopicTitle": ""
+    },
+    "correctOfAttempts": "",
+    "marking": {
+      "accountSettings": "",
+      "notMarkedFor": ""
+    },
+    "mostRecentTitle": "",
+    "noneAttempted": "",
+    "oldestUnsolvedTitle": "",
+    "otherUserTitle": "",
+    "partBreakdown": {
+      "partColumn": ""
+    },
+    "questionPartsTitle": "",
+    "questionTypeLabel": "",
+    "returnAttempt": {
+      "action": "",
+      "body": "",
+      "title": ""
+    },
+    "table": {
+      "emptyState": "",
+      "notSharing": "",
+      "totalAttemptedQuestionsLabel": "",
+      "totalCorrectQuestionsLabel": "",
+      "viewAnswers": ""
+    }
+  },
+  "teacherFeatures": {
+    "request": {
+      "alreadyTutor": "",
+      "moreInfo": "",
+      "teacherRequirement": "",
+      "title": "",
+      "tutorButton": "",
+      "tutorRequirement": "",
+      "upgradeIntro": ""
+    }
+  },
+  "teacherNotes": {
+    "label": ""
+  },
+  "tests": {
+    "alreadySubmitted": {
+      "body": "",
+      "title": ""
+    },
+    "api": {
+      "loadAssignedToMeFailed": "",
+      "loadAssignmentFeedbackFailed": "",
+      "loadAssignmentsSetByMeFailed": "",
+      "loadAvailableFailed": "",
+      "loadFreelyAttemptedFailed": "",
+      "loadMyFeedbackFailed": "",
+      "loadPreviewFailed": "",
+      "loadRubricFailed": "",
+      "loadStudentFeedbackFailed": "",
+      "returnWorkFailed": "",
+      "startAttemptFailed": "",
+      "startFreeAttemptFailed": "",
+      "submitAnswersFailed": "",
+      "updateAssignmentFailed": "",
+      "updateDueDateFailed": "",
+      "updateFeedbackModeFailed": ""
+    },
+    "assign": {
+      "errorTitle": ""
+    },
+    "assignedEmpty": {
+      "none": ""
+    },
+    "assignedLoadError": "",
+    "assignedTable": {
+      "dueDate": "",
+      "setDate": ""
+    },
+    "attempt": {
+      "allComplete": "",
+      "assignedErrorBody": "",
+      "assignedErrorTitle": "",
+      "finish": "",
+      "loadErrorTitle": "",
+      "reviewAnswers": "",
+      "sectionsComplete": "",
+      "submitAnyway": "",
+      "submitConfirmIncomplete": "",
+      "submitToastBody": ""
+    },
+    "button": {
+      "continue": "",
+      "noFeedback": "",
+      "start": "",
+      "viewFeedback": ""
+    },
+    "cancelAssignment": {
+      "errorTitle": ""
+    },
+    "details": {
+      "overallMark": "",
+      "overallMarkLabel": "",
+      "sectionBreakdown": ""
+    },
+    "feedback": {
+      "error": {
+        "heading": ""
+      },
+      "errorTitle": "",
+      "footer": {
+        "finalLabel": ""
+      },
+      "helpText": "",
+      "notStartedHeading": "",
+      "releaseDate": "",
+      "title": ""
+    },
+    "header": {
+      "completedDate": "",
+      "freeAttempt": "",
+      "preview": "",
+      "setBy": "",
+      "wasDue": ""
+    },
+    "info": {
+      "assigner": "",
+      "completed": "",
+      "dueDate": "",
+      "set": "",
+      "started": ""
+    },
+    "pageHelp": "",
+    "pagination": {
+      "position": ""
+    },
+    "practiceEmpty": {
+      "noMatch": "",
+      "none": ""
+    },
+    "practiceLoadError": "",
+    "practiceTable": {
+      "startDate": ""
+    },
+    "preview": {
+      "attemptYourself": "",
+      "backToContents": "",
+      "previewQuestions": ""
+    },
+    "rubric": {
+      "buttonTooltip": "",
+      "modalTitle": "",
+      "showButton": ""
+    },
+    "section": {
+      "fallbackTitle": "",
+      "notFound": ""
+    },
+    "setQuiz": {
+      "dueDateAfterStart": "",
+      "dueDateAfterToday": "",
+      "dueDateSelect": "",
+      "feedbackLabel": "",
+      "feedbackRequired": "",
+      "groupPlaceholder": "",
+      "startDateError": "",
+      "startDateHelp": "",
+      "title": ""
+    },
+    "sidebar": {
+      "fallbackTitle": "",
+      "sectionsButton": "",
+      "statusCompleted": "",
+      "statusInProgress": "",
+      "statusNotStarted": ""
+    },
+    "status": {
+      "completed": "",
+      "feedbackAvailable": "",
+      "started": ""
+    },
+    "submission": {
+      "failureMessage": "",
+      "successTitle": ""
+    },
+    "title": {
+      "studentSuffix": ""
+    },
+    "view": {
+      "emptyState": "",
+      "loginRequired": "",
+      "takeTest": ""
+    },
+    "viewingAs": {
+      "notification": "",
+      "returnLink": ""
+    }
+  }
+}
