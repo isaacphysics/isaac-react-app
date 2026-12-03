@@ -39,8 +39,8 @@ export const formatEventCardDate = (event: AugmentedEvent, podView?: boolean) =>
         </span>;
     } else if (event.isMultiDay) {
         return <>
-            {i18next.t("events:events.date.from")} <DateString>{event.date}</DateString><br/>
-            {i18next.t("events:events.date.to")} <DateString>{event.endDate}</DateString>
+            {i18next.t("ada:events.date.from")} <DateString>{event.date}</DateString><br/>
+            {i18next.t("ada:events.date.to")} <DateString>{event.endDate}</DateString>
         </>;
     } else {
         return <>

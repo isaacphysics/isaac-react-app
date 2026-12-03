@@ -21,7 +21,7 @@ export const BookmarkButton = ({ doc }: { doc?: ContentDTO }) => {
     return <>
         <IconButton 
             id="bookmark-button"
-            aria-label={isBookmarked(doc.id) ? t("common:button.removeBookmark") : t("common:button.addBookmark")}
+            aria-label={isBookmarked(doc.id) ? t("sci:button.removeBookmark") : t("sci:button.addBookmark")}
             icon={classNames("icon-bookmark", "icon-color-black-hoverable", {"fill": isQuestionBookmarked})} 
             color="tint"
             data-bs-theme="neutral"
@@ -41,7 +41,7 @@ export const BookmarkButton = ({ doc }: { doc?: ContentDTO }) => {
             toggle={() => setShowBookmarkTooltip(!showBookmarkTooltip)}
             trigger="manual"
         >
-            <div className="popover-header">{t("questions:bookmarks.saveConfirmation")}</div>
+            <div className="popover-header">{t("sci:bookmarks.saveConfirmation")}</div>
         </Tooltip>
     </>;
 };

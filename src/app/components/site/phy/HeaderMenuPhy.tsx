@@ -29,10 +29,10 @@ export const HeaderMenuPhy = (props: NavProps & {toggleMenu: () => void}) => {
         </>}
         {isOffcanvas && <NavigationSection topLevelLink to="/" title={t("common:button.home")}/>}
         {(isOffcanvas || above["xl"](deviceSize)) && <NavigationSection topLevelLink to="/about" title={t("sci:navigation.about")}/>}
-        <NavigationSection topLevelLink to="/questions" title={t("common:title.questionFinder")}/>
-        <NavigationSection topLevelLink to="/concepts" title={t("common:title.concepts")}/>
+        <NavigationSection topLevelLink to="/questions" title={t("sci:title.questionFinder")}/>
+        <NavigationSection topLevelLink to="/concepts" title={t("sci:title.concepts")}/>
         <NavigationSection topLevelLink to="/view_tests" title={t("common:title.tests")}/>
-        <NavigationSection topLevelLink to="/news" title={t("common:title.news")}/>
+        <NavigationSection topLevelLink to="/news" title={t("sci:title.news")}/>
         <NavigationSection to="/events" title={t("common:title.events")}>
             <LinkItem to="/events">{t("common:title.events")}</LinkItem>
             <LinkItem to="/programmes">{t("sci:title.programmes")}</LinkItem>

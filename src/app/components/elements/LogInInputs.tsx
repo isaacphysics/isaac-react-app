@@ -44,7 +44,7 @@ export const TFAInput = React.forwardRef(function TFAForm({rememberMe}: {remembe
                 }
                 invalid={isNaN(Number(mfaVerificationCode))}
                 required
-                // eslint-disable-next-line jsx-a11y/no-autofocus
+                // eslint-disable-next-line jsx-a11y-x/no-autofocus
                 autoFocus
             />
             <FormFeedback id="verification-code-validation-message">
@@ -100,7 +100,7 @@ export const PasswordResetButton = ({email, isValidEmail, setPasswordResetAttemp
 
 export const SsoHelpLink = () => 
     <Link className="justify-content-end d-flex" to="/pages/single_sign_on" target='_blank'>
-        {i18next.t("account:auth.sso.learnMore")}
+        {i18next.t("sci:auth.sso.learnMore")}
     </Link>;
 
 interface EmailPasswordInputsProps {

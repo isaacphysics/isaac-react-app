@@ -40,6 +40,7 @@ import { InaccessibleContentWarningAlert } from "../alerts/InaccessibleContentWa
 import { getAccessibilityTags, useAccessibilitySettings } from "../../../services/accessibility";
 import { Trans, useTranslation } from "react-i18next";
 import i18next from "i18next";
+import { assignmentProgressCrumbs } from "../../pages/assignment_progress/AssignmentProgressGroup";
 
 type QuizContents = {
     questions: QuestionDTO[];
@@ -290,7 +291,7 @@ const QuizTitle = (quizProps: QuizProps) => {
     const location = useLocation();
     const isFromAssignment = location.pathname.includes("/assignment/");
 
-    const crumbs = getCrumbs(preview, isFromAssignment, user);
+    const crumbs = isDefined(studentUser) ? assignmentProgressCrumbs : getCrumbs(preview, isFromAssignment, user);
     if (!isDefined(page) || !isFullQuizProps(quizProps)) {
         const quizTitle = generateQuizTitle(quiz, preview, undefined, studentUser);
         return <TitleAndBreadcrumb currentPageTitle={quizTitle} help={pageHelp}

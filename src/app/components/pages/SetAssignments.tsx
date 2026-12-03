@@ -93,7 +93,7 @@ const PhyTable = (props: SetAssignmentsTableProps) => {
         <SortItemHeader<AssignmentBoardOrder> defaultOrder={AssignmentBoardOrder.title}
             reverseOrder={AssignmentBoardOrder["-title"]} currentOrder={boardOrder}
             setOrder={setBoardOrder} alignment="start">
-            {t("teaching:assignments.table.deckName")}
+            {t("sci:assignments.table.deckName")}
         </SortItemHeader>
         <th colSpan={2} className="text-center align-middle">
             <div className="d-flex align-items-center">
@@ -150,7 +150,7 @@ const CSTable = (props: SetAssignmentsTableProps) => {
         <SortItemHeader<AssignmentBoardOrder> colSpan={2} defaultOrder={AssignmentBoardOrder.title}
             reverseOrder={AssignmentBoardOrder["-title"]} currentOrder={boardOrder}
             setOrder={setBoardOrder} alignment="start">
-            {t("teaching:assignments.table.quizName")}
+            {t("ada:assignments.table.quizName")}
         </SortItemHeader>
         <th colSpan={2} className="long-titled-col">
             {t("common:table.stagesAndDifficulties")} <i id={`difficulties-help`} className="ms-1 icon icon-info icon-inline icon-color-black position-relative" />
@@ -158,14 +158,14 @@ const CSTable = (props: SetAssignmentsTableProps) => {
                 <Trans i18nKey="common:label.difficultiesTooltip" components={{ br: <br /> }} values={{ practiceLevels: difficultiesOrdered.slice(0, 2).map(d => difficultyShortLabelMap[d]).join(", "), challengeLevels: difficultiesOrdered.slice(2).map(d => difficultyShortLabelMap[d]).join(", ") }} />
             </UncontrolledTooltip>
         </th>
-        <th>{t("common:table.creator")}</th>
+        <th>{t("ada:table.creator")}</th>
         <SortItemHeader<AssignmentBoardOrder> defaultOrder={AssignmentBoardOrder.visited}
             reverseOrder={AssignmentBoardOrder["-visited"]} currentOrder={boardOrder}
             setOrder={setBoardOrder}>
             {t("teaching:assignments.table.lastViewed")}
         </SortItemHeader>
         <th>{t("common:button.manage")}</th>
-        <th>{t("common:table.share")}</th>
+        <th>{t("ada:table.share")}</th>
         <th>{t("common:button.unsave")}</th>
     </tr>;
 
@@ -173,7 +173,7 @@ const CSTable = (props: SetAssignmentsTableProps) => {
         <Row>
             <Col xs={6} md={4} lg={3} xl={3}>
                 <Label className="w-100">
-                    {t("common:label.displayIn")} <Input type="select" value={boardView} onChange={switchView}>
+                    {t("ada:label.displayIn")} <Input type="select" value={boardView} onChange={switchView}>
                         {Object.values(BoardViews).map(view => <option key={view} value={view}>{view}</option>)}
                     </Input>
                 </Label>
@@ -188,7 +188,7 @@ const CSTable = (props: SetAssignmentsTableProps) => {
             </Col>
             <Col xs={6} md={{size: 3, order: 2}} lg={2} xl={2}>
                 <Label className="w-100">
-                    <span className={"text-nowrap"}>{t("common:label.filterByCreator")}</span><Input type="select" value={boardCreator}
+                    <span className={"text-nowrap"}>{t("ada:label.filterByCreator")}</span><Input type="select" value={boardCreator}
                         onChange={e => setBoardCreator(e.target.value as BoardCreators)}>
                         {Object.values(BoardCreators).map(creator => <option key={creator}
                             value={creator}>{creator}</option>)}
@@ -234,19 +234,19 @@ const PhyAddGameboardButtonsSetAssignments = ({className, redirectBackTo}: { cla
                     setAssignBoardPath(redirectBackTo);
                     void dispatch(openIsaacBooksModal());
                 }} color="keyline" block className="px-3">
-                    {t("common:button.ourBooks")}
+                    {t("sci:button.ourBooks")}
                 </Button>
             </Col>
             <Col md={6} lg={4} className="pt-1">
                 <Button tag={Link} to={"/physics/a_level/question_decks"}
                     onClick={() => setAssignBoardPath(redirectBackTo)} color="keyline" block>
-                    {t("teaching:assignments.add.topicDecksButton")}
+                    {t("sci:assignments.add.topicDecksButton")}
                 </Button>
             </Col>
             <Col md={12} lg={4} className="pt-1">
                 <Button tag={Link} to={PATHS.GAMEBOARD_BUILDER} onClick={() => setAssignBoardPath(redirectBackTo)}
                     color="keyline" block>
-                    {t("teaching:assignments.add.createDeckButton")}
+                    {t("sci:assignments.add.createDeckButton")}
                 </Button>
             </Col>
         </Row>
@@ -439,7 +439,7 @@ export const SetAssignments = () => {
                 <Row>
                     {boardView === BoardViews.card && <Col sm={6} lg={3}>
                         <Label className="w-100">
-                            {t("common:label.displayIn")} <Input type="select" value={boardView} onChange={switchView}>
+                            {t("ada:label.displayIn")} <Input type="select" value={boardView} onChange={switchView}>
                                 {Object.values(BoardViews).map(view => <option key={view}
                                     value={view}>{view}</option>)}
                             </Input>

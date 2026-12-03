@@ -206,7 +206,7 @@ export function ResultsTable<Q extends QuestionType>({
             scrollContainerRef.current.scrollTop = resetStudent.offsetTop - 64; // seems to scroll slightly too far; 64px offset to account
             scrollVerticallyIntoView(scrollContainerRef.current);
         }
-    // eslint-disable-next-line react-hooks/exhaustive-deps
+    // eslint-disable-next-line @eslint-react/exhaustive-deps
     }, [JSON.stringify(progress)]);
 
     function toggleSort(itemOrder: ProgressSortOrder) {
@@ -305,7 +305,7 @@ export function ResultsTable<Q extends QuestionType>({
                     reverseOrder={"totalPartPercentage"}
                     currentOrder={sortOrder} setOrder={toggleSort} reversed={reverseOrder}
                     onClick={() => setSelectedQuestionIndex(undefined)}
-                    label={t("teaching:progress.table.totalCorrectPartsLabel")}
+                    label={t("sci:progress.table.totalCorrectPartsLabel")}
                 >
                     {siteSpecific(
                         <div className="d-flex flex-column ps-3">
@@ -321,7 +321,7 @@ export function ResultsTable<Q extends QuestionType>({
                     reverseOrder={"totalAttemptedPartPercentage"}
                     currentOrder={sortOrder} setOrder={toggleSort} reversed={reverseOrder}
                     onClick={() => setSelectedQuestionIndex(undefined)}
-                    label={t("teaching:progress.table.totalAttemptedPartsLabel")}
+                    label={t("sci:progress.table.totalAttemptedPartsLabel")}
                 >
                     {siteSpecific(
                         <div className="d-flex flex-column ps-3">

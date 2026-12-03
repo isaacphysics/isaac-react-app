@@ -47,7 +47,7 @@ export const EventAttendance = ({user, eventId, event, eventBookings, userIdToSc
     }
 
     return <>
-        {canRecordAttendance && atLeastOne(eventBookings?.length) && <Accordion id="record-event-attendance" trustedTitle={t("events:events.attendance.title")} disabled={event.isCancelled && t("events:events.attendance.cancelledEventNotice")}>
+        {canRecordAttendance && atLeastOne(eventBookings?.length) && <Accordion id="record-event-attendance" index={0} disableIndexDisplay trustedTitle={t("events:events.attendance.title")} disabled={event.isCancelled && t("events:events.attendance.cancelledEventNotice")}>
             {isEventLeader(user) && <div className="bg-grey p-2 mb-3 text-center">
                 {t("common:label.eventLeaderRestriction")}
             </div>}

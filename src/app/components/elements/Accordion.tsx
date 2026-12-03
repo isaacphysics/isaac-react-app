@@ -43,11 +43,12 @@ interface AccordionsProps {
     disabled?: string | boolean;
     audienceString?: string;
     preview?: boolean;
+    disableIndexDisplay?: boolean;
 }
 
 let nextClientId = 0;
 
-export const Accordion = ({id, trustedTitle, index, children, startOpen, deEmphasised, disabled, audienceString, preview}: AccordionsProps) => {
+export const Accordion = ({id, trustedTitle, index, children, startOpen, deEmphasised, disabled, audienceString, preview, disableIndexDisplay}: AccordionsProps) => {
     const { t } = useTranslation();
     const dispatch = useAppDispatch();
     const location = useLocation();
@@ -73,7 +74,7 @@ export const Accordion = ({id, trustedTitle, index, children, startOpen, deEmpha
         if (startOpen !== undefined && !loadedFromHistory) {
             setOpen(startOpen);
         }
-    // eslint-disable-next-line react-hooks/exhaustive-deps
+    // eslint-disable-next-line @eslint-react/exhaustive-deps
     }, [startOpen, setOpen]);
 
     // Hash anchoring
@@ -203,13 +204,13 @@ export const Accordion = ({id, trustedTitle, index, children, startOpen, deEmpha
                         ? audienceString 
                         : audienceString.replaceAll(",", "\n")
                     ).split("\n").map(
-                        (line, i, arr) => <>
+                        (line, i, arr) => <React.Fragment key={i}>
                             {line}{i < arr.length && <br/>}
-                        </>
+                        </React.Fragment>
                     )}
                 </span>}
                 <div className={classNames("d-flex flex-grow-1", siteSpecific(`flex-column ps-3 ${isConceptPage && audienceString ? "pt-1" : "pt-3"}`, "align-items-center ps-1"))}>
-                    {isDefined(index) && <span className={classNames("accordion-part text-theme text-nowrap", siteSpecific("ps-1", "p-3"))}>
+                    {isDefined(index) && !disableIndexDisplay && <span className={classNames("accordion-part text-theme text-nowrap", siteSpecific("ps-1", "p-3"))}>
                         {t("common:accordion.partLabel", { partLetter: ALPHABET[index % ALPHABET.length] })}
                     </span>}
                     <div className={classNames("accordion-title p-3 ps-1 mb-0", {"pt-0": isPhy, "d-flex align-items-center": isPhy && includeLLMMarkedQuestionIndicator})}>

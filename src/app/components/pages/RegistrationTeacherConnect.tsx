@@ -138,7 +138,7 @@ export const RegistrationTeacherConnect = () => {
                         {siteSpecific(
                             <>
                                 <Col xs={6} md={4} lg={3}>
-                                    <Button className="w-100 my-2 px-2" color="keyline" onClick={continueToNext}>{t("account:auth.teacherConnect.skipButton")}</Button>
+                                    <Button className="w-100 my-2 px-2" color="keyline" onClick={continueToNext}>{t("sci:auth.teacherConnect.skipButton")}</Button>
                                 </Col>
                                 <Col xs={6} md={4} lg={3}>
                                     <Button className="w-100 my-2 px-2" color="solid" disabled={!activeAuthorisations?.length} onClick={continueToNext}>{t("common:button.continue")}</Button>

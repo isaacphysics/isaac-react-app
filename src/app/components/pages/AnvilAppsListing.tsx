@@ -20,18 +20,18 @@ export const AnvilAppsListing = () => {
     if (!(pageContext.stage[0] in (VALID_APPS_CONTEXTS[pageContext.subject] || {}))) {
         return <Container data-bs-theme={pageContext?.subject}>
             <TitleAndBreadcrumb 
-                currentPageTitle={t("questions:anvilApps.emptyTitle")}
+                currentPageTitle={t("sci:anvilApps.emptyTitle")}
                 intermediateCrumbs={crumb ? [crumb] : []}
                 icon={{ icon: "icon-revision", type: "icon" }}
             />
-            <p className="mt-4">{t("questions:anvilApps.emptyMessage", { context: getHumanContext(pageContext) })}</p>
+            <p className="mt-4">{t("sci:anvilApps.emptyMessage", { context: getHumanContext(pageContext) })}</p>
         </Container>;
     }
 
     return <PageContainer data-bs-theme={pageContext?.subject}
         pageTitle={
             <TitleAndBreadcrumb 
-                currentPageTitle={pageContext.stage[0] === "university" ? t("common:title.skillsPractice") : t("common:title.coreSkillsPractice")}
+                currentPageTitle={pageContext.stage[0] === "university" ? t("sci:title.skillsPractice") : t("sci:title.coreSkillsPractice")}
                 intermediateCrumbs={crumb ? [crumb] : []}
                 icon={{icon: "icon-revision", type: "icon"}}
             />

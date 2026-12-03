@@ -200,7 +200,7 @@ const BookingForm = ({user, event, eventId, pathname, canMakeABooking, bookingFo
 
     function stopBookingIfStudent() {
         setBookingFormOpen(false);
-        dispatch(showErrorToast(t("events:events.booking.cancelledTitle"), t("events:events.booking.cancelledMessage")));
+        dispatch(showErrorToast(t("sci:events.booking.cancelledTitle"), t("sci:events.booking.cancelledMessage")));
     }
 
     function checkTeacherStatusThenSubmitBooking(formEvent: React.FormEvent<HTMLFormElement>) {

@@ -78,7 +78,7 @@ function UserContextRow({
             const examBoard = userContext.examBoard ?? EXAM_BOARD.ADA;
             setUserContext({stage, examBoard});
         }
-    // eslint-disable-next-line react-hooks/exhaustive-deps
+    // eslint-disable-next-line @eslint-react/exhaustive-deps
     }, [setUserContext]);
 
     return <React.Fragment>
@@ -202,12 +202,12 @@ export function UserContextAccountInput({
                             setUserContexts([...userContexts, {stage: newStage, examBoard: newExamBoard}]);
                         }}
                         disabled={!validateUserContexts(userContexts)}>
-                        {t("account:account.context.addContentButton")}
+                        {t("ada:account.context.addContentButton")}
                     </Button>
                 </Col>}
             {isPhy && tutorOrAbove && validateUserContexts(userContexts) && !isAllStages && <div className="mb-3 ms-2 align-content-center remove-stage-container">
                 <Button
-                    aria-label={t("account:account.context.addStageLabel")}
+                    aria-label={t("sci:account.context.addStageLabel")}
                     className={`ms-2 align-middle btn-plus float-none pointer-cursor bg-transparent`}
                     onClick={() => setUserContexts([...userContexts, {}])}
                 />

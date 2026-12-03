@@ -129,7 +129,7 @@ export function QuestionFinderFilterPanel(props: QuestionFinderFilterPanelProps)
                 <>
                     <div>
                         <img src="/assets/common/icons/filter-icon.svg" alt={t("ada:questionFinder.filters.filterIconAlt")} style={{width: 18}} className="ms-1 me-2"/>
-                        <b>{t("common:label.filterBy")}</b>
+                        <b>{t("ada:label.filterBy")}</b>
                     </div>
                     <Spacer/>
                     {validFiltersSelected && <div className="pe-1 pe-lg-0">
@@ -145,7 +145,7 @@ export function QuestionFinderFilterPanel(props: QuestionFinderFilterPanelProps)
                 <button
                     className="d-flex bg-opacity-10 p-0 bg-white"
                     onClick={handleFilterPanelExpansion}
-                    aria-label={t("questions:questionFinder.filters.togglePanel")}
+                    aria-label={t("ada:questionFinder.filters.togglePanel")}
                     aria-expanded={filtersVisible}
                     aria-controls="question-finder-filters-options"
                 >
@@ -289,7 +289,7 @@ export function QuestionFinderFilterPanel(props: QuestionFinderFilterPanelProps)
                                     color="primary"
                                     checked={excludeBooks}
                                     onChange={() => setExcludeBooks(p => !p)}
-                                    label={<span className="me-2">{t("questions:questionFinder.filters.excludeSkillsBook")}</span>}
+                                    label={<span className="me-2">{t("sci:questionFinder.filters.excludeSkillsBook")}</span>}
                                 />
                             </CheckboxWrapper>
                         </li>
@@ -402,7 +402,7 @@ export function QuestionFinderFilterPanel(props: QuestionFinderFilterPanelProps)
                                 onChange={() => setSearchStatuses(s => {return {...s, tryAgain: !s.tryAgain};})}
                                 label={siteSpecific(
                                     <div className="d-flex">
-                                        {t("common:status.inProgress")}
+                                        {t("sci:status.inProgress")}
                                         <img className="ps-2" src={`/assets/phy/icons/redesign/status-in-progress.svg`} alt={t("sci:questionFinder.filters.statusInProgressIcon")}/> 
                                     </div>,
                                     <div>

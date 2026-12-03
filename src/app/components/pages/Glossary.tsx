@@ -142,7 +142,7 @@ export const GlossarySearch = ({searchText, setSearchText}: GlossarySearchProps)
     <Input
         id="terms-search" name="query"
         type="search" value={internalSearchText || ""}
-        placeholder={t("questions:glossary.search.label")} aria-label={t("questions:glossary.search.label")}
+        placeholder={t("ada:glossary.search.label")} aria-label={t("ada:glossary.search.label")}
         onChange={(e: ChangeEvent<HTMLInputElement>) =>  {
             setSearchText(e.target.value);
             setInternalSearchText(e.target.value);
@@ -354,7 +354,7 @@ export const Glossary = () => {
         <PageContainer data-bs-theme={pageContext?.subject}
             pageTitle={<>
                 <TitleAndBreadcrumb 
-                    currentPageTitle={isPhy && isFullyDefinedContext(pageContext) && isSingleStageContext(pageContext) ? i18next.t("questions:glossary.contextualTitle", { context: getHumanContext(pageContext) }) : i18next.t("common:title.glossary")}
+                    currentPageTitle={isPhy && isFullyDefinedContext(pageContext) && isSingleStageContext(pageContext) ? i18next.t("sci:glossary.contextualTitle", { context: getHumanContext(pageContext) }) : i18next.t("common:title.glossary")}
                     icon={{type: "icon", subject: pageContext?.subject, icon: "icon-tests"}}
                     intermediateCrumbs={crumb ? [crumb] : []}
                 />
@@ -377,15 +377,15 @@ export const Glossary = () => {
                     <Row className="no-print">
                         {isAda && <>
                             <Col md={{size: 4}}>
-                                <Label for='terms-search' className='visually-hidden'>{i18next.t("questions:glossary.search.label")}</Label>
+                                <Label htmlFor='terms-search' className='visually-hidden'>{i18next.t("ada:glossary.search.label")}</Label>
                                 <GlossarySearch searchText={searchText} setSearchText={debouncedSearchHandler} />
                             </Col>
                             <Col className="mt-3 mt-md-0">
-                                <Label for='topic-select' className='visually-hidden'>{i18next.t("common:label.topic")}</Label>
+                                <Label htmlFor='topic-select' className='visually-hidden'>{i18next.t("common:label.topic")}</Label>
                                 <StyledSelect inputId="topic-select"
                                     options={ topics.map(t => ({ value: t.id, label: t.title}))}
                                     name="topic-select"
-                                    placeholder={i18next.t("questions:glossary.filters.topicPlaceholder")}
+                                    placeholder={i18next.t("ada:glossary.filters.topicPlaceholder")}
                                     onChange={e => setFilterTopic(topics.find(v => v.id === (e as Item<TAG_ID> | undefined)?.value)) }
                                     isClearable
                                 />
@@ -403,7 +403,7 @@ export const Glossary = () => {
             {(!glossaryTerms || Object.entries(glossaryTerms).length === 0) && <Row>
                 <div className={siteSpecific("text-center", "col-md-8 offset-md-2 py-4")}>
                     {/* Let users know that they need to select a subject */}
-                    {isPhy && !isDefined(filterSubject) && <p>{i18next.t("questions:glossary.empty.selectSubject")}</p>}
+                    {isPhy && !isDefined(filterSubject) && <p>{i18next.t("sci:glossary.empty.selectSubject")}</p>}
                     {(isAda || isDefined(filterSubject)) && searchText === "" && <p>{i18next.t("questions:glossary.empty.noTerms")}</p>}
                     {(isAda || isDefined(filterSubject)) && searchText !== "" &&  <p>{i18next.t("questions:glossary.empty.noResults")}</p>}
                 </div>

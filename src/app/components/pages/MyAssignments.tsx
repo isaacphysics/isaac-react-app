@@ -55,13 +55,13 @@ const AdaAssignmentView = (props: AdaAssignmentProps) => {
             </Col>
             <Col md={8} lg={5}>
                 <Label className="w-100">
-                    {t("teaching:assignments.filter.nameLabel")} 
+                    {t("ada:assignments.filter.nameLabel")} 
                     <Input type="text" onChange={(e) => setTitleFilter(e.target.value)} placeholder={t("common:title.search")}/>
                 </Label>
             </Col>
             <Col sm={6} lg={{size: 2, offset: 1}}>
                 <Label className="w-100">
-                    {t("teaching:assignments.filter.groupLabel")}
+                    {t("ada:assignments.filter.groupLabel")}
                     <Input type="select" value={groupFilter} onChange={e => setGroupFilter(e.target.value)}>
                         {["All", ...getDistinctAssignmentGroups(assignments)].map(group => <option key={group} value={group}>{group}</option>)}
                     </Input>

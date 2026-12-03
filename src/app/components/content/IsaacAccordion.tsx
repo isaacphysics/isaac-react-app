@@ -43,11 +43,11 @@ const StageInsert = ({stage}: {stage: string}) => {
     return <>
         <div className="section-divider mt-4 mb-3"/>
         <div className="h4">{isAdditional 
-            ? t("common:accordion.additionalStagesTitle") 
+            ? t("sci:accordion.additionalStagesTitle") 
             : stageLabelMap[stage as keyof typeof stageLabelMap]
         }</div>
         {isAdditional && <p className="small text-muted">
-            {t("common:accordion.additionalStagesDescription")}
+            {t("sci:accordion.additionalStagesDescription")}
         </p>}
     </>;
 };
@@ -59,6 +59,7 @@ export const IsaacAccordion = ({doc, preview}: {doc: ContentDTO, preview?: boole
     const pageContext = useAppSelector(selectors.pageContext.context);
 
     const isConceptPage = page && page !== 404 && page.type === DOCUMENT_TYPE.CONCEPT;
+    const isQuestionPage = page && page !== 404 && [DOCUMENT_TYPE.QUESTION, DOCUMENT_TYPE.FAST_TRACK_QUESTION].includes(page.type as DOCUMENT_TYPE);
 
     // Select different default display depending on page type
     const defaultDisplay = isFound(page) && page.type === DOCUMENT_TYPE.CONCEPT ? defaultConceptDisplay : defaultQuestionDisplay;
@@ -183,12 +184,14 @@ export const IsaacAccordion = ({doc, preview}: {doc: ContentDTO, preview?: boole
             return <React.Fragment key={`${section.id} ${index}`}>
                 {isPhy && stageInserts?.[index] && <StageInsert stage={stageInserts[index]} />}
                 <Accordion
-                    id={section.id} index={index}
+                    id={section.id}
+                    index={index}
                     startOpen={section.startOpen}
                     deEmphasised={section.deEmphasised}
                     trustedTitle={section?.title || ""}
                     audienceString={audienceString}
                     preview={preview}
+                    disableIndexDisplay={!isQuestionPage || section.tags?.includes("disableIndexDisplay")}
                 >
                     <IsaacContent doc={section} />
                 </Accordion>

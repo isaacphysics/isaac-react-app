@@ -46,7 +46,7 @@ export const AddUsersToBooking = ({event, eventBookingUserIds}: AddUsersToBookin
         }));
     }, [setQueryParams]);
 
-    return <Accordion id="add-users-to-booking" trustedTitle={t("events:events.addUsers.title")} disabled={event?.isCancelled && t("events:events.addUsers.disabledMessage")}>
+    return <Accordion id="add-users-to-booking" index={0} disableIndexDisplay trustedTitle={t("events:events.addUsers.title")} disabled={event?.isCancelled && t("events:events.addUsers.disabledMessage")}>
         <Form onSubmit={userSearch}>
             <Row>
                 <Col md={6}>

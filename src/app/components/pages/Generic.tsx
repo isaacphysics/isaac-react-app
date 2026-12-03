@@ -94,7 +94,7 @@ export const Generic = ({pageIdOverride}: GenericPageComponentProps) => {
                     <TitleAndBreadcrumb 
                         currentPageTitle={doc.title as string} 
                         subTitle={doc.subtitle}
-                        displayTitleOverride={isPhy && isNews ? t("common:title.news") : undefined}
+                        displayTitleOverride={isPhy && isNews ? t("sci:title.news") : undefined}
                         icon={{type: "icon", icon: isNews ? "icon-news" : "icon-generic"}}
                     /> 
                 }

@@ -60,7 +60,7 @@ export function RelatedContent({content, parentPage}: RelatedContentProps) {
                 <hr/>
                 <div className="d-md-flex text-start">
                     {audienceQuestions.length > 0 && <div className={classNames({"w-md-50": remainingQuestions.length > 0})}>
-                        <div className="ps-3 h4">{i18next.t("questions:relatedContent.questions.specificationHeader")}</div>
+                        <div className="ps-3 h4">{i18next.t("ada:relatedContent.questions.specificationHeader")}</div>
                         <ListGroup>
                             {audienceQuestions.map((contentSummary, i) => 
                                 <RelatedQuestion key={`audience-question-${i}`} question={contentSummary} parentPage={parentPage} />
@@ -68,7 +68,7 @@ export function RelatedContent({content, parentPage}: RelatedContentProps) {
                         </ListGroup>
                     </div>}
                     {remainingQuestions.length > 0 && <div className={classNames("mt-4 mt-md-0", {"w-md-50": audienceQuestions.length > 0})}>
-                        <div className="ps-3 h4">{i18next.t("questions:relatedContent.questions.outsideSpecificationHeader")}</div>
+                        <div className="ps-3 h4">{i18next.t("ada:relatedContent.questions.outsideSpecificationHeader")}</div>
                         <ListGroup>
                             {remainingQuestions.map((contentSummary, i) => 
                                 <RelatedQuestion key={`remaining-question-${i}`} question={contentSummary} parentPage={parentPage} />

@@ -20,8 +20,8 @@ export const HelpButton = ({modalId} : {modalId: string}) => {
     return <IconButton
         icon={{name: "icon-info icon-color-black-hoverable", color: "white"}}
         className="w-max-content h-max-content"
-        aria-label={t("common:help.buttonLabel")} 
-        title={t("common:help.buttonLabel")}
+        aria-label={t("sci:help.buttonLabel")} 
+        title={t("sci:help.buttonLabel")}
         color="tint"
         data-bs-theme="neutral"
         onClick={() => openHelpModal(modalId)}

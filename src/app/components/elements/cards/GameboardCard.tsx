@@ -78,7 +78,7 @@ const CardUsageInfo = ({ gameboard, usageDisplay, className, ...rest }: CardUsag
                 ? <div className="d-flex align-items-center">
                     <span>
                         <Trans
-                            i18nKey="teaching:gameboard.usageInfo.beginsIn"
+                            i18nKey="sci:gameboard.usageInfo.beginsIn"
                             components={{
                                 bold: <b />,
                             }}
@@ -87,8 +87,8 @@ const CardUsageInfo = ({ gameboard, usageDisplay, className, ...rest }: CardUsag
                     </span>
                 </div>
                 : <Link to={`${PATHS.ASSIGNMENT_PROGRESS}/${usageDisplay.assignment.id}`} target="_blank" className="d-flex align-items-center gap-2">
-                    <b>{t("common:button.viewGroupProgress")}</b>
-                    <span className={"visually-hidden"}>{t("common:cards.opensNewTab")}</span>
+                    <b>{t("sci:button.viewGroupProgress")}</b>
+                    <span className={"visually-hidden"}>{t("sci:cards.opensNewTab")}</span>
                     <i className="icon icon-arrow-right icon-color-white" aria-hidden="true" />
                 </Link>
             }
@@ -178,7 +178,7 @@ export const GameboardCard = (props: GameboardCardProps) => {
 
         <div className="d-flex flex-column flex-sm-row align-items-start mt-2">
             {gameboard?.contents?.length && <Button className="my-2 btn-underline order-1 order-sm-0" color="link" onClick={(e) => {e.preventDefault(); setShowMore(!showMore);}}>
-                {showMore ? t("teaching:gameboard.card.hideDetailsButton") : t("teaching:gameboard.card.showDetailsButton")}
+                {showMore ? t("sci:gameboard.card.hideDetailsButton") : t("sci:gameboard.card.showDetailsButton")}
             </Button>}
             <Spacer />
             <div className="d-flex gap-3 align-self-stretch align-items-center mb-2 order-0 order-sm-1">
@@ -194,7 +194,7 @@ export const GameboardCard = (props: GameboardCardProps) => {
                             {t("common:button.unassign")}
                         </Button>
                         <Button className="flex-grow-1" color="keyline" onClick={(e) => {e.preventDefault(); openAssignModal?.();}}>
-                            {t("common:button.setAgain")}
+                            {t("sci:button.setAgain")}
                         </Button>
                     </>
                     : isTutorOrAbove(user) && <>
@@ -212,7 +212,7 @@ export const GameboardCard = (props: GameboardCardProps) => {
                 <Col xs={12} md={8} className="mt-sm-2">
                     <p className="mb-0 d-flex align-items-center gap-2">
                         <span>
-                            <strong>{t("teaching:gameboard.card.questionsLabel")}</strong>{" "}
+                            <strong>{t("sci:gameboard.card.questionsLabel")}</strong>{" "}
                             {gameboard?.contents?.length || "0"}
                         </span>
                     </p>
@@ -227,7 +227,7 @@ export const GameboardCard = (props: GameboardCardProps) => {
                             <thead>
                                 <tr>
                                     <th className="w-50">
-                                        {t("teaching:gameboard.card.stagesHeader", { count: boardStagesAndDifficulties.length })}
+                                        {t("sci:gameboard.card.stagesHeader", { count: boardStagesAndDifficulties.length })}
                                     </th>
                                     <th className="w-50">
                                         {`Difficult${boardStagesAndDifficulties.some(([, ds]) => ds.length > 1) ? "ies" : "y"}`}

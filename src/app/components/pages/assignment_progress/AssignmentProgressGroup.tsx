@@ -36,6 +36,9 @@ import { PageContainer } from '../../elements/layout/PageContainer';
 import { MyAdaSidebar } from '../../elements/sidebar/MyAdaSidebar';
 import { FeatureFlag, useFeatureFlag } from '../../../services/featureFlag';
 import { useTranslation } from "react-i18next";
+import i18next from 'i18next';
+
+export const assignmentProgressCrumbs = [{title: i18next.t("site:groups.progress.breadcrumbTitle"), to: PATHS.ASSIGNMENT_PROGRESS}];
 
 const AssignmentLikeLink = ({assignment}: {assignment: EnhancedAssignment | AppQuizAssignment}) => {
     const { t } = useTranslation();
@@ -125,7 +128,7 @@ export const AssignmentProgressGroup = ({user, group}: {user: RegisteredUserDTO,
         pageTitle={
             <TitleAndBreadcrumb
                 currentPageTitle={group?.groupName ?? t("teaching:groups.progress.title")}
-                intermediateCrumbs={[{title: t("site:groups.progress.breadcrumbTitle"), to: PATHS.ASSIGNMENT_PROGRESS}]}
+                intermediateCrumbs={assignmentProgressCrumbs}
                 icon={{type: "icon", icon: "icon-group"}}
             />
         }
@@ -192,7 +195,7 @@ export const AssignmentProgressGroup = ({user, group}: {user: RegisteredUserDTO,
                         />
                     </Col>
                     <Col xs={12} sm={6} lg={{size: 4, offset: 4}} className="d-flex flex-column">
-                        <Label for="sort-by-dropdown" className="m-0 fw-bold mt-2 mt-lg-3">{t("teaching:groups.progress.sortLabel")}</Label>
+                        <Label htmlFor="sort-by-dropdown" className="m-0 fw-bold mt-2 mt-lg-3">{t("teaching:groups.progress.sortLabel")}</Label>
                         <StyledDropdown
                             value={Object.values(AssignmentOrder).findIndex(item => item.type === pageSettings.assignmentOrder.type && item.order === pageSettings.assignmentOrder.order)}
                             onChange={(e) => pageSettings.setAssignmentOrder(Object.values(AssignmentOrder)[parseInt(e.target.value)])}

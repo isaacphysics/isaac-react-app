@@ -82,7 +82,7 @@ export const RegistrationAgeCheck = () => {
                                 color="primary"
                                 invalid={isInvalid}
                             />
-                            <Label for="registration-age-check-over" className="ms-2 mb-0">{t("account:auth.registration.ageCheck.optionOver", { minAgeWithConsent: SITE_LOWER_AGE_LIMIT_WITHOUT_PARENTAL_CONSENT })}</Label>
+                            <Label htmlFor="registration-age-check-over" className="ms-2 mb-0">{t("account:auth.registration.ageCheck.optionOver", { minAgeWithConsent: SITE_LOWER_AGE_LIMIT_WITHOUT_PARENTAL_CONSENT })}</Label>
                         </FormGroup>
                         <FormGroup check className="d-flex align-items-center my-2">
                             <Input
@@ -94,7 +94,7 @@ export const RegistrationAgeCheck = () => {
                                 color="primary"
                                 invalid={isInvalid}
                             />
-                            <Label for={`registration-age-check-${siteSpecific("additional_info", "sso_only")}`} className="ms-2 mb-0">{t("account:auth.registration.ageCheck.optionBetween", { minAge: SITE_LOWER_AGE_LIMIT, maxAgeWithConsent: SITE_LOWER_AGE_LIMIT_WITHOUT_PARENTAL_CONSENT - 1 })}</Label>
+                            <Label htmlFor={`registration-age-check-${siteSpecific("additional_info", "sso_only")}`} className="ms-2 mb-0">{t("account:auth.registration.ageCheck.optionBetween", { minAge: SITE_LOWER_AGE_LIMIT, maxAgeWithConsent: SITE_LOWER_AGE_LIMIT_WITHOUT_PARENTAL_CONSENT - 1 })}</Label>
                         </FormGroup>
                         <FormGroup check className="my-2">
                             <Input
@@ -106,7 +106,7 @@ export const RegistrationAgeCheck = () => {
                                 color="primary"
                                 invalid={isInvalid}
                             />
-                            <Label for="registration-age-check-under" className="ms-2 mb-0">{t("account:auth.registration.ageCheck.optionUnder", { maxAge: SITE_LOWER_AGE_LIMIT - 1 })}</Label>
+                            <Label htmlFor="registration-age-check-under" className="ms-2 mb-0">{t("account:auth.registration.ageCheck.optionUnder", { maxAge: SITE_LOWER_AGE_LIMIT - 1 })}</Label>
                         </FormGroup>
                         <FormFeedback className={classNames({"d-block": isInvalid})}>
                             {t("account:auth.registration.ageCheck.selectionRequired")}

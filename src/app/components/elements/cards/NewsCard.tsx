@@ -48,7 +48,7 @@ const PhysicsNewsCard = ({newsItem, showTitle=true, cardClassName: _cardClassNam
             {layout !== "flush" && <Spacer/>}
             <CardText>
                 {!url?.startsWith("http") ?
-                    <Link aria-label={t("common:cards.readMoreAria", { title })} className="focus-target btn btn-keyline" to={`${url}`}>
+                    <Link aria-label={t("sci:cards.readMoreAria", { title })} className="focus-target btn btn-keyline" to={`${url}`}>
                         {t("common:button.readMore")}
                     </Link>
                     :

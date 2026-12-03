@@ -47,17 +47,17 @@ export const ViewQuizzesSidebar = (props: ViewQuizzesSidebarProps) => {
     return <ContentSidebar {...rest}>
         <div className="section-divider"/>
         <search>
-            <h3 className="h5">{t("teaching:tests.view.searchTitle")}</h3>
+            <h3 className="h5">{t("sci:tests.view.searchTitle")}</h3>
             <SearchInputWithIcon
                 outerClassName="my-3"
-                type="search" placeholder={t("teaching:tests.view.searchPlaceholder")} 
+                type="search" placeholder={t("sci:tests.view.searchPlaceholder")} 
                 value={filterText} 
                 onChange={(e: ChangeEvent<HTMLInputElement>) => setFilterText(e.target.value)}
             />
 
             {!pageContext?.subject && Object.keys(PHY_NAV_SUBJECTS).filter(s => tagCounts[s] > 0).length > 0 && <>
                 <div className="section-divider"/>
-                <h3 className="h5">{t("common:label.filterBySubjectAndTopic")}</h3>
+                <h3 className="h5">{t("sci:label.filterBySubjectAndTopic")}</h3>
                 <ul>
                     {Object.keys(PHY_NAV_SUBJECTS).filter(s => tagCounts[s] > 0).map((subject, i) => {
                         const subjectTag = tags.getById(subject as TAG_ID);
@@ -87,7 +87,7 @@ export const ViewQuizzesSidebar = (props: ViewQuizzesSidebarProps) => {
 
             {pageContext?.subject && fields.filter(tag => tagCounts[tag.id] > 0).length > 0 && <>
                 <div className="section-divider"/>
-                <h3 className="h5">{t("common:label.filterByTopic")}</h3>
+                <h3 className="h5">{t("sci:label.filterByTopic")}</h3>
                 <ul className="ps-2">
                     <li>
                         <AllFiltersCheckbox
@@ -107,7 +107,7 @@ export const ViewQuizzesSidebar = (props: ViewQuizzesSidebarProps) => {
 
             {!isSingleStageContext(pageContext) && getFilteredStageOptions().filter(s => stageCounts[s.label] > 0).length > 0 && <>
                 <div className="section-divider"/>
-                <h3 className="h5">{t("common:label.filterByStage")}</h3>
+                <h3 className="h5">{t("sci:label.filterByStage")}</h3>
                 <ul className="ps-2">
                     {getFilteredStageOptions().filter(s => stageCounts[s.label] > 0).map((stage, i) =>
                         <li key={i}>
@@ -128,7 +128,7 @@ export const ViewQuizzesSidebar = (props: ViewQuizzesSidebarProps) => {
                 position: "suffix",
                 type: "icon"
             }}>
-                {t("common:title.myTests")}
+                {t("sci:title.myTests")}
             </AffixButton>
         </div>
     </ContentSidebar>;

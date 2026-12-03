@@ -37,7 +37,7 @@ const SetFeedbackModeModalBody = ({quiz}: SetFeedbackModeModalProps) => {
         <p className="mb-5">
             {t("teaching:assignments.feedbackMode.description")}
         </p>
-        <Label for="feedbackMode" className="me-2">
+        <Label htmlFor="feedbackMode" className="me-2">
             {t("common:label.feedbackMode")}
         </Label>
         <UncontrolledButtonDropdown size="sm">

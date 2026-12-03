@@ -58,6 +58,7 @@ const renameIndexPlugin = (indexPath: string): Plugin => {
 
 interface GenerateConfigOptions {
     additionalPlugins?: Plugin[];
+    isCypressComponentTest?: boolean;
 }
 
 const generateConfigInternal = (site: "sci" | "ada", renderer = false, options: GenerateConfigOptions = {}) => (env: Record<string, any>) => {
@@ -140,12 +141,13 @@ const generateConfigInternal = (site: "sci" | "ada", renderer = false, options: 
             ENV_QUIZ_FEATURE_FLAG: process.env.QUIZ_FEATURE && process.env.QUIZ_FEATURE.trim() === "true",
             EDITOR_PREVIEW: JSON.stringify(renderer),
             ISAAC_SITE: JSON.stringify(site),
+            IS_CYPRESS_COMPONENT_TEST: options.isCypressComponentTest ?? false,
         }
     } satisfies UserConfig;
 };
 
 export const generateCypressCompatibleViteConfig = (site: "sci" | "ada", renderer = false) => (env: Record<string, any>) => {
-    return generateConfigInternal(site, renderer)(env);
+    return generateConfigInternal(site, renderer, {isCypressComponentTest: true})(env);
 };
 
 export const generateViteConfig = (site: "sci" | "ada", renderer = false) => async (env: Record<string, any>) => {

@@ -17,25 +17,25 @@ export const AdaNewsSection = ({isHomepage}: {isHomepage?: boolean}) => {
     const {setLinkedSetting} = useLinkableSetting();
 
     return ((news && news.length > 0) || showNewsletterPrompts) && <>
-        <h2 className={classNames({"font-size-1-75 mb-4": isHomepage})}>{t("pages:news.sectionTitle")}</h2>
+        <h2 className={classNames({"font-size-1-75 mb-4": isHomepage})}>{t("ada:news.sectionTitle")}</h2>
         {news && news.length > 0 &&
             <>
                 <Row xs={12} data-testid={"news-pod-deck"} className="d-flex flex-row row-cols-1 row-cols-sm-2 row-cols-lg-3 row-cols-xl-4 isaac-cards-body justify-content-around mt-3 mb-1">
                     {news.slice(0, deviceSize === "lg" ? 3 : 4).map((n, i) => <NewsCard key={i} newsItem={n} showTitle cardClassName="bg-cultured-grey" />)}
                 </Row>
                 <div className={"mt-4 mt-lg-5 w-100 text-center"}>
-                    <Button className="mb-0 h4" href={"/news"} color={"link"}>{t("common:button.seeMore")}</Button>
+                    <Button className="mb-0 h4" href={"/news"} color={"link"}>{t("ada:button.seeMore")}</Button>
                 </div>
             </>}
         {showNewsletterPrompts &&
             <Row xs={12} className={classNames({"pt-4": !isHomepage}, "mt-7")}>
                 <IconCard
                     card={{
-                        title: t("pages:news.newsletterTitle"),
+                        title: t("ada:news.newsletterTitle"),
                         icon: {name: "icon-mail", color: "tertiary"},
-                        bodyText: t("pages:news.newsletterBody"),
+                        bodyText: t("ada:news.newsletterBody"),
                         clickUrl: "/account#notifications",
-                        buttonText: t("pages:news.subscribeButton"),
+                        buttonText: t("ada:news.subscribeButton"),
                         onButtonClick: () => {setLinkedSetting("news-preference");},
                         className: classNames({"bg-cultured-grey": isHomepage}, "px-0")
                     }}

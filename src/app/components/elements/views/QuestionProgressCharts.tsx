@@ -88,7 +88,7 @@ export const QuestionProgressCharts = (props: QuestionProgressChartsProps) => {
                     type: donut(),
                 },
                 donut: {
-                    title: i18next.t("teaching:progress.charts.bySubjectTitle", { subject: topTagLevel }),
+                    title: i18next.t("sci:progress.charts.bySubjectTitle", { subject: topTagLevel }),
                     label: {format: (value) => `${value}`}
                 },
                 bindto: `#${subId}-categoryChart`,
