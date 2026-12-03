@@ -8,6 +8,7 @@ import { ContentSidebar } from "../layout/SidebarLayout";
 import { SectionProgress, QuizRubricButton } from "../quiz/QuizContentsComponent";
 import { tags as tagsService } from "../../../services";
 import { Pill, KeyItem } from "./SidebarElements";
+import { useTranslation } from "react-i18next";
 
 export interface QuizSidebarProps {
     quiz: IsaacQuizDTO | DetailedQuizSummaryDTO;
@@ -37,9 +38,10 @@ export const QuizSidebar = (props: QuizSidebarProps) => {
     };
 
     const SidebarContents = () => {
-        return <ContentSidebar buttonTitle={hasSections ? "Sections" : "Details"}>
+        const { t } = useTranslation();
+        return <ContentSidebar buttonTitle={hasSections ? t("teaching:tests.sidebar.sectionsButton") : t("common:button.details")}>
             <div className="section-divider"/>
-            <h3 className="mb-3 h5">Test</h3>
+            <h3 className="mb-3 h5">{t("common:title.test")}</h3>
             {stages.length > 0 && <span className="mb-2">
                 Stage{stages.length > 1 && "s"}: {stages.map(s => stageLabelMap[s]).join(", ")}
             </span>}
@@ -57,7 +59,7 @@ export const QuizSidebar = (props: QuizSidebarProps) => {
                 <h3 className="mb-3 h5">Section(s)</h3>
                 <ul>
                     <li>
-                        <StyledTabPicker type="link" checkboxTitle={"Overview"} checked={!isDefined(currentSection)} to={rubricPath} />
+                        <StyledTabPicker type="link" checkboxTitle={t("common:title.overview")} checked={!isDefined(currentSection)} to={rubricPath} />
                     </li>
                     {Array.from({length: totalSections}, (_, i) => i).map(section =>
                         <li key={section}>
@@ -72,11 +74,11 @@ export const QuizSidebar = (props: QuizSidebarProps) => {
                 <div className="section-divider"/>
 
                 <div className="d-flex flex-column sidebar-key">
-                    Key
+                    {t("common:label.key")}
                     <ul>
-                        <KeyItem icon="not-started" text="Section not started"/>
-                        <KeyItem icon="in-progress" text="Section in progress"/>
-                        <KeyItem icon="correct" text="Section completed"/>
+                        <KeyItem icon="not-started" text={t("teaching:tests.sidebar.statusNotStarted")}/>
+                        <KeyItem icon="in-progress" text={t("teaching:tests.sidebar.statusInProgress")}/>
+                        <KeyItem icon="correct" text={t("teaching:tests.sidebar.statusCompleted")}/>
                     </ul>
                 </div>
             </>}

@@ -5,6 +5,7 @@ import classNames from "classnames";
 import {v4 as uuid_v4} from "uuid";
 import { UncontrolledTooltip } from "reactstrap";
 import { ACCESSIBILITY_WARNINGS, getAccessibilityTags, useAccessibilitySettings } from "../../services/accessibility";
+import { useTranslation } from "react-i18next";
 
 export const AccessibilityTags = ({tags, tagClassName}: {tags?: string[], tagClassName?: string}) => {
     const accessibilitySettings = useAccessibilitySettings();
@@ -28,6 +29,7 @@ interface ContentPropertyTagsProps extends React.HTMLAttributes<HTMLDivElement> 
 }
 
 export const ContentPropertyTags = ({ deprecated, supersededByPath, tags, ...rest }: ContentPropertyTagsProps) => {
+    const { t } = useTranslation();
     const user = useAppSelector(selectors.user.orNull);
 
     return <div {...rest} className={classNames("d-flex gap-2 align-items-center", rest.className)}>
@@ -38,14 +40,14 @@ export const ContentPropertyTags = ({ deprecated, supersededByPath, tags, ...res
             href={supersededByPath}
             onClick={(e) => e.stopPropagation()}
             target="_blank"
-        >SUPERSEDED</a>}
+        >{t("questions:contentPropertyTags.supersededLabel")}</a>}
 
         {deprecated && isTeacherOrAbove(user) && <span
             className="pill-tag-outline mw-max-content" 
-        >DEPRECATED</span>}
+        >{t("questions:contentPropertyTags.deprecatedLabel")}</span>}
 
         {tags?.includes("nofilter") && isStaff(user) && <span
             className="pill-tag-outline mw-max-content" 
-        >NO-FILTER</span>}
+        >{t("questions:contentPropertyTags.noFilterLabel")}</span>}
     </div>;
 };
