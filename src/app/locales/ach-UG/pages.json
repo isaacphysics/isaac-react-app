@@ -1,0 +1,69 @@
+{
+  "contact": {
+    "faq": {
+      "heading": "crwdns2458916:0crwdne2458916:0",
+      "text": "crwdns2458918:0crwdne2458918:0"
+    },
+    "form": {
+      "errorMessage": "crwdns2458920:0{{errorMessage}}crwdnd2458920:0{{webmasterEmail}}crwdne2458920:0",
+      "heading": "crwdns2458922:0crwdne2458922:0",
+      "maxLengthWarning": "crwdns2458924:0crwdne2458924:0",
+      "messageLabel": "crwdns2458926:0crwdne2458926:0",
+      "subjectLabel": "crwdns2458928:0crwdne2458928:0",
+      "successMessage": "crwdns2458930:0crwdne2458930:0"
+    },
+    "formErrorTitle": "crwdns2458932:0crwdne2458932:0",
+    "preset": {
+      "accountDeletionMessage": "crwdns2458934:0{{siteTitle}}crwdne2458934:0\n\ncrwdns2458936:0crwdne2458936:0 \n\n",
+      "accountDeletionSubject": "crwdns2458938:0crwdne2458938:0",
+      "contentProblemPlaceholder": "crwdns2458940:0crwdne2458940:0",
+      "contentProblemSection": "crwdns2458942:0{{sectionName}}crwdne2458942:0",
+      "contentProblemSubject": "crwdns2458944:0crwdne2458944:0",
+      "pageNotFoundMessage": "crwdns2458946:0{{pageName}}crwdne2458946:0",
+      "pageNotFoundSubject": "crwdns2458948:0crwdne2458948:0",
+      "teacherAccountMessage": "crwdns2458950:0{{siteTitle}}crwdne2458950:0\n\ncrwdns2458952:0crwdne2458952:0 \n\n"
+    },
+    "problems": {
+      "heading": "crwdns2458954:0crwdne2458954:0",
+      "text": "crwdns2458956:0{{webmasterEmail}}crwdne2458956:0"
+    },
+    "social": {
+      "text": "crwdns2458958:0crwdne2458958:0"
+    }
+  },
+  "contextPicker": {
+    "resetButton": "crwdns2458960:0crwdne2458960:0"
+  },
+  "homepage": {
+    "video": {
+      "altText": "crwdns2458962:0crwdne2458962:0",
+      "copyLink": "crwdns2458964:0crwdne2458964:0",
+      "linkCopied": "crwdns2458966:0crwdne2458966:0",
+      "thumbnailAlt": "crwdns2458968:0crwdne2458968:0",
+      "title": "crwdns2458970:0crwdne2458970:0"
+    }
+  },
+  "news": {
+    "displayErrorTitle": "crwdns2458972:0crwdne2458972:0",
+    "emptyState": "crwdns2458974:0crwdne2458974:0",
+    "errorTitle": "crwdns2458976:0crwdne2458976:0"
+  },
+  "profiles": {
+    "featured": {
+      "emailLinkLabel": "crwdns2458978:0{{name}}crwdne2458978:0"
+    }
+  },
+  "quantumMechanicsPrimer": {
+    "title": "crwdns2458980:0crwdne2458980:0"
+  },
+  "revision": {
+    "alert": {
+      "correctAnswerTimespan": "crwdns2458982:0{{timespan}}crwdne2458982:0",
+      "lastMonth": "crwdns2458984:0crwdne2458984:0",
+      "lastTwelveMonths": "crwdns2458986:0crwdne2458986:0",
+      "lastWeek": "crwdns2458988:0crwdne2458988:0",
+      "modeNotice": "crwdns2458990:0crwdne2458990:0",
+      "overOneYear": "crwdns2458992:0crwdne2458992:0"
+    }
+  }
+}
