@@ -1,0 +1,399 @@
+{
+  "attempt": {
+    "assignmentError": "crwdns2458994:0crwdne2458994:0"
+  },
+  "clozeQuestion": {
+    "accessibility": {
+      "dragEndDropZone": "crwdns2458996:0{{itemText}}crwdnd2458996:0{{dropZoneIndex}}crwdne2458996:0",
+      "dragEndSwapped": "crwdns2458998:0{{activeItemText}}crwdnd2458998:0{{hoveredItemText}}crwdne2458998:0",
+      "dragOverDropZone": "crwdns2459000:0{{dropZoneIndex}}crwdne2459000:0",
+      "dragOverSwap": "crwdns2459002:0{{activeItemText}}crwdnd2459002:0{{hoveredItemText}}crwdne2459002:0"
+    }
+  },
+  "codeEditor": {
+    "feedback": {
+      "correct": "crwdns2459004:0crwdne2459004:0",
+      "incorrect": "crwdns2459006:0crwdne2459006:0",
+      "ranCorrectly": "crwdns2459008:0crwdne2459008:0"
+    },
+    "iframeTitle": "crwdns2459010:0crwdne2459010:0",
+    "timeout": {
+      "infoHeading": "crwdns2459012:0crwdne2459012:0"
+    }
+  },
+  "confidence": {
+    "infoModal": {
+      "body": "crwdns2459014:0{{siteName}}crwdne2459014:0 crwdns2459016:0crwdne2459016:0",
+      "title": "crwdns2459018:0crwdne2459018:0"
+    },
+    "options": {
+      "high": "crwdns2459020:0crwdne2459020:0",
+      "low": "crwdns2459022:0crwdne2459022:0",
+      "medium": "crwdns2459024:0crwdne2459024:0",
+      "partly": "crwdns2459026:0crwdne2459026:0"
+    },
+    "question": {
+      "followUp": {
+        "question": "crwdns2459028:0crwdne2459028:0"
+      },
+      "initial": {
+        "question": "crwdns2459030:0crwdne2459030:0"
+      },
+      "title": "crwdns2459032:0crwdne2459032:0"
+    },
+    "quickQuestion": {
+      "followUp": {
+        "question": "crwdns2459034:0crwdne2459034:0"
+      },
+      "initial": {
+        "question": "crwdns2459036:0crwdne2459036:0"
+      },
+      "title": "crwdns2459038:0crwdne2459038:0"
+    }
+  },
+  "content": {
+    "codeSnippet": {
+      "viewOnGithub": "crwdns2459040:0crwdne2459040:0"
+    },
+    "expandImageLabel": "crwdns2459042:0crwdne2459042:0",
+    "imagePreviewTitle": "crwdns2459044:0crwdne2459044:0"
+  },
+  "contentPropertyTags": {
+    "deprecatedLabel": "crwdns2459046:0crwdne2459046:0",
+    "noFilterLabel": "crwdns2459048:0crwdne2459048:0",
+    "supersededLabel": "crwdns2459050:0crwdne2459050:0"
+  },
+  "desmos": {
+    "embedTitle": "crwdns2459052:0crwdne2459052:0"
+  },
+  "dnd": {
+    "clozeFallbackText": "crwdns2459054:0crwdne2459054:0",
+    "draggableRoleDescription": "crwdns2459056:0crwdne2459056:0"
+  },
+  "dragAndDrop": {
+    "cancelled": "crwdns2459058:0crwdne2459058:0 crwdns2459060:0{{itemText}}crwdne2459060:0",
+    "dropped": "crwdns2459062:0{{itemText}}crwdne2459062:0",
+    "droppedIntoItemsSection": "crwdns2459064:0crwdne2459064:0",
+    "itemSectionLabel": "crwdns2459066:0crwdne2459066:0",
+    "keyboardInstructions": "crwdns2459068:0crwdne2459068:0 crwdns2459070:0crwdne2459070:0 crwdns2459072:0crwdne2459072:0",
+    "offTarget": "crwdns2459074:0{{itemText}}crwdne2459074:0",
+    "overItemsSection": "crwdns2459076:0crwdne2459076:0",
+    "overPreviousPosition": "crwdns2459078:0{{itemText}}crwdne2459078:0",
+    "pickup": "crwdns2459080:0{{itemText}}crwdne2459080:0",
+    "returnedPreviousPosition": "crwdns2459082:0{{itemText}}crwdne2459082:0",
+    "unselectedItems": "crwdns2459084:0crwdne2459084:0"
+  },
+  "editorRenderer": {
+    "waitingContent": "crwdns2459086:0{{siteTitle}}crwdne2459086:0"
+  },
+  "figure": {
+    "expandButton": "crwdns2459088:0crwdne2459088:0",
+    "label": "crwdns2459090:0{{figureNumber}}crwdne2459090:0"
+  },
+  "freeTextBuilder": {
+    "attempts": {
+      "remaining": "crwdns2459092:0{{count}}crwdne2459092:0"
+    },
+    "infoAlert": {
+      "consentButton": "crwdns2459094:0crwdne2459094:0",
+      "consentDescription": "crwdns2459096:0crwdne2459096:0 crwdns2459098:0crwdne2459098:0",
+      "consentPrivacy": "crwdns2459100:0crwdne2459100:0 crwdns2459102:0crwdne2459102:0",
+      "consentTitle": "crwdns2459104:0crwdne2459104:0",
+      "consentWithdraw": "crwdns2459106:0crwdne2459106:0",
+      "generalAccuracy": "crwdns2459108:0crwdne2459108:0 crwdns2459110:0crwdne2459110:0",
+      "generalDataPrivacy": "crwdns2459112:0crwdne2459112:0 crwdns2459114:0crwdne2459114:0 crwdns2459116:0crwdne2459116:0",
+      "generalTitle": "crwdns2459118:0crwdne2459118:0",
+      "loggedOutDataPrivacy": "crwdns2459120:0crwdne2459120:0",
+      "loggedOutDescription": "crwdns2459122:0crwdne2459122:0 crwdns2459124:0crwdne2459124:0 crwdns2459126:0crwdne2459126:0",
+      "loggedOutTitle": "crwdns2459128:0crwdne2459128:0",
+      "skipQuestion": "crwdns2459130:0crwdne2459130:0",
+      "under13Consequence": "crwdns2459132:0crwdne2459132:0",
+      "under13Description": "crwdns2459134:0crwdne2459134:0 crwdns2459136:0crwdne2459136:0 crwdns2459138:0crwdne2459138:0",
+      "under13Title": "crwdns2459140:0crwdne2459140:0"
+    },
+    "llmFeedback": {
+      "accuracyNote": "crwdns2459142:0crwdne2459142:0",
+      "agree": "crwdns2459144:0crwdne2459144:0",
+      "disagree": "crwdns2459146:0crwdne2459146:0",
+      "feedbackPrompt": "crwdns2459148:0crwdne2459148:0",
+      "markScheme": "crwdns2459150:0crwdne2459150:0",
+      "partlyAgree": "crwdns2459152:0crwdne2459152:0",
+      "predictedAwarded": "crwdns2459154:0crwdne2459154:0",
+      "predictedCorrect": "crwdns2459156:0crwdne2459156:0",
+      "prediction": "crwdns2459158:0{{predictedMarks}}crwdnd2459158:0{{maxMarks}}crwdne2459158:0",
+      "submitButton": "crwdns2459160:0crwdne2459160:0",
+      "submitted": "crwdns2459162:0crwdne2459162:0",
+      "title": "crwdns2459164:0crwdne2459164:0"
+    },
+    "matchingRules": {
+      "json": {
+        "description": "crwdns2459166:0crwdne2459166:0"
+      },
+      "table": {
+        "anyOrder": "crwdns2459168:0{{checkmark}}crwdne2459168:0",
+        "extraWords": "crwdns2459170:0{{checkmark}}crwdne2459170:0",
+        "feedbackLabel": "crwdns2459172:0crwdne2459172:0",
+        "ignoreCase": "crwdns2459174:0{{checkmark}}crwdne2459174:0",
+        "misspelling": "crwdns2459176:0{{checkmark}}crwdne2459176:0",
+        "responseColumn": "crwdns2459178:0crwdne2459178:0",
+        "ruleColumn": "crwdns2459180:0crwdne2459180:0"
+      },
+      "title": "crwdns2459182:0crwdne2459182:0",
+      "tooltip": {
+        "multiChar": "crwdns2459184:0crwdne2459184:0",
+        "orList": "crwdns2459186:0crwdne2459186:0",
+        "singleChar": "crwdns2459188:0crwdne2459188:0",
+        "wildcardsTitle": "crwdns2459190:0crwdne2459190:0"
+      }
+    },
+    "submitButton": "crwdns2459192:0crwdne2459192:0",
+    "testCases": {
+      "csv": {
+        "description": "crwdns2459194:0crwdne2459194:0"
+      },
+      "table": {
+        "actualColumn": "crwdns2459196:0crwdne2459196:0",
+        "expectedColumn": "crwdns2459198:0crwdne2459198:0",
+        "feedbackColumn": "crwdns2459200:0crwdne2459200:0",
+        "matchColumn": "crwdns2459202:0crwdne2459202:0"
+      },
+      "title": "crwdns2459204:0{{matchCount}}crwdnd2459204:0{{totalCount}}crwdne2459204:0"
+    },
+    "title": "crwdns2459206:0crwdne2459206:0"
+  },
+  "geogebra": {
+    "openContent": "crwdns2459208:0crwdne2459208:0"
+  },
+  "glossary": {
+    "empty": {
+      "noResults": "crwdns2459210:0crwdne2459210:0",
+      "noTerms": "crwdns2459212:0crwdne2459212:0 crwdns2459214:0crwdne2459214:0"
+    },
+    "print": {
+      "searchTerm": "crwdns2459216:0{{searchText}}crwdne2459216:0",
+      "topicName": "crwdns2459218:0{{topicTitle}}crwdne2459218:0"
+    }
+  },
+  "graphSketcher": {
+    "controls": {
+      "bezierButton": "crwdns2459220:0crwdne2459220:0",
+      "bezierTooltip": "crwdns2459222:0crwdne2459222:0",
+      "colorLabel": "crwdns2459224:0crwdne2459224:0",
+      "linearButton": "crwdns2459226:0crwdne2459226:0",
+      "linearTooltip": "crwdns2459228:0crwdne2459228:0",
+      "redoButton": "crwdns2459230:0crwdne2459230:0",
+      "redoTooltip": "crwdns2459232:0crwdne2459232:0",
+      "undoButton": "crwdns2459234:0crwdne2459234:0",
+      "undoTooltip": "crwdns2459236:0crwdne2459236:0"
+    },
+    "editInstruction": "crwdns2459238:0crwdne2459238:0",
+    "startInstruction": "crwdns2459240:0crwdne2459240:0"
+  },
+  "inequality": {
+    "centreButton": "crwdns2459242:0crwdne2459242:0",
+    "chemistry": {
+      "placeholder": "crwdns2459244:0crwdne2459244:0",
+      "uppercaseWarning": "crwdns2459246:0crwdne2459246:0"
+    },
+    "helpTooltip": {
+      "examples": "crwdns2459248:0{{example}}crwdne2459248:0"
+    },
+    "input": {
+      "placeholder": "crwdns2459250:0crwdne2459250:0",
+      "placeholderOrType": "crwdns2459252:0crwdne2459252:0",
+      "resetButton": "crwdns2459254:0crwdne2459254:0",
+      "symbolsHeading": "crwdns2459256:0crwdne2459256:0"
+    },
+    "orientationWarning": "crwdns2459258:0crwdne2459258:0",
+    "trashButton": "crwdns2459260:0crwdne2459260:0",
+    "validation": {
+      "decimalsToFractions": "crwdns2459262:0crwdne2459262:0",
+      "doubleInequality": "crwdns2459264:0crwdne2459264:0",
+      "functionSpacing": "crwdns2459266:0crwdne2459266:0",
+      "inverseTrig": "crwdns2459268:0{{trigFunction}}crwdnd2459268:0{{functionName}}crwdne2459268:0",
+      "inverseTrigHyperbolic": "crwdns2459270:0{{trigFunction}}crwdnd2459270:0{{functionName}}crwdne2459270:0",
+      "latexNotSupported": "crwdns2459272:0crwdne2459272:0",
+      "missingBrackets": "crwdns2459274:0crwdne2459274:0",
+      "stateSymbolsNotRequired": "crwdns2459276:0crwdne2459276:0",
+      "syntaxError": "crwdns2459278:0{{tokenValue}}crwdne2459278:0"
+    }
+  },
+  "latex": {
+    "dropZone": "crwdns2459280:0crwdne2459280:0",
+    "figureReference": "crwdns2459282:0{{number}}crwdne2459282:0",
+    "unknownReference": "crwdns2459284:0{{refKey}}crwdne2459284:0"
+  },
+  "markdownBuilder": {
+    "guideLinkText": "crwdns2459286:0crwdne2459286:0",
+    "rawInputLabel": "crwdns2459288:0crwdne2459288:0",
+    "renderedLabel": "crwdns2459290:0crwdne2459290:0"
+  },
+  "markup": {
+    "inlineDropZone": {
+      "ariaLabel": "crwdns2459292:0crwdne2459292:0",
+      "clearButton": "crwdns2459294:0crwdne2459294:0"
+    }
+  },
+  "questionFinder": {
+    "errorTitle": "crwdns2459296:0crwdne2459296:0",
+    "filter": {
+      "bookmarked": "crwdns2459298:0crwdne2459298:0",
+      "clearAll": "crwdns2459300:0crwdne2459300:0",
+      "excludeBooks": "crwdns2459302:0crwdne2459302:0"
+    },
+    "noResults": "crwdns2459304:0crwdne2459304:0",
+    "results": {
+      "loadError": "crwdns2459306:0crwdne2459306:0",
+      "titleColumn": "crwdns2459308:0crwdne2459308:0"
+    },
+    "resultsCount": "crwdns2459310:0{{count}}crwdne2459310:0",
+    "selection": {
+      "selectedCount_one": "crwdns2459312:0{{count}}crwdne2459312:0",
+      "selectedCount_other": "crwdns2459314:0{{count}}crwdne2459314:0"
+    },
+    "shuffleButton": "crwdns2459316:0crwdne2459316:0",
+    "totalCount": "crwdns2459318:0{{total}}crwdne2459318:0"
+  },
+  "questionStats": {
+    "aggregate": {
+      "correctCountOfAttempted": "crwdns2459320:0{{correctCount}}crwdnd2459320:0{{attemptedCount}}crwdne2459320:0",
+      "correctPartsTitle": "crwdns2459322:0crwdne2459322:0",
+      "correctQuestionsTitle": "crwdns2459324:0crwdne2459324:0",
+      "sinceAccountCreation": "crwdns2459326:0crwdne2459326:0",
+      "thisAcademicYear": "crwdns2459328:0crwdne2459328:0"
+    }
+  },
+  "questions": {
+    "answerPlaceholder": "crwdns2459330:0crwdne2459330:0",
+    "attemptFailure": {
+      "body": "crwdns2459332:0crwdne2459332:0 crwdns2459334:0crwdne2459334:0",
+      "title": "crwdns2459336:0crwdne2459336:0"
+    },
+    "attempts": {
+      "warningBody": "crwdns2459338:0crwdne2459338:0",
+      "warningTitle": "crwdns2459340:0crwdne2459340:0"
+    },
+    "chemistry": {
+      "editPromptSingleBox": "crwdns2459342:0crwdne2459342:0",
+      "editPromptTextEntry": "crwdns2459344:0crwdne2459344:0"
+    },
+    "coordinate": {
+      "addButton": "crwdns2459346:0crwdne2459346:0",
+      "invalidCharsError": "crwdns2459348:0{{invalidChars}}crwdne2459348:0",
+      "noCommaError": "crwdns2459350:0crwdne2459350:0 crwdns2459352:0crwdne2459352:0",
+      "simplifyError": "crwdns2459354:0crwdne2459354:0"
+    },
+    "dragAndDrop": {
+      "announceDroppedIntoDropZone": "crwdns2459356:0{{itemText}}crwdnd2459356:0{{dropZoneNumber}}crwdne2459356:0",
+      "announceOverDropZone": "crwdns2459358:0{{dropZoneNumber}}crwdne2459358:0",
+      "announceSwapWithItem": "crwdns2459360:0{{activeItemText}}crwdnd2459360:0{{overItemText}}crwdne2459360:0",
+      "announceSwappedWithItem": "crwdns2459362:0{{activeItemText}}crwdnd2459362:0{{overItemText}}crwdne2459362:0"
+    },
+    "fastTrack": {
+      "relatedConceptTitle": "crwdns2459364:0crwdne2459364:0"
+    },
+    "feedback": {
+      "correct": "crwdns2459366:0crwdne2459366:0",
+      "partlyCorrect": "crwdns2459368:0crwdne2459368:0"
+    },
+    "freeText": {
+      "answerLabel": "crwdns2459370:0crwdne2459370:0",
+      "validationWarningLabel": "crwdns2459372:0crwdne2459372:0"
+    },
+    "generateAnswerSpec": {
+      "errorTitle": "crwdns2459374:0crwdne2459374:0"
+    },
+    "hints": {
+      "defaultTitle": "crwdns2459376:0{{index}}crwdne2459376:0",
+      "heading": "crwdns2459378:0crwdne2459378:0",
+      "preamble": "crwdns2459380:0crwdne2459380:0"
+    },
+    "inlineFeedback": {
+      "boxCounter": "crwdns2459382:0{{boxIndex}}crwdnd2459382:0{{boxCount}}crwdne2459382:0",
+      "nextPart": "crwdns2459384:0crwdne2459384:0",
+      "previousPart": "crwdns2459386:0crwdne2459386:0",
+      "selectBox": "crwdns2459388:0crwdne2459388:0"
+    },
+    "inlineInput": {
+      "ariaLabel": "crwdns2459390:0{{partName}}crwdne2459390:0"
+    },
+    "inlineRegion": {
+      "feedback": {
+        "incorrect": "crwdns2459392:0crwdne2459392:0",
+        "missingUnit": "crwdns2459394:0crwdne2459394:0",
+        "notAnswered": "crwdns2459396:0crwdne2459396:0"
+      }
+    },
+    "inputValidation": {
+      "warningLabel": "crwdns2459398:0crwdne2459398:0"
+    },
+    "itemsArea": {
+      "available": "crwdns2459400:0crwdne2459400:0",
+      "dragHint": "crwdns2459402:0crwdne2459402:0",
+      "empty": "crwdns2459404:0crwdne2459404:0",
+      "yourAnswer": "crwdns2459406:0crwdne2459406:0"
+    },
+    "llmIndicator": {
+      "label": "crwdns2459408:0crwdne2459408:0"
+    },
+    "maxMarks_one": "crwdns2459410:0{{count}}crwdne2459410:0",
+    "maxMarks_other": "crwdns2459412:0{{count}}crwdne2459412:0",
+    "multiChoice": {
+      "clearOption": "crwdns2459414:0crwdne2459414:0"
+    },
+    "numeric": {
+      "decimalSeparator": "crwdns2459416:0crwdne2459416:0",
+      "exponentSymbol": "crwdns2459418:0crwdne2459418:0",
+      "inputHelp": "crwdns2459420:0crwdne2459420:0",
+      "inputLabel": "crwdns2459422:0{{partTitle}}crwdne2459422:0",
+      "noSpaces": "crwdns2459424:0crwdne2459424:0",
+      "noThousandSeparators": "crwdns2459426:0crwdne2459426:0",
+      "simplifyToDecimal": "crwdns2459428:0crwdne2459428:0"
+    },
+    "parsons": {
+      "moveBackToItems": "crwdns2459430:0{{itemName}}crwdne2459430:0",
+      "moveDown": "crwdns2459432:0{{itemName}}crwdne2459432:0",
+      "moveToAnswer": "crwdns2459434:0{{itemName}}crwdne2459434:0",
+      "moveUp": "crwdns2459436:0{{itemName}}crwdne2459436:0"
+    },
+    "preview": {
+      "ariaLabel": "crwdns2459438:0crwdne2459438:0",
+      "title": "crwdns2459440:0crwdne2459440:0"
+    },
+    "quickQuestion": {
+      "hideAnswerButton": "crwdns2459442:0crwdne2459442:0",
+      "showAnswerButton": "crwdns2459444:0crwdne2459444:0"
+    },
+    "reorder": {
+      "dragInstruction": "crwdns2459446:0crwdne2459446:0"
+    },
+    "search": {
+      "errorTitle": "crwdns2459448:0crwdne2459448:0"
+    },
+    "submit": {
+      "check": "crwdns2459450:0crwdne2459450:0",
+      "marking": "crwdns2459452:0crwdne2459452:0"
+    },
+    "symbolicLogic": {
+      "emptyPreview": "crwdns2459454:0crwdne2459454:0"
+    },
+    "validation": {
+      "charLimitExceeded": "crwdns2459456:0{{currentCount}}crwdnd2459456:0{{limit}}crwdne2459456:0",
+      "invalidFormat": "crwdns2459458:0crwdne2459458:0",
+      "notAnswered": "crwdns2459460:0crwdne2459460:0",
+      "piiDetected": "crwdns2459462:0crwdne2459462:0 crwdns2459464:0crwdne2459464:0",
+      "sigFigs": "crwdns2459466:0crwdne2459466:0",
+      "stdFormSyntax": "crwdns2459468:0crwdne2459468:0",
+      "wordLimitExceeded": "crwdns2459470:0{{currentCount}}crwdnd2459470:0{{limit}}crwdne2459470:0"
+    }
+  },
+  "svgFilter": {
+    "count": "crwdns2459472:0{{count}}crwdne2459472:0",
+    "title": "crwdns2459474:0crwdne2459474:0"
+  },
+  "video": {
+    "embed": {
+      "accessibilityLabel": "crwdns2459476:0{{videoDescription}}crwdne2459476:0"
+    }
+  }
+}
