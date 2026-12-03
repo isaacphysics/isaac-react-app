@@ -1,1 +1,436 @@
-{}
+{
+  "account": {
+    "accessibility": {
+      "description": "",
+      "inaccessibleWarning": {
+        "helpText": "",
+        "label": ""
+      },
+      "mathml": {
+        "helpText": "",
+        "label": ""
+      },
+      "nonDraggingInputs": {
+        "helpText": "",
+        "label": ""
+      },
+      "reducedMotion": {
+        "helpText": "",
+        "label": ""
+      },
+      "title": ""
+    },
+    "betaFeatures": {
+      "description": "",
+      "hideAttemptsLabel": "",
+      "openAiConsentLabel": "",
+      "openAiHelp": "",
+      "title": ""
+    },
+    "changeSchools": {
+      "checkConnections": "",
+      "checkGroups": "",
+      "faqReference": "",
+      "intro": "",
+      "title": ""
+    },
+    "context": {
+      "removeRow": ""
+    },
+    "country": {
+      "label": "",
+      "validationError": ""
+    },
+    "customise": {
+      "description": "",
+      "title": ""
+    },
+    "deletion": {
+      "confirmButton": "",
+      "confirmWarning": "",
+      "deleteButton": "",
+      "errorTitle": "",
+      "failedTitle": "",
+      "noToken": "",
+      "notLoggedIn": "",
+      "reasonAccidental": "",
+      "reasonMultiple": "",
+      "reasonNewAccount": "",
+      "reasonNoLongerNeed": "",
+      "reasonOther": "",
+      "selectReason": "",
+      "successMessage": "",
+      "successTitle": "",
+      "title": "",
+      "tutorRestriction": ""
+    },
+    "deletionSuccess": {
+      "title": ""
+    },
+    "editUser": {
+      "title": ""
+    },
+    "emailChange": {
+      "confirmQuestion": "",
+      "explanation": "",
+      "title": ""
+    },
+    "emailPreferences": {
+      "validationError": ""
+    },
+    "gender": {
+      "options": {
+        "female": "",
+        "male": "",
+        "other": "",
+        "preferNotToSay": ""
+      }
+    },
+    "linkedAccounts": {
+      "link": "",
+      "otherTitle": "",
+      "unlink": ""
+    },
+    "logOut": {
+      "description": "",
+      "title": ""
+    },
+    "mfa": {
+      "changeDeviceButton": "",
+      "configureTitle": "",
+      "disableForUserButton": "",
+      "enableButton": "",
+      "qrAltText": "",
+      "statusDisabled": "",
+      "statusEnabled": "",
+      "statusLabel": "",
+      "stepOne": "",
+      "stepTwo": "",
+      "title": ""
+    },
+    "preferences": {
+      "booleanNotationLabel": "",
+      "description": "",
+      "preferredLanguageLabel": "",
+      "saveButton": "",
+      "skipButton": "",
+      "title": ""
+    },
+    "profile": {
+      "description": "",
+      "disableWarnings": "",
+      "disableWarningsWarning": "",
+      "emailBlockedInfo": "",
+      "emailSent": "",
+      "emailUnverified": "",
+      "optionReversible": "",
+      "otherOptions": "",
+      "requestVerification": "",
+      "restoreWarnings": "",
+      "success": "",
+      "warningsDisabledMessage": "",
+      "warningsDisabledTitle": "",
+      "warningsRestoredMessage": "",
+      "warningsRestoredTitle": ""
+    },
+    "releaseAccess": {
+      "confirmBody": "",
+      "title": ""
+    },
+    "releaseAll": {
+      "confirmBody": "",
+      "title": ""
+    },
+    "requiredInfo": {
+      "privacyNote": "",
+      "updateButtonDesktop": ""
+    },
+    "revokeAccess": {
+      "confirmBody": "",
+      "title": ""
+    },
+    "roleMessage": "",
+    "saveButton": "",
+    "school": {
+      "placeholder": "",
+      "useAsName": "",
+      "validationError": ""
+    },
+    "security": {
+      "addPasswordButton": "",
+      "currentPasswordLabel": "",
+      "description": "",
+      "resetProcessing": "",
+      "title": ""
+    },
+    "sharingData": {
+      "confirmBody": "",
+      "privacyNote": "",
+      "rememberNote": "",
+      "title": ""
+    },
+    "theme": {
+      "darkModeWarning": "",
+      "description": "",
+      "title": ""
+    },
+    "tutorRequest": {
+      "alreadyTutor": "",
+      "errorContact": "",
+      "formInstruction": "",
+      "formIntro": "",
+      "reasonLabel": "",
+      "submittedThanks": "",
+      "title": ""
+    },
+    "unsavedChanges": {
+      "leaveConfirm": "",
+      "tabSwitchConfirm": ""
+    },
+    "update": {
+      "fillAllFields": "",
+      "incompleteFields": "",
+      "notUpdatedTitle": "",
+      "otherSuccessMessage": "",
+      "submitButton": "",
+      "successTitle": ""
+    },
+    "updateError": {
+      "genericToastMessage": "",
+      "toastMessage": "",
+      "toastTitle": ""
+    },
+    "upgrade": {
+      "errorTitle": "",
+      "successMessage": "",
+      "successTitle": ""
+    }
+  },
+  "auth": {
+    "accountLink": {
+      "ariaLabel": ""
+    },
+    "ageCheckFailed": {
+      "heading": "",
+      "restrictionMessage": ""
+    },
+    "callback": {
+      "signingIn": ""
+    },
+    "consent": {
+      "explanation": "",
+      "readMore": "",
+      "schoolNote": "",
+      "title": ""
+    },
+    "contact": {
+      "ariaLabel": "",
+      "link": ""
+    },
+    "continueGuest": "",
+    "dob": {
+      "invalidDate": "",
+      "label": ""
+    },
+    "emailInput": {
+      "validationError": ""
+    },
+    "emailVerification": {
+      "requestSuccessMessage": "",
+      "requestSuccessTitle": "",
+      "successMessage": "",
+      "successTitle": ""
+    },
+    "formIntro": "",
+    "google": {
+      "logoAlt": ""
+    },
+    "linkAccount": {
+      "failureMessage": ""
+    },
+    "login": {
+      "heading": "",
+      "passwordLength": ""
+    },
+    "loginFailure": {
+      "toastMessage": ""
+    },
+    "loginRedirect": {
+      "failureMessage": ""
+    },
+    "logout": {
+      "failureMessage": "",
+      "loggingOut": ""
+    },
+    "logoutEverywhere": {
+      "failureMessage": ""
+    },
+    "mfa": {
+      "disableErrorTitle": "",
+      "disableSuccessMessage": "",
+      "disableSuccessTitle": "",
+      "errorWithVerificationCode": "",
+      "secretErrorTitle": "",
+      "setupErrorTitle": "",
+      "setupSuccessMessage": "",
+      "setupSuccessTitle": ""
+    },
+    "microsoft": {
+      "buttonLabel": "",
+      "logoAlt": ""
+    },
+    "modalBody": "",
+    "modalTitle": "",
+    "notLinked": {
+      "explanation": "",
+      "readMore": "",
+      "switchAccount": "",
+      "title": ""
+    },
+    "orSection": "",
+    "page": {
+      "ariaLabel": "",
+      "ssoHeading": ""
+    },
+    "pageTitle": "",
+    "password": {
+      "forgotten": "",
+      "minLengthHint": ""
+    },
+    "passwordInput": {
+      "hideButton": "",
+      "invalidFeedback": ""
+    },
+    "passwordReset": {
+      "breadcrumbTitle": "",
+      "completedTitle": "",
+      "errorTitle": "",
+      "failedTitle": "",
+      "failureMessage": "",
+      "noTokenMessage": "",
+      "noTokenTitle": "",
+      "successBody": "",
+      "successMessage": "",
+      "successTitle": "",
+      "title": "",
+      "verifyingToken": ""
+    },
+    "passwordStrength": {
+      "breachedFeedback": ""
+    },
+    "register": {
+      "existingAccount": ""
+    },
+    "registration": {
+      "ageCheck": {
+        "ageQuestion": "",
+        "optionBetween": "",
+        "optionOver": "",
+        "optionUnder": "",
+        "selectionRequired": "",
+        "terms": ""
+      },
+      "emailSection": {
+        "button": "",
+        "title": ""
+      },
+      "errorHeading": "",
+      "goBackConfirm": "",
+      "pageTitle": "",
+      "socialSignIn": {
+        "title": ""
+      },
+      "success": {
+        "continue": "",
+        "viewAccount": "",
+        "welcome": ""
+      },
+      "termsAccept": "",
+      "termsRequired": ""
+    },
+    "registrationSuccess": {
+      "title": ""
+    },
+    "sessionError": {
+      "breadcrumbTitle": "",
+      "message": "",
+      "tip": "",
+      "title": ""
+    },
+    "sessionExpired": {
+      "message": "",
+      "title": ""
+    },
+    "teacherConnect": {
+      "codeError": "",
+      "connectedTeachers": "",
+      "heading": ""
+    },
+    "tfa": {
+      "codeInvalid": "",
+      "codePlaceholder": "",
+      "description": "",
+      "title": "",
+      "verifyButton": ""
+    },
+    "unauthorised": {
+      "breadcrumbTitle": "",
+      "message": "",
+      "title": ""
+    },
+    "unlinkAccount": {
+      "failureMessage": "",
+      "successTitle": ""
+    }
+  },
+  "connections": {
+    "connect": {
+      "codeInstruction": "",
+      "codePlaceholder": "",
+      "codeTooltip": "",
+      "invalidCodeMessage": "",
+      "invalidCodeTitle": "",
+      "noCodeMessage": "",
+      "noCodeTitle": "",
+      "title": ""
+    },
+    "groups": {
+      "emptyState": "",
+      "fallbackName": "",
+      "heading": "",
+      "headingTooltip": "",
+      "inactiveLabel": "",
+      "leaveButton": "",
+      "leaveInfo": "",
+      "listTitle": "",
+      "rejoinButton": "",
+      "searchPlaceholder": ""
+    },
+    "students": {
+      "emptyState": "",
+      "heading": "",
+      "headingTooltip": "",
+      "listTitle": "",
+      "removeAllButton": "",
+      "searchPlaceholder": "",
+      "studentTooltip": ""
+    },
+    "teachers": {
+      "emptyState": "",
+      "heading": "",
+      "revokeButton": "",
+      "searchPlaceholder": "",
+      "tooltip": ""
+    }
+  },
+  "subjectInterests": {
+    "aLevelHeader": "",
+    "chemistryShort": "",
+    "engineering": "",
+    "engineeringShort": "",
+    "gcseHeader": "",
+    "physicsShort": "",
+    "title": "",
+    "universityHeader": ""
+  }
+}
