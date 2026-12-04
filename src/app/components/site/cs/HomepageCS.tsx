@@ -11,8 +11,10 @@ import { ColumnSlice } from "../../elements/layout/ColumnSlice";
 import { AdaNewsSection } from "../../elements/AdaNewsSection";
 import classNames from "classnames";
 import { WhitePrintableLogo } from "./FooterCS";
+import { useTranslation } from "react-i18next";
 
 export const HomepageCS = () => {
+    const { t } = useTranslation();
     useEffect( () => {document.title = SITE_TITLE;}, []);
     const user = useAppSelector(selectors.user.orNull);
     const deviceSize = useDeviceSize();
@@ -26,7 +28,7 @@ export const HomepageCS = () => {
                 <Container id={"cta-container"} fluid>
                     <div className="d-flex flex-column align-items-center gap-5">
                         <div className={""}>
-                            <h1 className={"backslash-left-small text-center font-size-2 font-size-md-2-5 mb-0"}>The free learning platform for computing teachers and students</h1>
+                            <h1 className={"backslash-left-small text-center font-size-2 font-size-md-2-5 mb-0"}>{t("ada:homepage.hero.title")}</h1>
                         </div>
 
                         <div className="logo-grid mx-3">
