@@ -207,7 +207,7 @@ export const DateInput = (props: DateInputProps) => {
     };
 
     const clear = (e: MouseEvent<HTMLButtonElement>) => {
-        values.day.set(undefined);
+        values.day.set(props.hideDay ? 1 : undefined);
         values.month.set(undefined);
         values.year.set(undefined);
 
