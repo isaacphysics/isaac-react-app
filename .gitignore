@@ -19,6 +19,10 @@ bundle-stats-*.json
 /build-ada
 /build-phy-renderer
 /build-ada-renderer
+/build-ada-translations
+
+# Crowdin's In-Context pseudo-language
+/src/app/locales/ach-UG
 
 # misc
 .DS_Store
