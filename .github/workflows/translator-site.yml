@@ -64,7 +64,19 @@ jobs:
           username: ${{ github.actor }}
           password: ${{ secrets.GITHUB_TOKEN }}
 
+      - name: Skip the build if nothing has changed
+        # Tagging with the Acholi files' hash, so we can skip if no changes
+        id: check
+        run: |
+          tag=$( { git rev-parse HEAD; cat src/app/locales/ach-UG/*.json; } | sha256sum | cut -c1-16 )
+          echo "tag=$tag" >> "$GITHUB_OUTPUT"
+          if docker manifest inspect "$IMAGE:$tag" > /dev/null 2>&1; then
+            echo "Nothing has changed since image $tag, skipping the build"
+            echo "skip=true" >> "$GITHUB_OUTPUT"
+          fi
+
       - name: Build and push image
+        if: steps.check.outputs.skip != 'true'
         uses: docker/build-push-action@f2a1d5e99d037542a71f64918e516c093c6f3fc4
         with:
           context: .
@@ -75,3 +87,4 @@ jobs:
           tags: |
             ${{ env.IMAGE }}:latest
             ${{ env.IMAGE }}:${{ github.sha }}
+            ${{ env.IMAGE }}:${{ steps.check.outputs.tag }}
