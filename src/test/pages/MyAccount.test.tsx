@@ -218,8 +218,7 @@ describe("My Account", () => {
             });
 
             await navigateToMyAccount();
-            await switchAccountTab(ACCOUNT_TAB.betafeatures);
-            await userEvent.click(screen.getByRole("link", {name: "preferences"}));
+            await switchAccountTab(ACCOUNT_TAB.preferences);
             expect(await screen.findByRole("tab", {name: "Preferences", selected: true})).toBeInTheDocument();
             const toggle = await screen.findByRole("checkbox", {name: "Hide previous question attempts"});
             expect(toggle).toBeChecked();
