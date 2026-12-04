@@ -152,18 +152,13 @@
       "count": 1
     }
   },
-  "src/app/components/elements/inputs/SchoolInput.tsx": {
-    "@typescript-eslint/no-explicit-any": {
-      "count": 1
-    }
-  },
   "src/app/components/elements/inputs/RegisteredContextAccountInput.tsx": {
     "@typescript-eslint/no-unused-vars": {
       "count": 2
     }
   },
-  "src/app/components/elements/inputs/UserContextPicker.tsx": {
-    "@eslint-react/exhaustive-deps": {
+  "src/app/components/elements/inputs/SchoolInput.tsx": {
+    "@typescript-eslint/no-explicit-any": {
       "count": 1
     }
   },
@@ -221,6 +216,11 @@
       "count": 1
     }
   },
+  "src/app/components/elements/modals/RegisteredContextReconfirmationModal.tsx": {
+    "@eslint-react/exhaustive-deps": {
+      "count": 1
+    }
+  },
   "src/app/components/elements/modals/RequiredAccountInformationModal.tsx": {
     "@eslint-react/exhaustive-deps": {
       "count": 1
@@ -244,11 +244,6 @@
   },
   "src/app/components/elements/modals/UserBookingModal.tsx": {
     "@typescript-eslint/no-floating-promises": {
-      "count": 1
-    }
-  },
-  "src/app/components/elements/modals/RegisteredContextReconfirmationModal.tsx": {
-    "@eslint-react/exhaustive-deps": {
       "count": 1
     }
   },
@@ -432,11 +427,6 @@
       "count": 1
     }
   },
-  "src/app/components/pages/Concept.tsx": {
-    "@eslint-react/exhaustive-deps": {
-      "count": 1
-    }
-  },
   "src/app/components/pages/Concepts.tsx": {
     "@eslint-react/exhaustive-deps": {
       "count": 2
@@ -575,11 +565,6 @@
       "count": 2
     }
   },
-  "src/app/services/gameboardBuilder.ts": {
-    "@typescript-eslint/no-explicit-any": {
-      "count": 2
-    }
-  },
   "src/app/services/history.ts": {
     "@eslint-react/exhaustive-deps": {
       "count": 1
@@ -656,11 +641,6 @@
   "src/app/services/tagsCS.ts": {
     "@typescript-eslint/no-unused-vars": {
       "count": 2
-    }
-  },
-  "src/app/services/userViewingContext.ts": {
-    "@typescript-eslint/no-unused-vars": {
-      "count": 1
     }
   },
   "src/app/services/websockets.ts": {
