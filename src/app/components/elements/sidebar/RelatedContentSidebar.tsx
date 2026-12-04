@@ -2,7 +2,7 @@ import partition from "lodash/partition";
 import React from "react";
 import { Link } from "react-router-dom";
 import { ContentSummaryDTO } from "../../../../IsaacApiTypes";
-import { sortByStringValue, determineAudienceViews, isFullyDefinedContext, getHumanContext, HUMAN_STAGES, getThemeFromContextAndTags, DOCUMENT_TYPE } from "../../../services";
+import { sortByStringValue, isFullyDefinedContext, getHumanContext, HUMAN_STAGES, getThemeFromContextAndTags, DOCUMENT_TYPE, LEARNING_STAGE_TO_STAGES } from "../../../services";
 import { useAppSelector, selectors, logAction, useAppDispatch } from "../../../state";
 import { extendUrl } from "../../pages/subjectLandingPageComponents";
 import { AffixButton } from "../AffixButton";
@@ -43,8 +43,12 @@ const RelatedContentSidebar = (props: RelatedContentSidebarProps & {pageType: "c
 
     const pageContext = useAppSelector(selectors.pageContext.context);
     const pageContextStage = useAppSelector(selectors.pageContext.stage);
+    const pageStages = pageContextStage?.flatMap(stage => LEARNING_STAGE_TO_STAGES[stage]) ?? [];
 
-    const [relatedQuestionsForContextStage, relatedQuestionsForOtherStages] = partition(relatedQuestions, q => q.audience && determineAudienceViews(q.audience).some(v => v.stage === pageContextStage));
+    const [relatedQuestionsForContextStage, relatedQuestionsForOtherStages] = partition(
+        relatedQuestions,
+        question => question.audience?.some(audience => pageStages.some(stage => audience.stage?.includes(stage)))
+    );
 
     return <NavigationSidebar>
         {props.linkedBookSection && props.linkedBookSection[0] && props.linkedBookSection[1] && <BackToBookButton linkedBookSection={props.linkedBookSection} className="w-100"/>}
