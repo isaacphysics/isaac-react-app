@@ -1,0 +1,77 @@
+# The translator site: Ada with Crowdin In-Context switched on (see src/i18n.ts), for the Welsh translators only.
+# Downloads Crowdin's In-Context pseudo-language (Acholi, ach-UG) and builds it into the image.
+# Needs the repository secrets CROWDIN_PROJECT_ID and CROWDIN_PERSONAL_TOKEN (a read-only token).
+name: Translator site image
+
+on:
+  push:
+    branches:
+      - i18n/translator-build  # for trying it out before the merge; can go once it's on main
+  schedule:
+    - cron: "17 * * * *"  # hourly, to pick up new English once Crowdin has synced it from main
+  workflow_dispatch:
+
+concurrency:
+  group: translator-site
+  cancel-in-progress: true
+
+env:
+  IMAGE: ghcr.io/isaacphysics/isaac-ada-app-translations
+
+jobs:
+  build-and-push-image:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      packages: write
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Write a Crowdin config that allows Acholi
+        # crowdin.yml limits exports to Welsh (for the translation PRs), so this download uses its own config.
+        run: |
+          cat > crowdin-translator-site.yml <<'EOF'
+          preserve_hierarchy: true
+          files:
+            - source: /src/app/locales/en/*.json
+              translation: /src/app/locales/%locale%/%file_name%.%file_extension%
+              ignore:
+                - /src/app/locales/en/sci.json
+          EOF
+
+      - name: Download Acholi from Crowdin
+        uses: crowdin/github-action@c056ce8775da27bb0648edc1b2164349b2a25cc0 # v3.6.1
+        with:
+          config: crowdin-translator-site.yml
+          crowdin_branch_name: main
+          upload_sources: false
+          download_translations: true
+          download_language: ach
+          push_translations: false
+          create_pull_request: false
+          project_id: ${{ secrets.CROWDIN_PROJECT_ID }}
+          token: ${{ secrets.CROWDIN_PERSONAL_TOKEN }}
+
+      - name: Check the Acholi files are there
+        run: ls -l src/app/locales/ach-UG/*.json
+
+      - name: Log in to the Container registry
+        uses: docker/login-action@65b78e6e13532edd9afa3aa52ac7964289d1a9c1
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Build and push image
+        uses: docker/build-push-action@f2a1d5e99d037542a71f64918e516c093c6f3fc4
+        with:
+          context: .
+          build-args: |
+            BUILD_TARGET=build-ada-translations
+            REACT_APP_API_VERSION=any
+          push: true
+          tags: |
+            ${{ env.IMAGE }}:latest
+            ${{ env.IMAGE }}:${{ github.sha }}
