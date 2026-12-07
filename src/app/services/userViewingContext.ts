@@ -374,14 +374,14 @@ export function isRelevantToPageContext(intendedAudience: ContentBaseDTO['audien
     );
 }
 
-export function isRelevantPageContextOrIntendedAudience(intendedAudience: ContentBaseDTO['audience'], userContext: UserViewingContext, user: Immutable<PotentialUser> | null, pageContext: PageContextState) {
+export function isRelevantPageContextOrIntendedAudience(intendedAudience: ContentBaseDTO['audience'], userViewingContext: UserViewingContext, user: Immutable<PotentialUser> | null, pageContext: PageContextState) {
     // if we are in a subject-stage-specific route, this is only relevant if there is some overlap between that route and the content object; we ignore the user entirely.
     if (isFullyDefinedContext(pageContext) && isSingleStageContext(pageContext)) {
         return isRelevantToPageContext(intendedAudience, pageContext);
     }
 
     // otherwise, check the user context against the intended audience as normal
-    return isIntendedAudience(intendedAudience, userContext, user);
+    return isIntendedAudience(intendedAudience, userViewingContext, user);
 }
 
 export function isIntendedAudience(intendedAudience: ContentBaseDTO['audience'], userViewingContext: UserViewingContext, user: Immutable<PotentialUser> | null): boolean {
@@ -493,7 +493,7 @@ export function audienceStyle(audienceString: string): string {
     return uniqueLabels.size === 1 ? uniqueLabels.values().next().value as string : "stage-label-all";
 }
 
-export function stringifyAudience(audience: ContentBaseDTO["audience"], userContext: UserViewingContext, intendedAudience: boolean): string {
+export function stringifyAudience(audience: ContentBaseDTO["audience"], userViewingContext: UserViewingContext, intendedAudience: boolean): string {
     let stagesSet: Set<Stage>;
     if (!audience) {
         stagesSet = new Set<Stage>([STAGE.ALL]);
@@ -503,8 +503,8 @@ export function stringifyAudience(audience: ContentBaseDTO["audience"], userCont
     }
     // order stages
     const audienceStages = Array.from(stagesSet).sort(comparatorFromOrderedValues(stagesOrdered));
-    const isAllStages =  userContext.contexts.some(c => c.stage === STAGE.ALL);
-    const stagesFilteredByUserContext = isAllStages ? audienceStages : audienceStages.filter(s => userContext.contexts.some(c => c.stage == s));
+    const isAllStages =  userViewingContext.contexts.some(c => c.stage === STAGE.ALL);
+    const stagesFilteredByUserViewingContext = isAllStages ? audienceStages : audienceStages.filter(s => userViewingContext.contexts.some(c => c.stage == s));
     let stagesToView: Stage[];
 
     if (isAda) {
@@ -517,10 +517,10 @@ export function stringifyAudience(audience: ContentBaseDTO["audience"], userCont
         const adaStages = [STAGE.CORE, STAGE.ADVANCED, STAGE.POST_18];
         const adaAudienceStages = audienceStages.filter(s => adaStages.includes(s as STAGE));
 
-        stagesToView = hasDefaultPreferences(userContext.contexts) || !intendedAudience
+        stagesToView = hasDefaultPreferences(userViewingContext.contexts) || !intendedAudience
             ? adaAudienceStages
-            : stagesFilteredByUserContext.length > 0
-                ? stagesFilteredByUserContext
+            : stagesFilteredByUserViewingContext.length > 0
+                ? stagesFilteredByUserViewingContext
                 // only show Ada exam board stages intentionally
                 : audienceStages.filter(s => !adaStages.includes(s as STAGE));
 
@@ -552,7 +552,7 @@ export function stringifyAudience(audience: ContentBaseDTO["audience"], userCont
     }
 
     // if you are one of the options - only show that option
-    stagesToView = stagesFilteredByUserContext.length > 0 ? stagesFilteredByUserContext : audienceStages;
+    stagesToView = stagesFilteredByUserViewingContext.length > 0 ? stagesFilteredByUserViewingContext : audienceStages;
     return stagesToView.map(stage => stageLabelMap[stage]).join(" & ");
 }
 
