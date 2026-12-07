@@ -3,8 +3,11 @@ import {AppState, selectors, useAppSelector} from "../../../state";
 import {RenderNothing} from "../RenderNothing";
 import { Alert } from "reactstrap";
 import { siteSpecific } from "../../../services";
+import { Link } from "react-router-dom";
+import { useLinkableSetting } from "../../../services/linkableSetting";
 
 export function RevisionWarningAlert() {
+    const {setLinkedSetting} = useLinkableSetting();
 
     const hideAttempts: boolean = useAppSelector(
         (state: AppState) => state?.userPreferences?.DISPLAY_SETTING?.HIDE_QUESTION_ATTEMPTS
@@ -24,7 +27,7 @@ export function RevisionWarningAlert() {
                         : "in the last week";
 
         return <Alert color="warning" className={"no-print"}>
-            <span>You are currently in <a href={siteSpecific("/account#preferences", "/account#betafeatures")}>revision mode</a> which hides your previous attempts.</span>
+            <span>You are currently in <Link to={siteSpecific("/account#preferences", "/account#betafeatures")} onClick={() => setLinkedSetting("hide-previous-q-attempts-feature")}>revision mode</Link> which hides your previous attempts.</span>
             {timespan && <>
                 <br/><br/><span>You answered this question correctly {timespan}.</span>
             </>}
