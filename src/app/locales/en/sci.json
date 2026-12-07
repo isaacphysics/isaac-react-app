@@ -170,7 +170,7 @@
       "listForMonth": " list for {{monthName}}"
     },
     "card": {
-      "assigned": "Assigned <strong>{{startDate}}</strong>",
+      "assigned": "Assigned <strong><date/></strong>",
       "dueDate": "(due {{dueDate}})"
     },
     "sidebar": {
@@ -601,8 +601,8 @@
     },
     "card": {
       "createdBy": "Created by <owner>{{ownerName}}</owner>",
-      "createdDate": "Created <strong>{{creationDate}}</strong>",
-      "lastVisited": "Last visited <strong>{{lastVisitedDate}}</strong>",
+      "createdDate": "Created <strong><date/></strong>",
+      "lastVisited": "Last visited <strong><date/></strong>",
       "hideDetailsButton": "Hide details",
       "questionsLabel": "Questions:",
       "showDetailsButton": "Show details",
@@ -611,14 +611,14 @@
     },
     "assignment": {
       "assignedTo": "Assigned to <emphasis>{{groupName}}</emphasis> by <emphasis2>{{assigner}}</emphasis2>",
-      "dueLabel": "Due: <b>{{dueDate}}</b>",
-      "setLabel": "Set: <b>{{setDate}}</b>"
+      "dueLabel": "Due: <b><date/></b>",
+      "setLabel": "Set: <b><date/></b>"
     },
     "sidebar": {
       "externalLink": "External link (<em>{{externalUrl}}</em>)"
     },
     "usageInfo": {
-      "beginsIn": "Begins <bold>{{daysUntil}}</bold>"
+      "beginsIn": "Begins <bold><date/></bold>"
     }
   },
   "gameboards": {
@@ -695,7 +695,7 @@
     }
   },
   "label": {
-    "assignedDate": "Assigned <strong>{{assignedDate}}</strong>",
+    "assignedDate": "Assigned <strong><date/></strong>",
     "book": "Book",
     "bookCoverAltText": "Cover of the book.",
     "challenge": "Challenge",
@@ -709,7 +709,7 @@
     "questionDecksDescription": "A selection of our questions organised by topic.",
     "skillsMasteryBooksDescription": "Buy one of our Skills Mastery books at cost.",
     "subject": "Subject",
-    "dueDate": "Due <strong>{{dueDate}}</strong>",
+    "dueDate": "Due <strong><date/></strong>",
     "filterByStage": "Filter by stage",
     "filterBySubjectAndTopic": "Filter by subject and topic",
     "filterByTopic": "Filter by topic",
@@ -909,7 +909,7 @@
       },
       "untitledTitle": "Untitled Test",
       "usage": {
-        "begins": "Begins <strong>{{startDate}}</strong>",
+        "begins": "Begins <strong><date/></strong>",
         "viewResults": "View group results"
       }
     },
@@ -1110,7 +1110,7 @@
       "activeIntro": "You have assignments that are active or due soon:",
       "allAssignmentsLink": "See all assignments",
       "allTestsLink": "See all tests",
-      "dueDate": "Due {{dueLabel}}",
+      "dueDate": "Due <date/>",
       "emptyState": "You have no active assignments.",
       "title": "Complete current work",
       "viewOlderLink": "View older assignments."
