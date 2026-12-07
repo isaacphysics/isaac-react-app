@@ -11,7 +11,7 @@ import { Markup } from "../elements/markup";
 // Custom input component for coordinates
 interface CoordinateInputProps {
     value: Immutable<CoordinateItemDTO>;
-    placeholderValues: string[];
+    placeholderValues: Nullable<string[]>;
     useBrackets: boolean;
     separator: string;
     prefixes?: string[];
@@ -22,12 +22,12 @@ interface CoordinateInputProps {
     remove?: () => void;
 }
 
-export const coordinateInputValidator = (input: (readonly string[])[]) => {
+export const coordinateInputValidator = (input: Nullable<(readonly string[])[]>) => {
     const errors: string[] = [];
     const allBadChars: string[] = [];
     let containsComma = false;
     let containsOperator = false;
-    input.forEach((coordinate) => {
+    input?.forEach((coordinate) => {
         coordinate.forEach((value) => {
             if (value.includes(",")) {
                 containsComma = true;
@@ -99,7 +99,7 @@ const CoordinateInput = (props: CoordinateInputProps) => {
                 <Input
                     type="text"
                     className="force-print"
-                    placeholder={placeholderValues[i] ?? ""}
+                    placeholder={placeholderValues?.[i] ?? ""}
                     value={coordItemToValue(value, i)}
                     onChange={event => onChange(updateCoordItem(value, event.target.value, i, numberOfDimensions))}
                     readOnly={readonly}
@@ -184,7 +184,7 @@ const IsaacCoordinateQuestion = ({doc, questionId, readonly}: IsaacQuestionProps
         {displayedCoordinates.map((item, index) => (
             <CoordinateInput
                 key={index}
-                placeholderValues={doc.placeholderValues ?? []}
+                placeholderValues={doc.placeholderValues}
                 useBrackets={doc.useBrackets ?? true}
                 separator={doc.separator ?? ","}
                 prefixes={doc.prefixes}
@@ -199,7 +199,7 @@ const IsaacCoordinateQuestion = ({doc, questionId, readonly}: IsaacQuestionProps
                 }
             />
         ))}
-        <QuestionInputValidation userInput={currentAttempt?.items?.map(answer => answer.coordinates ?? []) ?? []} validator={coordinateInputValidator}/>
+        <QuestionInputValidation userInput={currentAttempt?.items?.map(answer => answer.coordinates ?? [])} validator={coordinateInputValidator}/>
         {!doc.numberOfCoordinates && <Button color="secondary" size="sm" className="mt-3" onClick={addCoord}>
             {doc.buttonText ? <Markup encoding="latex">{doc.buttonText}</Markup> : "Add coordinate"}
         </Button>}

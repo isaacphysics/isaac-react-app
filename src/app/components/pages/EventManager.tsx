@@ -37,17 +37,17 @@ export const EventManager = ({user}: {user: PotentialUser}) => {
                 </div>
                 <div>
                     <ManageExistingBookings
-                        user={user} eventId={selectedEventId} eventBookings={eventBookings ?? []}
-                        userIdToSchoolMapping={userIdToSchoolMapping ?? {}}
+                        user={user} eventId={selectedEventId} eventBookings={eventBookings}
+                        userIdToSchoolMapping={userIdToSchoolMapping}
                     />
                 </div>
                 {!isEventLeader(user) && <div>
-                    <AddUsersToBooking event={event} eventBookingUserIds={eventBookingUserIds ?? []} />
+                    <AddUsersToBooking event={event} eventBookingUserIds={eventBookingUserIds} />
                 </div>}
                 <div>
                     <EventAttendance
-                        user={user} eventId={selectedEventId} eventBookings={eventBookings ?? []}
-                        event={event} userIdToSchoolMapping={userIdToSchoolMapping ?? {}}
+                        user={user} eventId={selectedEventId} eventBookings={eventBookings}
+                        event={event} userIdToSchoolMapping={userIdToSchoolMapping}
                     />
                 </div>
             </>}

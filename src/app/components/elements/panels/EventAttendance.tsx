@@ -21,8 +21,8 @@ interface EventAttendanceProps {
     user: PotentialUser;
     eventId: string;
     event: AugmentedEvent;
-    eventBookings: EventBookingDTO[];
-    userIdToSchoolMapping: UserSchoolLookup;
+    eventBookings: Nullable<EventBookingDTO[]>;
+    userIdToSchoolMapping: Nullable<UserSchoolLookup>;
 }
 export const EventAttendance = ({user, eventId, event, eventBookings, userIdToSchoolMapping}: EventAttendanceProps) => {
 
@@ -98,7 +98,7 @@ export const EventAttendance = ({user, eventId, event, eventBookings, userIdToSc
                         </tr>
                     </thead>
                     <tbody>
-                        {[...eventBookings]?.sort(sortOnPredicateAndReverse(sortPredicate, reverse))
+                        {eventBookings?.slice().sort(sortOnPredicateAndReverse(sortPredicate, reverse))
                             .filter(filterOnSurname)
                             .map(booking => {
                                 const userBooked = booking.userBooked as UserSummaryWithEmailAddressDTO;

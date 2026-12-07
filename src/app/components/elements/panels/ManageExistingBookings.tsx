@@ -30,8 +30,8 @@ import { Table, Button, ButtonDropdown, DropdownToggle, DropdownMenu, DropdownIt
 interface ManageExistingBookingsProps {
     user: PotentialUser;
     eventId: string;
-    eventBookings: EventBookingDTO[];
-    userIdToSchoolMapping: UserSchoolLookup;
+    eventBookings: Nullable<EventBookingDTO[]>;
+    userIdToSchoolMapping: Nullable<UserSchoolLookup>;
 }
 export const ManageExistingBookings = ({user, eventId, eventBookings, userIdToSchoolMapping}: ManageExistingBookingsProps) => {
     const dispatch = useAppDispatch();
@@ -150,7 +150,7 @@ export const ManageExistingBookings = ({user, eventId, eventBookings, userIdToSc
                         </tr>
                     </thead>
                     <tbody>
-                        {[...augmentedEventBookings]?.sort(sortOnPredicateAndReverse(sortPredicate, reverse))
+                        {augmentedEventBookings?.slice().sort(sortOnPredicateAndReverse(sortPredicate, reverse))
                             .map(booking => {
                                 const userId = booking.userBooked && booking.userBooked.id;
                                 return !isDefined(userId) ? RenderNothing : <tr key={booking.bookingId}>
