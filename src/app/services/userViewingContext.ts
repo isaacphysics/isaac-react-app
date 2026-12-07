@@ -5,7 +5,6 @@ import {
     EXAM_BOARD,
     EXAM_BOARD_DEFAULT_OPTION,
     EXAM_BOARD_NULL_OPTIONS,
-    examBoardLabelMap,
     isAda,
     isDefined,
     isFullyDefinedContext,
