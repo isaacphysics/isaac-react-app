@@ -1,6 +1,6 @@
 import {http, HttpResponse} from "msw";
 import {ACCOUNT_TAB, API_PATH, extractTeacherName} from "../../app/services";
-import {buildMockTeacher, buildMockUserSummary, mockActiveGroups} from "../../mocks/data";
+import {buildMockTeacher, buildMockUserSummary, mockActiveGroups, mockUserPreferences} from "../../mocks/data";
 import {navigateToMyAccount, renderTestEnvironment, switchAccountTab} from "../testUtils";
 import userEvent from "@testing-library/user-event";
 import {screen, waitFor, within} from "@testing-library/react";
@@ -199,5 +199,49 @@ describe("My Account", () => {
             expect(getAuthorisationsHandler).toHaveBeenCalledTimes(2);
         });
 
+    });
+
+    it("updates reduced motion user preference without affecting other preferences", async () => {
+        let preferences = mockUserPreferences;
+        const updateUser = jest.fn(async ({request}) => {
+            const body = await request.json() as {userPreferences: typeof mockUserPreferences};
+            preferences = body.userPreferences;
+            return new HttpResponse(null, {status: 200});
+        });
+        await renderTestEnvironment({
+            role: "STUDENT",
+            extraEndpoints: [
+                http.get(API_PATH + "/users/user_preferences", () => HttpResponse.json(preferences)),
+                http.post(API_PATH + "/users", updateUser),
+            ],
+        });
+
+        // Navigate to the accessibility tab
+        await navigateToMyAccount();
+        await switchAccountTab(ACCOUNT_TAB.accessibility);
+
+        // Check that reduced motion starts off, as set in the mock preferences
+        const checkbox = await screen.findByRole("checkbox", {name: "Prefer reduced motion"});
+        expect(checkbox).not.toBeChecked();
+        expect(document.documentElement).toHaveAttribute("data-reduced-motion", "false");
+
+        // Turn reduced motion on, and check that nothing is saved before the save button is pressed
+        await userEvent.click(checkbox);
+        expect(checkbox).toBeChecked();
+        expect(updateUser).not.toHaveBeenCalled();
+        expect(document.documentElement).toHaveAttribute("data-reduced-motion", "false");
+
+        // Save the change
+        await userEvent.click(screen.getByRole("button", {name: "Save"}));
+
+        // Check that the setting was saved without changing other preferences
+        await waitFor(() => expect(updateUser).toHaveBeenCalledTimes(1));
+        expect(preferences.ACCESSIBILITY.REDUCED_MOTION).toBe(true);
+        expect(preferences.DISPLAY_SETTING).toEqual(mockUserPreferences.DISPLAY_SETTING);
+        expect(preferences.BOOLEAN_NOTATION).toEqual(mockUserPreferences.BOOLEAN_NOTATION);
+
+        // Assert that reduced motion is now applied across the site
+        await waitFor(() => expect(document.documentElement).toHaveAttribute("data-reduced-motion", "true"));
+        expect(checkbox).toBeChecked();
     });
 });
