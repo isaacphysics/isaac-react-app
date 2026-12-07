@@ -57,15 +57,15 @@ const AssignmentDetails = ({ assignment, multipleAssignments }: { assignment: As
             i18nKey="sci:gameboard.assignment.setLabel"
             components={{
                 b: <b />,
+                date: <>{getFriendlyDaysUntil(startDate)}</>,
             }}
-            values={{ setDate: getFriendlyDaysUntil(startDate) }}
         /></div>}
         {dueDate && <div><Trans
             i18nKey="sci:gameboard.assignment.dueLabel"
             components={{
                 b: <b />,
+                date: <>{getFriendlyDaysUntil(dueDate)}</>,
             }}
-            values={{ dueDate: getFriendlyDaysUntil(dueDate) }}
         /></div>}
     </>;
 };

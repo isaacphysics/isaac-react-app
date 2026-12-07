@@ -170,7 +170,7 @@ const SymbolicHelpTooltip = ({editorMode, helpTooltipId}: {editorMode: EditorMod
             <i id={helpTooltipId} className="icon icon-info icon-sm h-100 ms-3 align-self-center" />
         )}
         <UncontrolledTooltip target={helpTooltipId} placement="top" autohide={false} className="symbolic-help-tooltip">
-            <Trans i18nKey="questions:inequality.helpTooltip.examples" components={{ br1: <br />, br2: <br />, br3: <br /> }} values={{ example: modeConstants[editorMode].tooltipExample }} />
+            <Trans i18nKey="questions:inequality.helpTooltip.examples" components={{ br1: <br />, br2: <br />, br3: <br />, example: <>{modeConstants[editorMode].tooltipExample}</> }} />
         </UncontrolledTooltip>
     </>;
 };

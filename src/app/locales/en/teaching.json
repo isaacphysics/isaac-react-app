@@ -458,10 +458,10 @@
     },
     "info": {
       "assigner": "by {{teacherName}}",
-      "completed": "Completed: {{completedDate}}",
-      "dueDate": "Due date: {{dueDate}}",
-      "set": "Set: {{setDate}}",
-      "started": "Started: {{startDate}}"
+      "completed": "Completed: <strong><date/></strong>",
+      "dueDate": "Due date: <strong><date/></strong>",
+      "set": "Set: <strong><date/></strong>",
+      "started": "Started: <strong><date/></strong>"
     },
     "pageHelp": "Use this page to see tests you need to take and your test results.<br/>You can also take some tests freely whenever you want to test your knowledge.",
     "pagination": {

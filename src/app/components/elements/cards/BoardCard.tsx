@@ -306,8 +306,8 @@ export const BoardCard = ({user, board, boardView, displayAssignmentInfo, setSel
                                 i18nKey="sci:gameboard.card.createdDate"
                                 components={{
                                     strong: <strong />,
+                                    date: <>{getFriendlyDaysUntil(board.creationDate)}</>,
                                 }}
-                                values={{ creationDate: getFriendlyDaysUntil(board.creationDate) }}
                             />
                         </p>}
                         {isDefined(board.lastVisited) && <p className="mb-0" data-testid={"last-visited"}>
@@ -315,8 +315,8 @@ export const BoardCard = ({user, board, boardView, displayAssignmentInfo, setSel
                                 i18nKey="sci:gameboard.card.lastVisited"
                                 components={{
                                     strong: <strong />,
+                                    date: <>{getFriendlyDaysUntil(board.lastVisited)}</>,
                                 }}
-                                values={{ lastVisitedDate: getFriendlyDaysUntil(board.lastVisited) }}
                             />
                         </p>}
                     </Col>

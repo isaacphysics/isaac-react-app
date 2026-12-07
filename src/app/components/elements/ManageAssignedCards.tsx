@@ -47,8 +47,8 @@ export const ManageAssignmentCard = ({assignment}: {assignment: AssignmentDTO}) 
                             i18nKey="sci:label.assignedDate"
                             components={{
                                 strong: <strong />,
+                                date: <>{getFriendlyDaysUntil(assignmentStartDate)}</>,
                             }}
-                            values={{ assignedDate: getFriendlyDaysUntil(assignmentStartDate) }}
                         />
                     </p>
                 }
@@ -57,8 +57,8 @@ export const ManageAssignmentCard = ({assignment}: {assignment: AssignmentDTO}) 
                         i18nKey="sci:label.dueDate"
                         components={{
                             strong: <strong />,
+                            date: <>{getFriendlyDaysUntil(assignment.dueDate)}</>,
                         }}
-                        values={{ dueDate: getFriendlyDaysUntil(assignment.dueDate) }}
                     />
                     {isOverdue(assignment) && <span className="overdue ms-1">{t("sci:status.datePassed")}</span>}
                 </p>}
@@ -97,8 +97,8 @@ export const ManageTestCard = ({quizAssignment}: {quizAssignment: QuizAssignment
                             i18nKey="sci:label.assignedDate"
                             components={{
                                 strong: <strong />,
+                                date: <>{getFriendlyDaysUntil(quizAssignment.scheduledStartDate || quizAssignment.creationDate)}</>,
                             }}
-                            values={{ assignedDate: getFriendlyDaysUntil(quizAssignment.scheduledStartDate || quizAssignment.creationDate) }}
                         />
                     </p>
                 }
@@ -107,8 +107,8 @@ export const ManageTestCard = ({quizAssignment}: {quizAssignment: QuizAssignment
                         i18nKey="sci:label.dueDate"
                         components={{
                             strong: <strong />,
+                            date: <>{getFriendlyDaysUntil(quizAssignment.dueDate)}</>,
                         }}
-                        values={{ dueDate: getFriendlyDaysUntil(quizAssignment.dueDate) }}
                     />
                     {isOverdue(quizAssignment) && <span className="overdue ms-1">{t("sci:status.datePassed")}</span>}
                 </p>}

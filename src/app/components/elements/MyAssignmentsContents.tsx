@@ -46,8 +46,8 @@ const PhyAssignmentCard = ({assignment}: {assignment: AssignmentDTO}) => {
                             i18nKey="sci:assignments.card.assigned"
                             components={{
                                 strong: <strong />,
+                                date: <>{getFriendlyDaysUntil(assignmentStartDate)}</>,
                             }}
-                            values={{ startDate: getFriendlyDaysUntil(assignmentStartDate) }}
                         />
                     </p>
                 }
@@ -57,8 +57,8 @@ const PhyAssignmentCard = ({assignment}: {assignment: AssignmentDTO}) => {
                         i18nKey="sci:label.dueDate"
                         components={{
                             strong: <strong />,
+                            date: <>{getFriendlyDaysUntil(assignment.dueDate)}</>,
                         }}
-                        values={{ dueDate: getFriendlyDaysUntil(assignment.dueDate) }}
                     /></p>}</>
                 }
             </Col>

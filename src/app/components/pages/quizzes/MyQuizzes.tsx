@@ -89,11 +89,11 @@ const QuizButton = ({quiz}: QuizAssignmentProps) => {
 const QuizInfo = ({quiz}: QuizAssignmentProps) => {
     const { t } = useTranslation();
     const assignmentStartDate = quiz.startDate ?? quiz.creationDate;
-    const siteFormatDate = (date: number | Date) => <strong>{siteSpecific(getFriendlyDaysUntil(date), formatDate(date))}</strong>;
+    const siteFormatDate = (date: number | Date) => <>{siteSpecific(getFriendlyDaysUntil(date), formatDate(date))}</>;
     return <>
         {<p>
             {quiz.isAssigned ? 
-                quiz.dueDate && <> {t("teaching:tests.info.dueDate", { dueDate: siteFormatDate(quiz.dueDate) })} </> : 
+                quiz.dueDate && <> <Trans i18nKey="teaching:tests.info.dueDate" components={{ strong: <strong />, date: siteFormatDate(quiz.dueDate) }} /> </> : 
                 quiz.attempt && siteSpecific(
                     `Freely ${quiz.status === QuizStatus.Started ? "attempting" : "attempted"}`,
                     `${quiz.status === QuizStatus.Started ? "Attempting" : "Attempted"} independently`
@@ -101,13 +101,13 @@ const QuizInfo = ({quiz}: QuizAssignmentProps) => {
             }
         </p>}
         {quiz.isAssigned && <p>
-            {assignmentStartDate && <> {t("teaching:tests.info.set", { setDate: siteFormatDate(assignmentStartDate) })} </>}
+            {assignmentStartDate && <> <Trans i18nKey="teaching:tests.info.set" components={{ strong: <strong />, date: siteFormatDate(assignmentStartDate) }} /> </>}
             {quiz.assignerSummary && t("teaching:tests.info.assigner", { teacherName: extractTeacherName(quiz.assignerSummary) })}
         </p>}
         {quiz.attempt && <p>
             {quiz.status === QuizStatus.Complete ?
-                quiz.attempt.completedDate && <> {t("teaching:tests.info.completed", { completedDate: siteFormatDate(quiz.attempt.completedDate) })} </> :
-                quiz.attempt.startDate && <> {t("teaching:tests.info.started", { startDate: siteFormatDate(quiz.attempt.startDate) })} </>
+                quiz.attempt.completedDate && <> <Trans i18nKey="teaching:tests.info.completed" components={{ strong: <strong />, date: siteFormatDate(quiz.attempt.completedDate) }} /> </> :
+                quiz.attempt.startDate && <> <Trans i18nKey="teaching:tests.info.started" components={{ strong: <strong />, date: siteFormatDate(quiz.attempt.startDate) }} /> </>
             }
         </p>}
     </>;

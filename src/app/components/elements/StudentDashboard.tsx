@@ -140,7 +140,7 @@ export const AssignmentCard = (props: AssignmentCardProps) => {
             </div>
             <Spacer/>
             <div className="d-flex text-nowrap">
-                {dueDate && (isOverdue(assignment) ? <span className="overdue me-3">{t("common:status.overdue")}</span> : <span className="me-3">{t("sci:dashboard.currentWork.dueDate", { dueLabel: getFriendlyDaysUntil(dueDate) })}</span>)}
+                {dueDate && (isOverdue(assignment) ? <span className="overdue me-3">{t("common:status.overdue")}</span> : <span className="me-3"><Trans i18nKey="sci:dashboard.currentWork.dueDate" components={{ date: <>{getFriendlyDaysUntil(dueDate)}</> }} /></span>)}
                 <span className="group-name">{groupName}</span>
             </div>
         </Card>

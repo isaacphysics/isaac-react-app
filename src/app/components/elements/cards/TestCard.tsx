@@ -41,8 +41,8 @@ const CardUsageInfo = ({ quizAssignment, usageDisplay, className, ...rest }: Car
                             i18nKey="sci:tests.card.usage.begins"
                             components={{
                                 strong: <b />,
+                                date: <>{getFriendlyDaysUntil(quizAssignment.scheduledStartDate)}</>,
                             }}
-                            values={{ startDate: getFriendlyDaysUntil(quizAssignment.scheduledStartDate) }}
                         />
                     </span>
                 </div>

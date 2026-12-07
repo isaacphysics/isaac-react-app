@@ -81,8 +81,8 @@ const CardUsageInfo = ({ gameboard, usageDisplay, className, ...rest }: CardUsag
                             i18nKey="sci:gameboard.usageInfo.beginsIn"
                             components={{
                                 bold: <b />,
+                                date: <>{getFriendlyDaysUntil(usageDisplay.assignment.scheduledStartDate)}</>,
                             }}
-                            values={{ daysUntil: getFriendlyDaysUntil(usageDisplay.assignment.scheduledStartDate) }}
                         />
                     </span>
                 </div>
