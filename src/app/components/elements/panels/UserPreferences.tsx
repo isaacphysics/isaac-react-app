@@ -2,7 +2,7 @@ import React from "react";
 import { DisplaySettings } from "../../../../IsaacAppTypes";
 import { MyAccountTab } from "./MyAccountTab";
 import { Alert, Label } from "reactstrap";
-import { LightnessTheme, lightnessThemes, useLightnessTheme } from "../../../services/theme";
+import { LightnessTheme, lightnessThemes } from "../../../services/theme";
 import classNames from "classnames";
 import { Link } from "react-router-dom";
 import { RevisionModeInput } from "./UserBetaFeatures";
@@ -15,20 +15,18 @@ interface UserPreferencesProps {
 
 interface ThemeSelectorProps {
     theme: LightnessTheme;
-    isCurrentTheme: boolean;
+    isSelected: boolean;
     onChange: () => void;
 }
 
-const ThemeSelector = ({theme, isCurrentTheme, onChange}: ThemeSelectorProps) => {
-    return <button type={isCurrentTheme ? "button" : "submit"} className={classNames("d-flex flex-column gap-2 theme-preview", { "active": isCurrentTheme })} onClick={() => !isCurrentTheme && onChange()}>
+const ThemeSelector = ({theme, isSelected, onChange}: ThemeSelectorProps) => {
+    return <button type="button" aria-pressed={isSelected} className={classNames("d-flex flex-column gap-2 theme-preview", { "active": isSelected })} onClick={() => !isSelected && onChange()}>
         <img id={theme.value} src={theme.value === "light" ? "/assets/phy/theming/theme-preview-light.svg" : "/assets/phy/theming/theme-preview-dark.svg"} alt={theme.displayName} />
         <Label htmlFor={theme.value}>{theme.displayName}</Label>
     </button>;
 };
 
 export const UserPreferences = ({displaySettings, setDisplaySettings, editingOtherUser}: UserPreferencesProps) => {
-    const currentTheme = useLightnessTheme();
-
     return <MyAccountTab
         leftColumn={<>
             <h2 className="h3">Preferences</h2>
@@ -45,7 +43,7 @@ export const UserPreferences = ({displaySettings, setDisplaySettings, editingOth
                 {Object.values(lightnessThemes).map((theme) => <ThemeSelector 
                     key={theme.value}
                     theme={theme}
-                    isCurrentTheme={theme.value === currentTheme.value}
+                    isSelected={theme.value === (displaySettings.DARK_MODE ? "dark" : "light")}
                     onChange={() => setDisplaySettings?.(prev => ({...prev, DARK_MODE: theme.value === "dark"}))}
                 />)}
             </div>
