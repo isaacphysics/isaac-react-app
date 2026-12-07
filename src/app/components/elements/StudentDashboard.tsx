@@ -1,9 +1,9 @@
 import React, { useMemo, useRef, useState } from 'react';
-import { selectors, useAppDispatch, useAppSelector, useLazyGetTokenOwnerQuery, useUpdateCurrentMutation } from '../../state';
+import { selectors, useAppDispatch, useAppSelector, useLazyGetTokenOwnerQuery } from '../../state';
 import { DashboardStreakGauge } from './views/StreakGauge';
 import { Badge, Button, Card, Col, Input, InputGroup, Row, UncontrolledTooltip } from 'reactstrap';
 import { Link } from 'react-router-dom';
-import { getAllSortedWorkToDo, isAssignment, isDefined, isLoggedIn, isOverdue, isQuiz, isTutorOrAbove, PATHS, useDeviceSize } from '../../services';
+import { getAllSortedWorkToDo, isAssignment, isDefined, isOverdue, isQuiz, isTutorOrAbove, PATHS, useDeviceSize } from '../../services';
 import { AssignmentDTO, IAssignmentLike, QuizAssignmentDTO } from '../../../IsaacApiTypes';
 import { Spacer } from './Spacer';
 import classNames from 'classnames';
@@ -11,47 +11,7 @@ import { AppGroup, UserSnapshot } from '../../../IsaacAppTypes';
 import { authenticateWithTokenAfterPrompt } from './panels/TeacherConnections';
 import { getFriendlyDaysUntil } from './DateString';
 import { FeatureFlag, useFeatureFlag } from '../../services/featureFlag';
-import StyledToggle from './inputs/StyledToggle';
-
-export const RevisionModeToggle = () => {
-    const user = useAppSelector(selectors.user.orNull);
-    const userPreferences = useAppSelector(selectors.user.preferences);
-    const [updateCurrentUser] = useUpdateCurrentMutation();
-
-    return <>
-        <div className="d-flex align-items-center justify-content-center">
-            <span id="revision-mode-label">Revision mode</span>
-            <i id="question-attempts-help" aria-hidden="true" className="icon icon-info icon-inline ms-1" />
-            <UncontrolledTooltip placement="top" target="question-attempts-help">
-                When set to on, your previous answers are hidden. This can be helpful when revising a topic.
-            </UncontrolledTooltip>
-        </div>
-        <StyledToggle
-            role="switch"
-            aria-labelledby="revision-mode-label"
-            checked={userPreferences?.DISPLAY_SETTING?.HIDE_QUESTION_ATTEMPTS ?? false}
-            falseLabel="Off"
-            trueLabel="On"
-            onChange={event => {
-                if (!user?.loggedIn) return;
-                void updateCurrentUser({
-                    currentUser: user,
-                    updatedUser: {...user, password: null},
-                    userPreferences: {
-                        ...(userPreferences ?? {}),
-                        DISPLAY_SETTING: {
-                            ...(userPreferences?.DISPLAY_SETTING ?? {}),
-                            HIDE_QUESTION_ATTEMPTS: event.currentTarget.checked
-                        }
-                    },
-                    registeredUserContexts: undefined,
-                    passwordCurrent: null,
-                    redirect: false
-                });
-            }}
-        />
-    </>;
-};
+import { DashboardHeader } from './DashboardHeader';
 
 const GroupJoinPanel = () => {
     const user = useAppSelector(selectors.user.orNull);
@@ -263,26 +223,17 @@ interface StudentDashboardProps {
     quizAssignments: QuizAssignmentDTO[] | undefined;
     streakRecord: UserSnapshot | undefined;
     groups: AppGroup[] | undefined;
-    isTeacher?: boolean;
 }
 
-export const StudentDashboard = ({assignments, quizAssignments, streakRecord, groups, isTeacher}: StudentDashboardProps) => {
+export const StudentDashboard = ({assignments, quizAssignments, streakRecord, groups}: StudentDashboardProps) => {
     const deviceSize = useDeviceSize();
     const user = useAppSelector(selectors.user.orNull);
-    const nameToDisplay = isLoggedIn(user) && !isTutorOrAbove(user) && user.givenName;
 
     const {all: _, assignmentsCount, quizzesCount} = getAllSortedWorkToDo(assignments, quizAssignments);
 
     return <div className={classNames("dashboard w-100", {"dashboard-outer": !isTutorOrAbove(user)})}>
-        <div className="d-flex flex-wrap">
-            {nameToDisplay && <h1 className="text-wrap h3">Welcome back, {nameToDisplay}!</h1>}
-            {!isTeacher && <div className="ms-auto d-flex flex-wrap gap-3">
-                <span className="text-center">
-                    <RevisionModeToggle />
-                </span>
-            </div>
-            }
-        </div>
+        {/* When shown inside the teacher dashboard, the header is rendered there instead */}
+        {!isTutorOrAbove(user) && <DashboardHeader />}
         {deviceSize === "lg"
             ? <>
                 <Row>

@@ -2,10 +2,10 @@ import React, { ChangeEvent, useState } from 'react';
 import { selectors, useAppSelector } from '../../state';
 import { Button, Card, Col, Row } from 'reactstrap';
 import { Link } from 'react-router-dom';
-import { BookInfo, extractTeacherName, ISAAC_BOOKS, isOverdue, isTutor, sortUpcomingAssignments, Subject, useDeviceSize } from '../../services';
-import { AssignmentDTO, QuizAssignmentDTO, UserSummaryDTO } from '../../../IsaacApiTypes';
-import StyledToggle from './inputs/StyledToggle';
-import { AssignmentCard, RevisionModeToggle, StudentDashboard } from './StudentDashboard';
+import { BookInfo, ISAAC_BOOKS, isOverdue, isTutor, sortUpcomingAssignments, Subject, useDeviceSize } from '../../services';
+import { AssignmentDTO, QuizAssignmentDTO } from '../../../IsaacApiTypes';
+import { AssignmentCard, StudentDashboard } from './StudentDashboard';
+import { DashboardHeader, DashboardView } from './DashboardHeader';
 import sortBy from 'lodash/sortBy';
 import { Spacer } from './Spacer';
 import { AppGroup, UserSnapshot } from '../../../IsaacAppTypes';
@@ -163,34 +163,16 @@ interface TeacherDashboardProps {
     myQuizAssignments: QuizAssignmentDTO[] | undefined;
     groups: AppGroup[] | undefined;
     streakRecord: UserSnapshot | undefined;
-    dashboardView: "teacher" | "student" | undefined; // this is always defined if we are displaying a dashboard; just here for typing
-    setDashboardView: React.Dispatch<React.SetStateAction<"teacher" | "student" | undefined>>;
+    dashboardView: DashboardView | undefined; // this is always defined if we are displaying a dashboard; just here for typing
+    setDashboardView: React.Dispatch<React.SetStateAction<DashboardView | undefined>>;
 }
 
 export const TeacherDashboard = ({ assignmentsSetByMe, quizzesSetByMe, myAssignments, myQuizAssignments, groups, streakRecord, dashboardView, setDashboardView }: TeacherDashboardProps) => {
     const deviceSize = useDeviceSize();
-    const user = useAppSelector(selectors.user.orNull);
-    const nameToDisplay = extractTeacherName(user as UserSummaryDTO);
-             
+
     return <div className="dashboard dashboard-outer w-100">
-        <div className="d-flex flex-wrap">
-            {nameToDisplay && <h1 className="text-wrap h3">Welcome back, {nameToDisplay}!</h1>}
-            <div className="ms-auto d-flex flex-wrap gap-3">
-                <span className="text-center">
-                    <RevisionModeToggle />
-                </span>
-                <span className="text-center">
-                    <div>Dashboard view</div>
-                    <StyledToggle
-                        checked={dashboardView === "student"}
-                        falseLabel={isTutor(user) ? "Tutor" : "Teacher"}
-                        trueLabel="Student"
-                        onChange={() => setDashboardView(studentView => studentView === "teacher" ? "student" : "teacher")}
-                    />
-                </span>
-            </div>
-        </div>
-        {dashboardView === "student" ? <StudentDashboard assignments={myAssignments} quizAssignments={myQuizAssignments} streakRecord={streakRecord} groups={groups} isTeacher /> :
+        <DashboardHeader dashboardView={dashboardView} setDashboardView={setDashboardView} />
+        {dashboardView === "student" ? <StudentDashboard assignments={myAssignments} quizAssignments={myQuizAssignments} streakRecord={streakRecord} groups={groups} /> :
             <>{deviceSize === "lg"
                 ? <>
                     <Row className="row-cols-3">
