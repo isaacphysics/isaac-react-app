@@ -1186,7 +1186,7 @@ export interface AccountTabs {
 export const ACCOUNT_TABS : AccountTabs[] = [
     {tab: ACCOUNT_TAB.account, title: "Profile"},
     {tab: ACCOUNT_TAB.customise, title: "Customise", isHidden: () => isPhy},
-    {tab: ACCOUNT_TAB.preferences, title: "Preferences", isHidden: () => isAda},
+    {tab: ACCOUNT_TAB.preferences, title: "Preferences", isHidden: (_, editingOtherUser) => isAda || !!editingOtherUser},
     {tab: ACCOUNT_TAB.passwordreset, title: "Security"},
     {tab: ACCOUNT_TAB.teacherconnections, title: "Teacher connections", titleShort: "Connections"},
     {tab: ACCOUNT_TAB.emailpreferences, title: "Notifications", isHidden: (user, editingOtherUser) => !!editingOtherUser || isUnder13(user)},
