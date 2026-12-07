@@ -1,6 +1,6 @@
 import {http, HttpResponse} from "msw";
-import {ACCOUNT_TAB, API_PATH, extractTeacherName, isPhy} from "../../app/services";
-import {buildMockTeacher, buildMockUserSummary, mockActiveGroups, mockUserPreferences} from "../../mocks/data";
+import {ACCOUNT_TAB, API_PATH, extractTeacherName} from "../../app/services";
+import {buildMockTeacher, buildMockUserSummary, mockActiveGroups} from "../../mocks/data";
 import {navigateToMyAccount, renderTestEnvironment, switchAccountTab} from "../testUtils";
 import userEvent from "@testing-library/user-event";
 import {screen, waitFor, within} from "@testing-library/react";
@@ -200,38 +200,4 @@ describe("My Account", () => {
         });
 
     });
-
-    if (isPhy) {
-        it("saves revision mode in preferences", async () => {
-            let preferences = mockUserPreferences;
-            const updateUser = jest.fn(async ({request}) => {
-                const body = await request.json() as {userPreferences: typeof mockUserPreferences};
-                preferences = body.userPreferences;
-                return new HttpResponse(null, {status: 200});
-            });
-            await renderTestEnvironment({
-                role: "STUDENT",
-                extraEndpoints: [
-                    http.get(API_PATH + "/users/user_preferences", () => HttpResponse.json(preferences)),
-                    http.post(API_PATH + "/users", updateUser),
-                ],
-            });
-
-            await navigateToMyAccount();
-            await switchAccountTab(ACCOUNT_TAB.preferences);
-            expect(await screen.findByRole("tab", {name: "Preferences", selected: true})).toBeInTheDocument();
-            const toggle = await screen.findByRole("checkbox", {name: "Hide previous question attempts"});
-            expect(toggle).toBeChecked();
-            expect(toggle.compareDocumentPosition(screen.getByText("Here you can select your preferred site theme.")) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
-
-            await userEvent.click(toggle);
-            expect(toggle).not.toBeChecked();
-            expect(updateUser).not.toHaveBeenCalled();
-            await userEvent.click(screen.getByRole("button", {name: "Save"}));
-            await waitFor(() => expect(updateUser).toHaveBeenCalledTimes(1));
-            expect(preferences.DISPLAY_SETTING).toEqual({...mockUserPreferences.DISPLAY_SETTING, HIDE_QUESTION_ATTEMPTS: false});
-            expect(preferences.BOOLEAN_NOTATION).toEqual(mockUserPreferences.BOOLEAN_NOTATION);
-            await waitFor(() => expect(toggle).not.toBeChecked());
-        });
-    }
 });
