@@ -13,6 +13,8 @@ import {
     SITE_TITLE,
     siteSpecific,
     trackEvent,
+    TUTOR_ACCOUNT_REQUEST_SUBJECT,
+    tutorAccountRequestMessage,
     validateCountryCode,
     validateDob,
     validateEmail,
@@ -20,7 +22,7 @@ import {
     validateUserGender,
     validateUserSchool
 } from "../../services";
-import {getRTKQueryErrorMessage, mutationSucceeded, requestCurrentUser, selectors, useAppDispatch, useAppSelector, useCreateNewMutation, useUpdateCurrentMutation, useUpgradeToTeacherAccountMutation} from "../../state";
+import {getRTKQueryErrorMessage, mutationSucceeded, requestCurrentUser, selectors, useAppDispatch, useAppSelector, useCreateNewMutation, useSubmitContactFormMutation, useUpdateCurrentMutation, useUpgradeToTeacherAccountMutation} from "../../state";
 import {Immutable} from "immer";
 import {ValidationUser} from "../../../IsaacAppTypes";
 import {SchoolInput} from "../elements/inputs/SchoolInput";
@@ -36,13 +38,15 @@ import {StyledCheckbox} from "../elements/inputs/StyledCheckbox";
 import {DobInput} from "../elements/inputs/DobInput";
 import {SignupTab} from "../elements/panels/SignupTab";
 import {scheduleTeacherOnboardingModalForNextOverviewVisit} from "../elements/modals/AdaTeacherOnboardingModal";
-import { SignupSidebar } from "../elements/sidebar/SignupSidebar";
 import { useNavigate } from "react-router";
 import { PageContainer } from "../elements/layout/PageContainer";
+import { LoginFlowLayout } from "./loginFlow/LoginFlowLayout";
 
 interface RegistrationSetDetailsProps {
     userRole: UserRole
 }
+
+type PhyStep = "details" | "about";
 
 export const RegistrationSetDetails = ({userRole}: RegistrationSetDetailsProps) => {
 
@@ -58,7 +62,8 @@ export const RegistrationSetDetails = ({userRole}: RegistrationSetDetailsProps) 
             password: null,
             familyName: undefined,
             givenName: undefined,
-            role: userRole,
+            // Isaac only creates student accounts directly; tutor and teacher accounts are requested afterwards
+            role: siteSpecific("STUDENT", userRole),
             teacherAccountPending: undefined
         }, user)
     );
@@ -67,9 +72,16 @@ export const RegistrationSetDetails = ({userRole}: RegistrationSetDetailsProps) 
     const [createNewUser, {error: createNewUserError}] = useCreateNewMutation();
     const [updateCurrentUser, {error: updateCurrentUserError}] = useUpdateCurrentMutation();
     const [upgradeToTeacherAccount] = useUpgradeToTeacherAccountMutation();
-    
+    const [submitContactForm] = useSubmitContactFormMutation();
+
     const [passwordValid, setPasswordValid] = useState(false);
     const [tosAccepted, setTosAccepted] = useState(false);
+
+    const phyCombinedSteps = isSSO && userRole === "STUDENT";
+    const [phyStep, setPhyStep] = useState<PhyStep>("details");
+    const showEmailInput = !isSSO || (isPhy && userRole !== "STUDENT");
+    const showDetailsInputs = isAda || phyStep === "details";
+    const showAboutInputs = isAda || phyCombinedSteps || phyStep === "about";
 
     const emailIsValid = registrationUser.email && validateEmail(registrationUser.email);
     const givenNameIsValid = validateName(registrationUser.givenName);
@@ -79,189 +91,283 @@ export const RegistrationSetDetails = ({userRole}: RegistrationSetDetailsProps) 
     const dobValid = validateDob(registrationUser.dateOfBirth);
     const isGenderValid = validateUserGender(registrationUser);
 
-    const register = async (event: React.FormEvent<HTMLFormElement>) => {
+    const detailsValid = familyNameIsValid && givenNameIsValid &&
+        (isSSO || passwordValid) && (!showEmailInput || emailIsValid) && tosAccepted;
+    const aboutValid = countryCodeIsValid && dobValid && isGenderValid &&
+        ((userRole === 'STUDENT') || isPhy || schoolIsValid);
+
+    const continueToPhyNextStep = async () => {
+        await dispatch(requestCurrentUser()); // Make sure the user is logged in locally before moving on
+        if (userRole === "TUTOR") {
+            await submitContactForm({
+                firstName: registrationUser.givenName ?? "",
+                lastName: registrationUser.familyName ?? "",
+                emailAddress: registrationUser.email ?? "",
+                subject: TUTOR_ACCOUNT_REQUEST_SUBJECT,
+                message: tutorAccountRequestMessage({
+                    firstName: registrationUser.givenName ?? "",
+                    lastName: registrationUser.familyName ?? "",
+                    reason: "I chose \"Parent or tutor\" when registering."
+                }),
+            });
+        }
+        void navigate(userRole === "STUDENT" ? "/register/connect" : `/register/${userRole.toLowerCase()}/info`);
+    };
+
+    const register = async () => {
+        persistence.session.save(KEY.FIRST_LOGIN, FIRST_LOGIN_STATE.FIRST_LOGIN);
+
+        const isTeacherSSO = isSSO && userRole === "TEACHER";
+
+        if (isAda && isTeacherOrAbove({ role: userRole })) {
+            scheduleTeacherOnboardingModalForNextOverviewVisit();
+        }
+
+        // stop the Required account information modal appearing before the signup flow has completed
+        persistence.save(KEY.REQUIRED_MODAL_SHOWN_TIME, new Date().toString());
+
+        setAttemptedSignUp(true);
+
+        if (isSSO) {
+            const response = await updateCurrentUser({
+                currentUser: user,
+                updatedUser: registrationUser,
+                userPreferences: {EMAIL_PREFERENCE: EMAIL_PREFERENCE_DEFAULTS},
+                registeredUserContexts: undefined,
+                passwordCurrent: null,
+                redirect: false
+            });
+
+            if (isPhy) {
+                if (mutationSucceeded(response)) {
+                    await continueToPhyNextStep();
+                }
+                return;
+            }
+
+            if (isAda && isTeacherSSO) {
+                // if the user came via SSO (and thus has a student account already), but they want to upgrade to a teacher, do that here
+                const response = await upgradeToTeacherAccount();
+                if (mutationSucceeded(response)) {
+                    await dispatch(requestCurrentUser()); // Refresh user details locally
+                }
+
+                if (user.emailVerificationStatus !== "VERIFIED") {
+                    void navigate('/verifyemail');
+                } else {
+                    void navigate('/register/preferences');
+                }
+            }
+
+            if (userRole === "STUDENT") {
+                void navigate('/register/connect');
+            }
+        } else {
+            Object.assign(registrationUser, {loggedIn: false});
+
+            trackEvent("registration", { props: { provider: "SEGUE" } });
+
+            const response = await createNewUser({
+                newUser: registrationUser,
+                newUserPreferences: {EMAIL_PREFERENCE: EMAIL_PREFERENCE_DEFAULTS},
+                newUserContexts: undefined,
+                passwordCurrent: null,
+                redirect: isAda
+            });
+
+            if (isPhy && mutationSucceeded(response)) {
+                await continueToPhyNextStep();
+            }
+        }
+    };
+
+    const submit = (event: React.FormEvent<HTMLFormElement>) => {
         event.preventDefault();
         setAttemptedSignUp(true);
 
-        if (
-            familyNameIsValid && givenNameIsValid && 
-            (isSSO || (passwordValid && emailIsValid)) &&
-            countryCodeIsValid && dobValid && isGenderValid &&
-            ((userRole === 'STUDENT') || schoolIsValid) && tosAccepted 
-        ) {
-            persistence.session.save(KEY.FIRST_LOGIN, FIRST_LOGIN_STATE.FIRST_LOGIN);
-
-            const isTeacherSSO = isSSO && userRole === "TEACHER";
-            
-            if (isAda && isTeacherOrAbove({ role: userRole })) {
-                scheduleTeacherOnboardingModalForNextOverviewVisit();
+        if (isPhy && phyStep === "details" && !phyCombinedSteps) {
+            if (detailsValid) {
+                setPhyStep("about");
+                setAttemptedSignUp(false);
+                window.scrollTo(0, 0);
             }
-
-            // stop the Required account information modal appearing before the signup flow has completed
-            persistence.save(KEY.REQUIRED_MODAL_SHOWN_TIME, new Date().toString());
-
-            setAttemptedSignUp(true);
-
-            if (isSSO) {
-                await updateCurrentUser({
-                    currentUser: user,
-                    updatedUser: registrationUser,
-                    userPreferences: {EMAIL_PREFERENCE: EMAIL_PREFERENCE_DEFAULTS},
-                    registeredUserContexts: undefined,
-                    passwordCurrent: null,
-                    redirect: false
-                });
-
-                if (isAda && isTeacherSSO) {
-                    // if the user came via SSO (and thus has a student account already), but they want to upgrade to a teacher, do that here
-                    const response = await upgradeToTeacherAccount();
-                    if (mutationSucceeded(response)) {
-                        await dispatch(requestCurrentUser()); // Refresh user details locally
-                    }
-
-                    if (user.emailVerificationStatus !== "VERIFIED") {
-                        void navigate('/verifyemail');
-                    } else {
-                        void navigate('/register/preferences');
-                    }
-                }
-
-                if (userRole === "STUDENT") {
-                    void navigate('/register/connect');
-                }
-            } else {
-                Object.assign(registrationUser, {loggedIn: false});
-
-                trackEvent("registration", { props: { provider: "SEGUE" } });
-    
-                await createNewUser({
-                    newUser: registrationUser,
-                    newUserPreferences: {EMAIL_PREFERENCE: EMAIL_PREFERENCE_DEFAULTS},
-                    newUserContexts: undefined,
-                    passwordCurrent: null
-                });
-            }
+        } else if ((isPhy && phyStep === "about") ? aboutValid : (detailsValid && aboutValid)) {
+            void register();
         }
     };
 
     const goBack = () => {
-        if (isPhy || userRole === "STUDENT") {
+        if (isPhy && phyStep === "about") {
+            setPhyStep("details");
+        } else if (isPhy && isSSO) {
+            // the account already exists, so only the choice of role can be revisited
+            void navigate("/register/role?method=SSO");
+        } else if (userRole === "STUDENT") {
             confirmThen(
                 "Are you sure you want go back? Any information you have entered will be lost.",
                 () => navigate("/register/student/age"));
         }
-        else { // teachers skip age check on Ada
+        else { // teachers skip age check
             confirmThen(
                 "Are you sure you want go back? Any information you have entered will be lost.",
-                () => navigate("/register"));
+                () => navigate(siteSpecific("/register/role", "/register")));
         }
     };
+
+    const error = (createNewUserError || updateCurrentUserError) &&
+        <ExigentAlert color="warning">
+            <p className="alert-heading fw-bold">Unable to create your account</p>
+            {createNewUserError && <p>{getRTKQueryErrorMessage(createNewUserError).message}</p>}
+            {updateCurrentUserError && <p>{getRTKQueryErrorMessage(updateCurrentUserError).message}</p>}
+        </ExigentAlert>;
+
+    const nameInputs = <div className={siteSpecific("row row-cols-1 row-cols-sm-2", "")}>
+        <GivenNameInput
+            className={siteSpecific("mb-3", "mb-4")}
+            userToUpdate={registrationUser}
+            setUserToUpdate={setRegistrationUser}
+            nameValid={!!givenNameIsValid}
+            submissionAttempted={attemptedSignUp}
+            required={true}
+        />
+        <FamilyNameInput
+            className={siteSpecific("mb-3", "my-4")}
+            userToUpdate={registrationUser}
+            setUserToUpdate={setRegistrationUser}
+            nameValid={!!familyNameIsValid}
+            submissionAttempted={attemptedSignUp}
+            required={true}
+        />
+    </div>;
+
+    const emailAndPasswordInputs = <>
+        {showEmailInput && <EmailInput
+            className={siteSpecific("mb-3", "my-4")}
+            userToUpdate={registrationUser}
+            setUserToUpdate={setRegistrationUser}
+            submissionAttempted={attemptedSignUp}
+            emailIsValid={!!emailIsValid}
+            required={true}
+        />}
+        {!isSSO && <SetPasswordInput
+            className={siteSpecific("mb-3", "my-4")}
+            password={registrationUser.password}
+            onChange={(password) => setRegistrationUser(Object.assign({}, registrationUser, {password: password}))}
+            onValidityChange={setPasswordValid}
+            submissionAttempted={attemptedSignUp}
+            required={true}
+        />}
+    </>;
+
+    const locationInputs = <div className={siteSpecific("row row-cols-1 row-cols-sm-2", "")}>
+        <CountryInput
+            className={siteSpecific("mb-3", "my-4")}
+            userToUpdate={registrationUser}
+            setUserToUpdate={setRegistrationUser}
+            countryCodeValid={countryCodeIsValid}
+            submissionAttempted={attemptedSignUp}
+            required={true}
+        />
+        <SchoolInput
+            className={siteSpecific("mb-3", "my-4")}
+            userToUpdate={registrationUser}
+            setUserToUpdate={setRegistrationUser}
+            submissionAttempted={attemptedSignUp}
+            required={isAda && isTeacherOrAbove({ role: userRole })}
+        />
+    </div>;
+
+    const dobInput = <DobInput
+        userToUpdate={registrationUser}
+        setUserToUpdate={setRegistrationUser}
+        submissionAttempted={attemptedSignUp}
+    />;
+
+    const genderInput = <GenderInput
+        className={siteSpecific("mb-3", "mt-4 mb-7")}
+        userToUpdate={registrationUser}
+        setUserToUpdate={setRegistrationUser}
+        submissionAttempted={attemptedSignUp}
+        required={isAda}
+    />;
+
+    const termsInput = <FormGroup className={siteSpecific("form-group mb-0", "form-group my-4")}>
+        <StyledCheckbox
+            id="tos-confirmation"
+            name="tos-confirmation"
+            type="checkbox"
+            color={siteSpecific("primary", "")}
+            checked={tosAccepted}
+            onChange={(e) => setTosAccepted(e?.target.checked)}
+            invalid={attemptedSignUp && !tosAccepted}
+            label={<span className={classNames({"form-required": isPhy})}>I accept the <a href="/terms" target="_blank">terms of use</a>.</span>}
+        />
+        <FormFeedback className="mt-0">
+            You must accept the terms to continue.
+        </FormFeedback>
+    </FormGroup>;
+
+    if (isPhy) {
+        const detailsDescription = userRole === "TEACHER"
+            ? (isSSO
+                ? <>
+                    <p className="mb-2">In order for your teacher account to pass verification, please use an institutional email address.</p>
+                    <p>Note that your students will be able to see this email address.</p>
+                </>
+                : <p>In order for your teacher account to pass verification, please use an institutional email address (if possible).</p>)
+            : <p>You can change these at any time after creating your account.</p>;
+
+        return <LoginFlowLayout heading={showDetailsInputs ? `Your ${SITE_TITLE} details` : "About you"} headingClassName="h3">
+            {error}
+            <Form onSubmit={submit} noValidate>
+                {showDetailsInputs
+                    ? <>
+                        {detailsDescription}
+                        {nameInputs}
+                        {emailAndPasswordInputs}
+                    </>
+                    : <p>Only your country is required. This data helps us measure our reach and promote events near you.</p>
+                }
+                {showAboutInputs && <>
+                    {locationInputs}
+                    {dobInput}
+                    {genderInput}
+                </>}
+                {showDetailsInputs && termsInput}
+                <div className="login-flow-actions">
+                    <Button type="submit" color="solid" block>Continue</Button>
+                    <Button color="keyline" block onClick={goBack}>Go back</Button>
+                </div>
+            </Form>
+        </LoginFlowLayout>;
+    }
 
     return <PageContainer
         pageTitle={
             <TitleAndBreadcrumb currentPageTitle={`Create an ${SITE_TITLE} account`} className="mb-4" icon={{type: "icon", icon: "icon-account"}} />
         }
-        sidebar={siteSpecific(
-            <SignupSidebar activeTab={2} sso={isSSO} />,
-            undefined
-        )}
     >
         <Card className="my-7">
             <CardBody>
-                {(createNewUserError || updateCurrentUserError) &&
-                    <ExigentAlert color="warning">
-                        <p className="alert-heading fw-bold">Unable to create your account</p>
-                        {createNewUserError && <p>{getRTKQueryErrorMessage(createNewUserError).message}</p>}
-                        {updateCurrentUserError && <p>{getRTKQueryErrorMessage(updateCurrentUserError).message}</p>}
-                    </ExigentAlert>
-                }
+                {error}
                 <SignupTab
-                    leftColumn = {<h2 className={siteSpecific("h4", "h3")}>Create your{siteSpecific("", ` ${userRole.toLowerCase()}`)} account</h2>}
-                    rightColumn = {<Form onSubmit={register}>
-                        <div className={siteSpecific("row row-cols-2", "")}>
-                            <GivenNameInput
-                                className={siteSpecific("my-4", "mb-4")}
-                                userToUpdate={registrationUser}
-                                setUserToUpdate={setRegistrationUser}
-                                nameValid={!!givenNameIsValid}
-                                submissionAttempted={attemptedSignUp}
-                                required={true}
-                            />
-                            <FamilyNameInput
-                                className="my-4"
-                                userToUpdate={registrationUser}
-                                setUserToUpdate={setRegistrationUser}
-                                nameValid={!!familyNameIsValid}
-                                submissionAttempted={attemptedSignUp}
-                                required={true}
-                            />
-                        </div>
-                        {!isSSO && <EmailInput
-                            className="my-4"
-                            userToUpdate={registrationUser}
-                            setUserToUpdate={setRegistrationUser}
-                            submissionAttempted={attemptedSignUp}
-                            emailIsValid={!!emailIsValid}
-                            required={true}
-                        />}
-                        {!isSSO && <SetPasswordInput
-                            className="my-4"
-                            password={registrationUser.password}
-                            onChange={(password) => setRegistrationUser(Object.assign({}, registrationUser, {password: password}))}
-                            onValidityChange={setPasswordValid}
-                            submissionAttempted={attemptedSignUp}
-                            required={true}
-                        />}
-                        <hr className={siteSpecific("section-divider-bold", "my-4 text-center")} />
-                        <CountryInput
-                            className="my-4"
-                            userToUpdate={registrationUser}
-                            setUserToUpdate={setRegistrationUser}
-                            countryCodeValid={countryCodeIsValid}
-                            submissionAttempted={attemptedSignUp}
-                            required={true}
-                        />
-                        <SchoolInput
-                            className="my-4"
-                            userToUpdate={registrationUser}
-                            setUserToUpdate={setRegistrationUser}
-                            submissionAttempted={attemptedSignUp}
-                            required={isAda && isTeacherOrAbove({ role: userRole })}
-                        />
-                        <hr className={siteSpecific("section-divider-bold", "my-4 text-center")} />
-                        <DobInput
-                            userToUpdate={registrationUser}
-                            setUserToUpdate={setRegistrationUser}
-                            submissionAttempted={attemptedSignUp}
-                        />
-                        <GenderInput
-                            className="mt-4 mb-7"
-                            userToUpdate={registrationUser}
-                            setUserToUpdate={setRegistrationUser}
-                            submissionAttempted={attemptedSignUp}
-                            required={isAda}
-                        />
-                        <hr className={siteSpecific("section-divider-bold", "my-4 text-center")} />
-                        <FormGroup className="form-group my-4">
-                            <StyledCheckbox
-                                id="tos-confirmation"
-                                name="tos-confirmation"
-                                type="checkbox"
-                                color={siteSpecific("primary", "")}
-                                onChange={(e) => setTosAccepted(e?.target.checked)}
-                                invalid={attemptedSignUp && !tosAccepted}
-                                label={<span className={classNames({"form-required": isPhy})}>I accept the <a href="/terms" target="_blank">terms of use</a>.</span>}
-                            />
-                            <FormFeedback className="mt-0">
-                                You must accept the terms to continue.
-                            </FormFeedback>
-                        </FormGroup>
-                        {isAda && <hr className="text-center"/>}
+                    leftColumn = {<h2 className="h3">Create your {userRole.toLowerCase()} account</h2>}
+                    rightColumn = {<Form onSubmit={submit}>
+                        {nameInputs}
+                        {emailAndPasswordInputs}
+                        <hr className="my-4 text-center" />
+                        {locationInputs}
+                        <hr className="my-4 text-center" />
+                        {dobInput}
+                        {genderInput}
+                        <hr className="my-4 text-center" />
+                        {termsInput}
+                        <hr className="text-center"/>
                         <Row className="justify-content-end">
-                            <Col className="d-flex justify-content-end" xs={12} sm={siteSpecific(3,4)} lg={6}>
+                            <Col className="d-flex justify-content-end" xs={12} sm={4} lg={6}>
                                 <Button className="mt-2 w-100" color="keyline" onClick={goBack}>Back</Button>
                             </Col>
-                            <Col xs={12} sm={siteSpecific(4,5)} lg={6}>
+                            <Col xs={12} sm={5} lg={6}>
                                 <Button type="submit" value="Continue" className="mt-2 w-100" color="solid">Continue</Button>
                             </Col>
                         </Row>

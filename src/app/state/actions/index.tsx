@@ -11,7 +11,6 @@ import {
     trackEvent,
     isTeacherAuthResponsePendingVerification,
     navigateComponentless,
-    siteSpecific,
     isUnder13,
 } from "../../services";
 import {
@@ -365,14 +364,12 @@ export const handleProviderCallback = async (dispatch: Dispatch<Action>, navigat
         const signupRole = persistence.session.load(KEY.SSO_SIGNUP_ROLE) as UserRole | null;
 
         // On first login (registration), redirect to the signup flow. Leave the after-auth path in persistence for when the flow is completed.
-        // SSO login does not require an age check, so we can jump to student details (sci OR ada 11-12) / role selection (ada, not known to be 11-12)
-        const nextPage = providerResponse.data.firstLogin 
-            ? siteSpecific(
-                "/register/student/details",
-                signupRole === "STUDENT"
-                    ? "/register/student/details"
-                    : "/register/role?method=sso"
-            )
+        // SSO login does not require an age check, so we can jump to student details if we already know the user is a
+        // student (e.g. they came from the 10-12 / 11-12 age check page), and otherwise ask them for their role.
+        const nextPage = providerResponse.data.firstLogin
+            ? signupRole === "STUDENT"
+                ? "/register/student/details"
+                : "/register/role?method=sso"
             : "/";
             
         await navigate(nextPage);

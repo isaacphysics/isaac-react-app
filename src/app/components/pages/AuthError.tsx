@@ -4,11 +4,18 @@ import {TitleAndBreadcrumb} from "../elements/TitleAndBreadcrumb";
 import { Container, Row, Col } from "reactstrap";
 import { type fetchErrorFromParameters } from "../../state";
 import { isPhy, SITE_TITLE_SHORT, siteSpecific } from "../../services";
+import { useNavigate } from "react-router";
+import { Button } from "reactstrap";
+import { LoginFlowLayout } from "./loginFlow/LoginFlowLayout";
 
 type State = { errorMessage?: string, provider?: string, providerErrors: ReturnType<typeof fetchErrorFromParameters>};
 
 export const AuthError = () => {
     const location = useLocation();
+    const state = location.state as State | undefined;
+    if (isPhy && state?.errorMessage?.startsWith('You do not use')) {
+        return <SSOLoginFailed state={state}/>;
+    }
     return <Container role="region" aria-label="Authentication Error">
         <TitleAndBreadcrumb currentPageTitle="Authentication error" breadcrumbTitleOverride="Authentication error" icon={{type: "icon", icon: "icon-error"}}/>
         <Row className="pt-4">
@@ -27,6 +34,27 @@ const ErrorMessage = ({ state }: { state?: State }) => {
     } else {
         return <GenericError state={state}/>;
     }
+};
+
+const SSOLoginFailed = ({ state }: { state: State }) => {
+    const navigate = useNavigate();
+    const provider = state.provider?.toLowerCase() === 'google' ? "Google" : "Microsoft";
+
+    return <LoginFlowLayout
+        heading={`${provider} login failed`}
+        actions={<>
+            <Button color="solid" block onClick={() => navigate("/login")}>Try a different way</Button>
+            <Button color="keyline" block onClick={() => navigate(-1)}>Go back</Button>
+        </>}
+    >
+        <p>We couldn&apos;t find an account tied to the {provider} login you provided.</p>
+        <p>
+            If you have an old account you&apos;re trying to access, it&apos;s most likely that <strong>you used an
+                email/password to log in</strong> in the past. You need to have linked your account to {provider} in order
+            to use it to log in, which you can do once you&apos;ve regained access.
+        </p>
+        <p>For now, we recommend trying to log in a different way.</p>
+    </LoginFlowLayout>;
 };
 
 const GenericError = ({ state }: { state?: State }) => <>

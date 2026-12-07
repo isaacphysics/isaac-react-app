@@ -12,16 +12,22 @@ import {MyQuizzes} from "../../pages/quizzes/MyQuizzes";
 import {Events} from "../../pages/Events";
 import {AssignmentSchedule} from "../../pages/AssignmentSchedule";
 import {TeacherRequest} from "../../pages/TeacherRequest";
-import {RegistrationStart} from "../../pages/RegistrationStart";
 import {EmailAlterHandler} from "../../handlers/EmailAlterHandler";
 import {News} from "../../pages/News";
+import {LogIn} from "../../pages/LogIn";
+import {RegistrationStart} from "../../pages/RegistrationStart";
+import {RegistrationRoleSelect} from "../../pages/RegistrationRoleSelect";
 import {RegistrationAgeCheck} from "../../pages/RegistrationAgeCheck";
 import {RegistrationAgeCheckFailed} from "../../pages/RegistrationAgeCheckFailed";
-import {RegistrationAgeCheckParentalConsent} from "../../pages/RegistrationAgeCheckParentalConsent";
+import {RegistrationAgeCheckSSOOnly} from "../../pages/RegistrationAgeCheckSSOOnly";
 import {RegistrationSetDetails} from "../../pages/RegistrationSetDetails";
 import {RegistrationTeacherConnect} from "../../pages/RegistrationTeacherConnect";
-import {RegistrationSuccess} from "../../pages/RegistrationSuccess";
-import {RegistrationSetPreferences} from "../../pages/RegistrationSetPreferences";
+import {
+    RegistrationTeacherInfo,
+    RegistrationTeacherSubmitted,
+    RegistrationTeacherVerify,
+    RegistrationTutorInfo
+} from "../../pages/loginFlow/RegistrationAccountRequests";
 import {ViewQuizzes} from "../../pages/quizzes/ViewQuizzes";
 import {SubjectLandingPage} from "../../pages/SubjectLandingPage";
 import {QuestionFinder} from "../../pages/QuestionFinder";
@@ -73,16 +79,26 @@ const old_books : Record<string, React.ComponentType<any>> = {
 
 let key = 0;
 export const RoutesPhy = [
-    // Registration
+    // Log in and registration
+    <Route key={key++} path="/login/email" element={<LogIn />} />,
     <Route key={key++} path="/register" element={<RegistrationStart />} />,
+    <Route key={key++} path="/register/role" element={<RegistrationRoleSelect />} />,
     <Route key={key++} path="/verifyemail" element={<EmailAlterHandler />}/>,
     <Route key={key++} path="/register/student/age" element={<RegistrationAgeCheck />} />,
-    <Route key={key++} path="/register/student/additional_info" element={<RegistrationAgeCheckParentalConsent />} />,
+    <Route key={key++} path="/register/student/SSO_only" element={<RegistrationAgeCheckSSOOnly />} />,
     <Route key={key++} path="/register/student/age_denied" element={<RegistrationAgeCheckFailed />} />,
     <Route key={key++} path="/register/student/details" element={<RegistrationSetDetails userRole="STUDENT" />} />,
+    <Route key={key++} path="/register/tutor/details" element={<RegistrationSetDetails userRole="TUTOR" />} />,
+    <Route key={key++} path="/register/teacher/details" element={<RegistrationSetDetails userRole="TEACHER" />} />,
     <Route key={key++} path="/register/connect" element={<RequireAuth auth={isLoggedIn} element={<RegistrationTeacherConnect />} />} />,
-    <Route key={key++} path="/register/preferences" element={<RequireAuth auth={isLoggedIn} element={<RegistrationSetPreferences />} />} />,
-    <Route key={key++} path="/register/success" element={<RequireAuth auth={isLoggedIn} element={<RegistrationSuccess />} />} />,
+    <Route key={key++} path="/register/tutor/info" element={<RequireAuth auth={isLoggedIn} element={<RegistrationTutorInfo />} />} />,
+    <Route key={key++} path="/register/teacher/info" element={<RequireAuth auth={isLoggedIn} element={<RegistrationTeacherInfo />} />} />,
+    <Route key={key++} path="/register/teacher/verify" element={<RequireAuth auth={isLoggedIn} element={<RegistrationTeacherVerify />} />} />,
+    <Route key={key++} path="/register/teacher/submitted" element={<RequireAuth auth={isLoggedIn} element={<RegistrationTeacherSubmitted />} />} />,
+    // Pages of the previous registration flow
+    <Route key={key++} path="/register/student/additional_info" element={<Navigate to="/register/student/age" replace />} />,
+    <Route key={key++} path="/register/preferences" element={<Navigate to="/register/connect" replace />} />,
+    <Route key={key++} path="/register/success" element={<Navigate to="/register/connect" replace />} />,
 
     // Assignments
     <Route key={key++} path="/assignment_schedule" element={<RequireAuth auth={isTutorOrAbove} element={(authUser) => <AssignmentSchedule user={authUser} />} />} />,

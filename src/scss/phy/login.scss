@@ -3,3 +3,156 @@
 .login-flow-bg {
     background: url('/assets/phy/decor/science-bg.png') no-repeat center center;
 }
+
+// Two-panel card used by the log in and sign up flow (see pages/loginFlow)
+.login-flow-container {
+    padding-top: 2rem;
+    padding-bottom: 3rem;
+    max-width: 980px;
+    margin: 0 auto;
+}
+
+.login-flow-card {
+    display: flex;
+    min-height: 554px;
+    border-radius: 24px;
+    overflow: hidden;
+    background: $color-neutral-white;
+    box-shadow: 2px 4px 8px rgba(0, 0, 0, 0.25);
+}
+
+.login-flow-illustration {
+    display: none;
+    flex: 0 0 40%;
+    background-size: cover;
+    background-position: center;
+
+    @include media-breakpoint-up(md) {
+        display: block;
+    }
+}
+
+.login-flow-content {
+    display: flex;
+    flex-direction: column;
+    flex: 1 1 auto;
+    min-width: 0;
+    padding: 2rem 1.5rem 1.5rem;
+
+    > form, .login-flow-body > form {
+        display: flex;
+        flex-direction: column;
+        flex-grow: 1;
+    }
+}
+
+.login-flow-heading {
+    font-size: 2rem;
+    margin-bottom: 1.25rem;
+
+    &:focus {
+        outline: none;
+    }
+}
+
+.login-flow-body {
+    display: flex;
+    flex-direction: column;
+    flex-grow: 1;
+}
+
+.login-flow-subheading {
+    font-size: 1rem;
+    font-weight: 600;
+    margin-bottom: 1rem;
+}
+
+.login-flow-actions {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+    margin-top: auto;
+    padding-top: 1.5rem;
+}
+
+.login-flow-help-link {
+    font-size: 0.875rem;
+    font-weight: 600;
+    color: $color-neutral-900;
+}
+
+.login-flow-welcome-options {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+    margin-top: auto;
+    margin-bottom: auto;
+}
+
+.login-flow-divider {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    color: $color-neutral-600;
+    font-size: 0.875rem;
+
+    &::before, &::after {
+        content: "";
+        flex: 1;
+        border-top: 1px solid $color-neutral-200;
+    }
+}
+
+.login-flow-role-options {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 0.5rem;
+
+    @include media-breakpoint-down(sm) {
+        grid-template-columns: 1fr;
+    }
+}
+
+.login-flow-role-option {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 0.75rem;
+    min-height: 172px;
+    padding: 1rem 0.5rem;
+    border: 1px solid $color-neutral-300;
+    border-radius: 8px;
+    cursor: pointer;
+    color: $color-neutral-600;
+
+    .login-flow-role-image {
+        max-width: 100%;
+        max-height: 140px;
+        opacity: 0.6;
+    }
+
+    .login-flow-role-label {
+        font-weight: 600;
+        font-size: 1rem;
+        text-align: center;
+    }
+
+    &:hover .login-flow-role-image {
+        opacity: 0.85;
+    }
+
+    &.selected {
+        border: 2px solid $color-brand-400;
+        color: $color-neutral-900;
+
+        .login-flow-role-image {
+            opacity: 1;
+        }
+    }
+
+    &:has(input:focus-visible) {
+        outline: 2px solid $color-brand-500;
+        outline-offset: 2px;
+    }
+}

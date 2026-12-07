@@ -91,6 +91,8 @@ export const userApi = isaacApi.injectEndpoints({
             newUserPreferences: UserPreferencesDTO,
             newUserContexts: UserContext[] | undefined,
             passwordCurrent: string | null,
+            /** Whether to navigate to the next default registration page on success. Defaults to true. */
+            redirect?: boolean,
         }>(
             {
                 query: ({
@@ -110,10 +112,14 @@ export const userApi = isaacApi.injectEndpoints({
                 }),
                 async onQueryStarted( args , {queryFulfilled, dispatch} ) {
                     try {
-                        const { newUser } = args;
+                        const { newUser, redirect = true } = args;
 
                         await queryFulfilled;
                         await dispatch(requestCurrentUser());
+
+                        if (!redirect) {
+                            return;
+                        }
 
                         if (isTeacherOrAbove(newUser)) {
                             // Redirect to email verification page

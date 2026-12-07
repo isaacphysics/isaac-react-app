@@ -10,11 +10,14 @@ import { MetaDescription } from "../elements/MetaDescription";
 import { MicrosoftSignInButton } from "../elements/MicrosoftSignInButton";
 import { RaspberryPiSignInButton } from "../elements/RaspberryPiSignInButton";
 import { Loading } from "../handlers/IsaacSpinner";
-import { TFAInput, EmailPasswordInputs, PasswordResetButton, SsoHelpLink } from "../elements/LogInInputs";
+import { TFAInput, EmailPasswordInputs, PasswordResetButton, SSOHelpLink } from "../elements/LogInInputs";
 import { useLoginLogic } from "../../services/login";
+import { useNavigate } from "react-router";
+import { LoginFlowLayout } from "./loginFlow/LoginFlowLayout";
 
 export const LogIn = () => {
 
+    const navigate = useNavigate();
     const user = useAppSelector(selectors.user.orNull);
 
     const {loginFunctions, setStateFunctions, loginValues} = useLoginLogic();
@@ -47,6 +50,55 @@ export const LogIn = () => {
         "Log in to Isaac to learn and track your progress.",
         "Log in to your Ada Computer Science account to access hundreds of computer science topics and questions.");
 
+    const emailPasswordInputs = <EmailPasswordInputs
+        setEmail={setEmail} setPassword={setPassword}
+        validEmail={isValidEmail} logInAttempted={logInAttempted}
+        passwordResetAttempted={passwordResetAttempted} validPassword={isValidPassword}
+        errorMessage={errorMessage} displayLabels={true} />;
+
+    const rememberMeAndPasswordReset = <div className={classNames("mb-4 d-flex justify-content-between flex-wrap-reverse", {"mt-2": isAda})}>
+        <div className='me-4 mt-1'>
+            <StyledCheckbox
+                id="rememberMe"
+                checked={rememberMe}
+                onChange={e => setRememberMe(e.target.checked)}
+                label={<p>Remember me</p>} className='mb-4'
+            />
+        </div>
+        <PasswordResetButton email={email} isValidEmail={isValidEmail}
+            setPasswordResetAttempted={setPasswordResetAttempted}/>
+    </div>;
+
+    const logInButton = <Button
+        id="log-in"
+        tag="input" value="Log in"
+        color="solid"
+        type="submit" className="mb-2" block
+        onClick={attemptLogIn}
+        disabled={!!user?.requesting}
+    />;
+
+    if (isPhy) {
+        return <LoginFlowLayout heading="Log in with email" documentTitle="Login" headingRef={headingRef}>
+            <MetaDescription description={metaDescription} />
+            <Form id="login-page" name="login" onSubmit={validateAndLogIn} noValidate>
+                {totpChallengePending ?
+                    <TFAInput ref={subHeadingRef} rememberMe={rememberMe} />
+                    :
+                    <>
+                        {emailPasswordInputs}
+                        <div role="alert" className="text-danger text-end mb-0 h4">
+                            {errorMessage}
+                        </div>
+                        {rememberMeAndPasswordReset}
+                        {logInButton}
+                        <Button color="keyline" block onClick={() => navigate("/login")}>Try a different way</Button>
+                    </>
+                }
+            </Form>
+        </LoginFlowLayout>;
+    }
+
     return <Container id="login-page" className="my-4 mb-7">
         <MetaDescription description={metaDescription} />
         <Row>
@@ -61,38 +113,16 @@ export const LogIn = () => {
                                 <TFAInput ref={subHeadingRef} rememberMe={rememberMe} />
                                 :
                                 <>
-                                    <EmailPasswordInputs
-                                        setEmail={setEmail} setPassword={setPassword}
-                                        validEmail={isValidEmail} logInAttempted={logInAttempted}
-                                        passwordResetAttempted={passwordResetAttempted} validPassword={isValidPassword}
-                                        errorMessage={errorMessage} displayLabels={true} />
+                                    {emailPasswordInputs}
                                     <div role="alert" className="text-danger text-end mb-0 h4">
                                         {errorMessage}
                                     </div>
                                             
-                                    <div className={classNames("mb-4 d-flex justify-content-between flex-wrap-reverse", {"mt-2": isAda})}>
-                                        <div className='me-4 mt-1'>
-                                            <StyledCheckbox
-                                                id="rememberMe"
-                                                checked={rememberMe}
-                                                onChange={e => setRememberMe(e.target.checked)}
-                                                label={<p>Remember me</p>} className='mb-4'
-                                            />
-                                        </div>
-                                        <PasswordResetButton email={email} isValidEmail={isValidEmail}
-                                            setPasswordResetAttempted={setPasswordResetAttempted}/>
-                                    </div>
+                                    {rememberMeAndPasswordReset}
 
                                     <Row className="mb-4">
                                         <Col sm={6}>
-                                            <Button
-                                                id="log-in"
-                                                tag="input" value="Log in"
-                                                color="solid"
-                                                type="submit" className="mb-2" block
-                                                onClick={attemptLogIn}
-                                                disabled={!!user?.requesting}
-                                            />
+                                            {logInButton}
                                         </Col>
                                         <Col sm={6}>
                                             <Button id="sign-up" color="keyline" className="mb-2" onClick={signUp} block>
@@ -107,7 +137,7 @@ export const LogIn = () => {
                                         {isAda && <RaspberryPiSignInButton/>}
                                         <GoogleSignInButton/>
                                         <MicrosoftSignInButton/>
-                                        {isPhy && <SsoHelpLink />}
+                                        {isPhy && <SSOHelpLink />}
                                     </div>
                                 </>
                             }

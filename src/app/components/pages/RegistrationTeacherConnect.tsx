@@ -13,8 +13,9 @@ import {
     Row
 } from "reactstrap";
 import {TitleAndBreadcrumb} from "../elements/TitleAndBreadcrumb";
-import {extractTeacherName, isAda, KEY, persistence, SITE_TITLE, siteSpecific} from "../../services";
+import {extractTeacherName, isAda, isPhy, KEY, persistence, SITE_TITLE} from "../../services";
 import {
+    continueToAfterAuthPath,
     selectors,
     useAppDispatch,
     useAppSelector,
@@ -23,8 +24,8 @@ import {
 } from "../../state";
 import { authenticateWithTokenAfterPrompt } from "../elements/panels/TeacherConnections";
 import { useNavigate } from "react-router";
-import { SignupSidebar } from "../elements/sidebar/SignupSidebar";
 import { PageContainer } from "../elements/layout/PageContainer";
+import { LoginFlowLayout } from "./loginFlow/LoginFlowLayout";
 
 export const RegistrationTeacherConnect = () => {
     const dispatch = useAppDispatch();
@@ -52,6 +53,12 @@ export const RegistrationTeacherConnect = () => {
         void navigate("/register/preferences");
     };
 
+    const finishRegistration = (event: React.MouseEvent) => {
+        event.preventDefault();
+        persistence.session.remove(KEY.FIRST_LOGIN);
+        continueToAfterAuthPath(user);
+    };
+
     useEffect(() => {
         // If the AFTER_AUTH_PATH is a teacher connection URL, we'll deal with it here instead.
         const afterAuthPath = persistence.load(KEY.AFTER_AUTH_PATH);
@@ -62,81 +69,79 @@ export const RegistrationTeacherConnect = () => {
     }, []);
 
 
+    const connectedTeachers = activeAuthorisations && activeAuthorisations.length > 0 &&
+        <ul>
+            {activeAuthorisations.map((auth) => (
+                <li key={auth.id}>{extractTeacherName(auth)} - ({auth.email})</li>
+            ))}
+        </ul>;
+
+    const connectCodeInput = (label: React.ReactNode, buttonColor: string, placeholder?: string) => <FormGroup className="form-group">
+        {label}
+        {isAda && <p className={"input-description"}>Enter the code given by your teacher to join a group</p>}
+        <InputGroup className={"separate-input-group mb-4 d-flex flex-row align-items-center"}>
+            <Input
+                id="connect-code-input"
+                type="text"
+                name="connect-code"
+                placeholder={placeholder}
+                onChange={(e: React.ChangeEvent<HTMLInputElement>) => setAuthenticationToken(e.target.value)}
+                invalid={submissionAttempted && !codeIsValid}
+                aria-describedby="codeValidationMessage"
+                value={authenticationToken}
+            />
+            <div className="input-group-append">
+                <Button disabled={!codeIsValid} onClick={submit} color={buttonColor}>
+                    Connect
+                </Button>
+            </div>
+        </InputGroup>
+        <FormFeedback id="codeValidationMessage">
+            Please enter a valid code.
+        </FormFeedback>
+    </FormGroup>;
+
+    if (isPhy) {
+        return <LoginFlowLayout
+            heading="Account created!"
+            illustration="success"
+            hideHelpLink
+            actions={<Button color="keyline" block onClick={finishRegistration}>Go home</Button>}
+        >
+            <Form onSubmit={submit}>
+                <p>If you&apos;d like to connect to your teachers, you can do so below. You can also do this from your account at any time.</p>
+                {connectCodeInput(<Label className="visually-hidden" htmlFor="connect-code-input">Group code</Label>, "solid", "Group code")}
+                <p className="mb-1">Your connected teachers:</p>
+                {connectedTeachers || <p className="small fst-italic text-muted">You are not yet connected to any teachers.</p>}
+            </Form>
+        </LoginFlowLayout>;
+    }
+
     return <PageContainer
         pageTitle={
             <TitleAndBreadcrumb currentPageTitle={`Create an ${SITE_TITLE} account`} className="mb-4" icon={{type: "icon", icon: "icon-account"}}/>
         }
-        sidebar={siteSpecific(
-            <SignupSidebar activeTab={4}/>,
-            undefined
-        )}
     >
         <Card className={"my-7"}>
             <CardBody>
                 <Form onSubmit={submit}>
                     <h2 className="h3">Connect your account to your teacher</h2>
-                    {siteSpecific(
-                        <>
-                            <p>If you&apos;ve been given a group code by your teachers, enter it below. This lets your teachers set you work and see your progress. <a href="/support/student/homework#join_group" target="_blank">Learn more</a>.</p>
-                            <p>You can skip this. You don&apos;t need to join a group to use Isaac, and you can always do this later from the My Account page.</p>
-                        </>,
-                        <>
-                            <p>This lets you see the work your teacher sets, and lets your teacher see your progress. You can join more than one group and you always have control over which groups you are in. <a href="/support/student/general">Learn more</a></p>
-                            <p>You can always skip this now and connect to your teacher later.</p>
-                        </>
-                    )}
+                    <p>This lets you see the work your teacher sets, and lets your teacher see your progress. You can join more than one group and you always have control over which groups you are in. <a href="/support/student/general">Learn more</a></p>
+                    <p>You can always skip this now and connect to your teacher later.</p>
                     <Col xs={12} lg={6}>
-                        <FormGroup className="form-group">
-                            <Label className={"fw-bold"} htmlFor="connect-code-input">{"Teacher connection code"}</Label>
-                            {isAda && <p className={"input-description"}>Enter the code given by your teacher to join a group</p>}
-                            <InputGroup className={"separate-input-group mb-4 d-flex flex-row align-items-center"}>
-                                <Input
-                                    id="connect-code-input"
-                                    type="text"
-                                    name="connect-code"
-                                    onChange={(e: React.ChangeEvent<HTMLInputElement>) => setAuthenticationToken(e.target.value)}
-                                    invalid={submissionAttempted && !codeIsValid}
-                                    aria-describedby="codeValidationMessage"
-                                    value={authenticationToken}
-                                />
-                                <div className="input-group-append">
-                                    <Button disabled={!codeIsValid} onClick={submit} color="keyline">
-                                        Connect
-                                    </Button>
-                                </div>
-                            </InputGroup>
-                            <FormFeedback id="codeValidationMessage">
-                                Please enter a valid code.
-                            </FormFeedback>
-                        </FormGroup>
-                        {activeAuthorisations && activeAuthorisations.length > 0 &&
+                        {connectCodeInput(<Label className={"fw-bold"} htmlFor="connect-code-input">{"Teacher connection code"}</Label>, "keyline")}
+                        {connectedTeachers &&
                             <div className="mb-3">
                                 <div className="h5">Connected teachers:</div>
-                                <ul>
-                                    {activeAuthorisations.map((auth) => (
-                                        <li key={auth.id}>{extractTeacherName(auth)} - ({auth.email})</li>
-                                    ))}
-                                </ul>
+                                {connectedTeachers}
                             </div>
                         }
                     </Col>
-                    {siteSpecific(<div className="section-divider my-4" />, <hr />)}
+                    <hr />
                     <Row className="justify-content-end">
-                        {siteSpecific(
-                            <>
-                                <Col xs={6} md={4} lg={3}>
-                                    <Button className="w-100 my-2 px-2" color="keyline" onClick={continueToNext}>Skip</Button>
-                                </Col>
-                                <Col xs={6} md={4} lg={3}>
-                                    <Button className="w-100 my-2 px-2" color="solid" disabled={!activeAuthorisations?.length} onClick={continueToNext}>Continue</Button>
-                                </Col>
-                            </>, 
-                            <>
-                                <Col xs={6} md={4} lg={3}>
-                                    <Button className="w-100 my-2 px-2" color="solid" onClick={continueToNext}>Continue</Button>
-                                </Col>
-                            </>
-                        )}
+                        <Col xs={6} md={4} lg={3}>
+                            <Button className="w-100 my-2 px-2" color="solid" onClick={continueToNext}>Continue</Button>
+                        </Col>
                     </Row>
                 </Form>
             </CardBody>
