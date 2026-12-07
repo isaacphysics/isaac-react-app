@@ -442,24 +442,6 @@ export function mergeDisplayOptions(source: ContentBaseDTO["display"], update: C
     return srcCopy;
 }
 
-export function notRelevantMessage(userContext: UserViewingContext): string {
-    const message = [];
-    if (userContext.contexts.length === 1) {
-        const userStage = userContext.contexts[0].stage;
-        if (userStage && !STAGE_NULL_OPTIONS.includes(userStage as STAGE)) {
-            message.push(stageLabelMap[userStage]);
-        }
-        const userExamBoard = userContext.contexts[0].examBoard;
-        if (isAda && userExamBoard && !EXAM_BOARD_NULL_OPTIONS.includes(userExamBoard as EXAM_BOARD)) {
-            message.push(examBoardLabelMap[userExamBoard]);
-        }
-    }
-    else {
-        message.push("your account settings");
-    }
-    return `not been marked for ${message.join(" ")}`;
-}
-
 export function audienceStyle(audienceString: string): string {
     const audienceStages = audienceString.split('\n').flatMap(line => line.split(', '));
 
