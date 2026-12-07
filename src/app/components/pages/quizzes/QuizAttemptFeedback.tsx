@@ -86,7 +86,7 @@ export const QuizAttemptFeedback = ({user}: {user: RegisteredUserDTO}) => {
             </QuizContentsComponent>}
             {isDefined(error) && <>
                 <TitleAndBreadcrumb currentPageTitle={t("teaching:tests.feedback.title")} intermediateCrumbs={viewingStudentAttempt ? assignmentProgressCrumbs : myQuizzesCrumbs} icon={{type: "icon", icon: "icon-error"}} />
-                <Alert color="danger">
+                <Alert color="warning" className="mt-4">
                     <div className="alert-heading h4">{t("teaching:tests.feedback.error.heading")}</div>
                     <p>{error}</p>
                 </Alert>
