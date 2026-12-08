@@ -11,6 +11,7 @@ import {
     LearningStage
 } from "../../app/services";
 import {UserContext, Stage, ExamBoard} from "../../IsaacApiTypes";
+import {LoggedInUser} from "../../IsaacAppTypes";
 
 
 describe("User context derivation", () => {
@@ -243,5 +244,12 @@ describe("Audience stage selection", () => {
     it("uses the closest stage to the registered stages when there is no exact match and no page stage", () => {
         const context = [{stage: isPhy ? STAGE.YEAR_9 : STAGE.SCOTLAND_NATIONAL_5}];
         expect(determineAudienceViews(audience, context)).toEqual([{stage: isPhy ? STAGE.GCSE : STAGE.A_LEVEL}]);
+    });
+
+    it("does not use the registered context when the user is a tutor or above", () => {
+        const tutor: LoggedInUser = {loggedIn: true, role: "TUTOR"};
+        const registered = [{stage: STAGE.GCSE}];
+        const page = {stage: [STAGE.A_LEVEL as LearningStage]};
+        expect(determineAudienceViews(audience, registered, page, tutor)).toEqual([{stage: STAGE.A_LEVEL}]);
     });
 });

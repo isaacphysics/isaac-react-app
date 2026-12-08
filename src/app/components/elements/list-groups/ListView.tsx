@@ -40,7 +40,7 @@ export const QuestionListViewItem = (props : QuestionListViewItemProps) => {
     const user = useAppSelector(selectors.user.orNull);
     const registeredContext = user && user.loggedIn && user.registeredContexts || undefined;
     const pageContext = useAppSelector(selectors.pageContext.context);
-    const audienceViews: AudienceView[] = determineAudienceViews(item.audience, registeredContext, !linkedBoardId ? pageContext : undefined);
+    const audienceViews: AudienceView[] = determineAudienceViews(item.audience, registeredContext, !linkedBoardId ? pageContext : undefined, user);
 
     const pageSubject = useAppSelector(selectors.pageContext.subject);
     const itemSubject = getThemeFromContextAndTags(pageSubject, tags.getSubjectTags((item.tags || []) as TAG_ID[]).map(t => t.id));

@@ -11,6 +11,7 @@ import {
     isLoggedIn,
     isPhy,
     isSingleStageContext,
+    isTutorOrAbove,
     LEARNING_STAGE_TO_STAGES,
     roleRequirements,
     siteSpecific,
@@ -295,8 +296,9 @@ function produceAudienceViewingCombinations(audience: AudienceContext): Audience
 //   {stage: "gcse", examBoard: "ocr", difficulty: "practice_1"},
 // ],
 // then filter the list to the page context if given, or the registered user context if given otherwise
-// (if no audiences are left after filtering, instead show the closest applicable audience)
-export function determineAudienceViews(audience?: AudienceContext[], registeredContext?: readonly UserContext[], pageContext?: PageContextState): AudienceView[] {
+// (if no audiences are left after filtering, instead show the closest applicable audience).
+// For tutors and above, their registered context is ignored (so they see all applicable contexts for an assignment) but the page context still applies.
+export function determineAudienceViews(audience?: AudienceContext[], registeredContext?: readonly UserContext[], pageContext?: PageContextState, user?: Immutable<PotentialUser> | null): AudienceView[] {
     if (audience === undefined) {return [];}
 
     // Set all Ada audience contexts to the same difficulty level, if not already
@@ -308,7 +310,7 @@ export function determineAudienceViews(audience?: AudienceContext[], registeredC
     const allViews: AudienceView[] = [];
 
     const pageStages = pageContext?.stage?.flatMap(stage => LEARNING_STAGE_TO_STAGES[stage]) ?? [];
-    const registeredStages = registeredContext?.map(context => context.stage).filter(isDefined) ?? [];
+    const registeredStages = isTutorOrAbove(user) ? [] : registeredContext?.map(context => context.stage).filter(isDefined) ?? [];
 
     // Create a list of all intended viewing context combinations from the audience
     audience.forEach(audienceContext => {
