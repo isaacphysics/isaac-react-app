@@ -1,69 +1,69 @@
 {
   "contact": {
     "faq": {
-      "heading": "",
-      "text": ""
+      "heading": "Cwestiwn Cyffredin?",
+      "text": "Gallwch daro golwg ar ein tudalennau Cwestiynau Cyffredin i weld a oes modd iddyn nhw eich helpu chi: <studentFaqLink>Cwestiynau Cyffredin myfyrwyr</studentFaqLink> | <teacherFaqLink>Cwestiynau cyffredin athrawon</teacherFaqLink>"
     },
     "form": {
-      "errorMessage": "",
-      "heading": "",
-      "maxLengthWarning": "",
-      "messageLabel": "",
-      "subjectLabel": "",
-      "successMessage": ""
+      "errorMessage": "{{errorMessage}} Gallwch chi gysylltu â ni yn <webmasterEmailLink>{{webmasterEmail}}</webmasterEmailLink>",
+      "heading": "Anfonwch neges atom",
+      "maxLengthWarning": "Does dim modd i’ch neges fod yn hirach.",
+      "messageLabel": "Neges",
+      "subjectLabel": "Pwnc y neges",
+      "successMessage": "Diolch am eich neges."
     },
-    "formErrorTitle": "",
+    "formErrorTitle": "Gwall wrth anfon y ffurflen Cysylltu â Ni",
     "preset": {
-      "accountDeletionMessage": "",
-      "accountDeletionSubject": "",
-      "contentProblemPlaceholder": "",
-      "contentProblemSection": "",
-      "contentProblemSubject": "",
-      "pageNotFoundMessage": "",
-      "pageNotFoundSubject": "",
-      "teacherAccountMessage": ""
+      "accountDeletionMessage": "Helo,\n\nA wnewch chi ddileu fy nghyfrif {{siteTitle}}.\n\nDiolch, \n\n",
+      "accountDeletionSubject": "Cais i Ddileu Cyfrif",
+      "contentProblemPlaceholder": "Disgrifiwch y broblem yma.",
+      "contentProblemSection": ", adran \"{{sectionName}}\"",
+      "contentProblemSubject": "Problem cynnwys",
+      "pageNotFoundMessage": "Tudalen: \"{{pageName}}\"\n\n[Ychwanegwch unrhyw fanylion am sut daethoch chi o hyd i’r dudalen goll hon yma.]",
+      "pageNotFoundSubject": "Heb ganfod y dudalen",
+      "teacherAccountMessage": "Helo,\n\nA wnewch chi drosi fy nghyfrif {{siteTitle}} yn gyfrif athro.\n\nFy ysgol yw: \nRwyf wedi newid cyfeiriad e-bost fy nghyfrif i fy e-bost ysgol: [Ydw/Nac ydw]\nDyma ddolen at wefan fy ysgol gyda rhestr o’r staff sy’n dangos fy enw a’m e-bost (neu rif ffôn i gysylltu â’r ysgol): \n\nDiolch, \n\n"
     },
     "problems": {
-      "heading": "",
-      "text": ""
+      "heading": "Problemau gyda’r safle?",
+      "text": "Mae arnom eisiau gwella bob tro felly os oes unrhyw broblemau rhowch wybod i <webmasterEmailLink>{{webmasterEmail}}</webmasterEmailLink>"
     },
     "social": {
-      "text": ""
+      "text": "Dilynwch ni ar:"
     }
   },
   "contextPicker": {
-    "resetButton": ""
+    "resetButton": "Ailosod y cyd-destun gweld"
   },
   "homepage": {
     "video": {
-      "altText": "",
-      "copyLink": "",
-      "linkCopied": "",
-      "thumbnailAlt": "",
-      "title": ""
+      "altText": "Fideo i gyflwyno Ffiseg Isaac",
+      "copyLink": "Copïo'r Ddolen",
+      "linkCopied": "Wedi Copïo!",
+      "thumbnailAlt": "Grŵp o fyfyrwyr yn datrys problemau mewn digwyddiad Isaac wyneb yn wyneb.",
+      "title": "Pam defnyddio Ffiseg Isaac?"
     }
   },
   "news": {
-    "displayErrorTitle": "",
-    "emptyState": "",
-    "errorTitle": ""
+    "displayErrorTitle": "Does dim modd dangos y newyddion",
+    "emptyState": "Does dim newyddion i’w dangos...",
+    "errorTitle": "Gwall wrth nôl straeon newyddion"
   },
   "profiles": {
     "featured": {
-      "emailLinkLabel": ""
+      "emailLinkLabel": "E-bost {{name}}"
     }
   },
   "quantumMechanicsPrimer": {
-    "title": ""
+    "title": "Elfennau Mecaneg Cwantwm"
   },
   "revision": {
     "alert": {
-      "correctAnswerTimespan": "",
-      "lastMonth": "",
-      "lastTwelveMonths": "",
-      "lastWeek": "",
-      "modeNotice": "",
-      "overOneYear": ""
+      "correctAnswerTimespan": "Fe wnaethoch ateb y cwestiwn hwn yn gywir {{timespan}}.",
+      "lastMonth": "yn y mis diwethaf",
+      "lastTwelveMonths": "yn y 12 mis diwethaf",
+      "lastWeek": "yn yr wythnos diwethaf",
+      "modeNotice": "Ar hyn o bryd rydych chi yn y <revisionModeLink>modd golygu</revisionModeLink> sy’n cuddio eich cynigion blaenorol.",
+      "overOneYear": "dros flwyddyn yn ôl"
     }
   }
 }
