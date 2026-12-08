@@ -79,8 +79,11 @@ export function useUserViewingContext(): UserViewingContext {
     let stageOverrideSource: CONTEXT_SOURCE | undefined;
     if (isConceptPage && pageContext) {
         if (isFullyDefinedContext(pageContext) && isSingleStageContext(pageContext)) {
-            stageOverride = LEARNING_STAGE_TO_STAGES[pageContext.stage[0]][0];
-            stageOverrideSource = pageContext.explanation?.stage;
+            // The stage should not be overridden if it has been selected via the context picker
+            if (!(pageContext.explanation?.stage === CONTEXT_SOURCE.REGISTERED && isDefined(transientUserContext?.stage))) {
+                stageOverride = LEARNING_STAGE_TO_STAGES[pageContext.stage[0]][0];
+                stageOverrideSource = pageContext.explanation?.stage;
+            }
         }
     }
 
@@ -101,7 +104,7 @@ export const calculateNewUserContext = (transientUserContext: UserContext, regis
     let isFixedContext: boolean = false;
     const explanation: UserViewingContext["explanation"] = {stage: CONTEXT_SOURCE.DEFAULT, examBoard: siteSpecific(CONTEXT_SOURCE.NOT_IMPLEMENTED, CONTEXT_SOURCE.DEFAULT)};
 
-    if (isDefined(stageOverride) && !(stageOverrideSource === CONTEXT_SOURCE.REGISTERED && isDefined(transientUserContext?.stage))) {
+    if (isDefined(stageOverride)) {
         isFixedContext = stageOverrideSource === CONTEXT_SOURCE.PAGE_CONTEXT;
         explanation.stage = stageOverrideSource ?? CONTEXT_SOURCE.NOT_IMPLEMENTED;
         contexts.push({stage: stageOverride, examBoard});
