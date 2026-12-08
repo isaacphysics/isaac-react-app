@@ -13,6 +13,7 @@ import {
     isSingleStageContext,
     isTutorOrAbove,
     LEARNING_STAGE_TO_STAGES,
+    LearningStage,
     roleRequirements,
     siteSpecific,
     STAGE,
@@ -81,7 +82,7 @@ export function useUserViewingContext(): UserViewingContext {
         if (isFullyDefinedContext(pageContext) && isSingleStageContext(pageContext)) {
             // The stage should not be overridden if it has been selected via the context picker
             if (!(pageContext.explanation?.stage === CONTEXT_SOURCE.REGISTERED && isDefined(transientUserContext?.stage))) {
-                stageOverride = LEARNING_STAGE_TO_STAGES[pageContext.stage[0]][0];
+                stageOverride = getStageFromLearningStage(pageContext.stage[0], registeredContexts);
                 stageOverrideSource = pageContext.explanation?.stage;
             }
         }
@@ -94,6 +95,12 @@ export function useUserViewingContext(): UserViewingContext {
         return calculateNewUserContext(transientUserContext || {}, registeredContexts, gameboardAndPathInfo, stageOverride, stageOverrideSource);
     }, [transientUserContext, registeredContexts, id, contents, queryParams.board, questionId, stageOverride, stageOverrideSource]);
 }
+
+// A learning stage may cover several stages (e.g. 11-14 = [Year 7&8, Year 9]). Prefer the first registered stage.
+export const getStageFromLearningStage = (learningStage: LearningStage, registeredContexts?: UserContext[]): STAGE => {
+    const stagesInLearningStage = LEARNING_STAGE_TO_STAGES[learningStage];
+    return registeredContexts?.map(rc => rc.stage as STAGE).find(s => stagesInLearningStage.includes(s)) ?? stagesInLearningStage[0];
+};
 
 export const calculateNewUserContext = (transientUserContext: UserContext, registeredContexts?: UserContext[],
     gameboardAndPathInfo?: GameboardAndPathInfo, stageOverride?: STAGE, stageOverrideSource?: CONTEXT_SOURCE): UserViewingContext => {
