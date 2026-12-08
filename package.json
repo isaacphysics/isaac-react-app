@@ -10,7 +10,7 @@
   "resolutions": {
     "@types/react": "^18.3.31",
     "glob": "^14.0.6",
-    "minimatch": "11.0.9",
+    "minimatch": "11.0.11",
     "sharp": "^0.35.5"
   },
   "dependencies": {
