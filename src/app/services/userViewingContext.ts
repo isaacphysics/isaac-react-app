@@ -77,9 +77,11 @@ export function useUserViewingContext(): UserViewingContext {
     const pageContext = useAppSelector(selectors.pageContext.context);
 
     let stageOverride: STAGE | undefined;
+    let stageOverrideSource: CONTEXT_SOURCE | undefined;
     if (isConceptPage && pageContext) {
         if (isFullyDefinedContext(pageContext) && isSingleStageContext(pageContext)) {
             stageOverride = LEARNING_STAGE_TO_STAGES[pageContext.stage[0]][0];
+            stageOverrideSource = pageContext.explanation?.stage;
         }
     }
 
@@ -95,7 +97,7 @@ export function useUserViewingContext(): UserViewingContext {
 }
 
 export const calculateNewUserContext = (transientUserContext: UserContext, registeredContexts?: UserContext[],
-    gameboardAndPathInfo?: GameboardAndPathInfo, stageOverride?: STAGE): UserViewingContext => {
+    gameboardAndPathInfo?: GameboardAndPathInfo, stageOverride?: STAGE, stageOverrideSource?: CONTEXT_SOURCE): UserViewingContext => {
     
     const contexts: UserContext[] = [];
     let stage: STAGE = STAGE.ALL;
@@ -103,9 +105,9 @@ export const calculateNewUserContext = (transientUserContext: UserContext, regis
     let isFixedContext: boolean = false;
     const explanation: UserViewingContext["explanation"] = {stage: CONTEXT_SOURCE.DEFAULT, examBoard: siteSpecific(CONTEXT_SOURCE.NOT_IMPLEMENTED, CONTEXT_SOURCE.DEFAULT)};
 
-    if (stageOverride) {
-        isFixedContext = true;
-        explanation.stage = CONTEXT_SOURCE.PAGE_CONTEXT;
+    if (isDefined(stageOverride) && !(stageOverrideSource === CONTEXT_SOURCE.REGISTERED && isDefined(transientUserContext?.stage))) {
+        isFixedContext = explanation.stage === CONTEXT_SOURCE.PAGE_CONTEXT;
+        explanation.stage = stageOverrideSource ?? CONTEXT_SOURCE.NOT_IMPLEMENTED;
         contexts.push({stage: stageOverride, examBoard});
     } else if (gameboardAndPathInfo?.questionIdFromPath && gameboardAndPathInfo?.boardIdFromQueryParams
         && gameboardAndPathInfo.boardIdFromDTO === gameboardAndPathInfo.boardIdFromQueryParams) {
@@ -376,8 +378,12 @@ export function isRelevantToPageContext(intendedAudience: ContentBaseDTO['audien
 }
 
 export function isRelevantPageContextOrIntendedAudience(intendedAudience: ContentBaseDTO['audience'], userViewingContext: UserViewingContext, user: Immutable<PotentialUser> | null, pageContext: PageContextState) {
+    // if the page context's stage was inferred from the registered context, and the viewing context has since been overridden, the viewing context takes priority.
+    const isPageContextStageOverridden = pageContext?.explanation?.stage === CONTEXT_SOURCE.REGISTERED
+        && userViewingContext.explanation.stage !== CONTEXT_SOURCE.REGISTERED;
+
     // if we are in a subject-stage-specific route, this is only relevant if there is some overlap between that route and the content object; we ignore the user entirely.
-    if (isFullyDefinedContext(pageContext) && isSingleStageContext(pageContext)) {
+    if (isFullyDefinedContext(pageContext) && isSingleStageContext(pageContext) && !isPageContextStageOverridden) {
         return isRelevantToPageContext(intendedAudience, pageContext);
     }
 

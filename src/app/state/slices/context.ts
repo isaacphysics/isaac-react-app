@@ -15,12 +15,14 @@ export const pageContextSlice = createSlice({
             // stage and subject can be undefined, so should not ??-inherit from the previous context
             stage: action.payload?.stage,
             subject: action.payload?.subject,
+            explanation: action.payload?.explanation,
             previousContext: action.payload?.previousContext ?? state?.previousContext,
         }),
         resetPageContext: (state) => ({
             ...state,
             stage: undefined,
             subject: undefined,
+            explanation: undefined,
         }),
     },
 });

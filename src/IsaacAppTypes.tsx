@@ -36,6 +36,7 @@ import {
     TAG_LEVEL
 } from "./app/services";
 import {Immutable} from "immer";
+import type {CONTEXT_SOURCE} from "./app/services/userViewingContext";
 import {UniqueIdentifier} from "@dnd-kit/core";
 
 export type Action =
@@ -809,7 +810,8 @@ export type QuestionCorrectness = "CORRECT" | "INCORRECT" | "NOT_ANSWERED" | "NO
 export type PageContextState = {
     stage?: LearningStage[];
     subject?: Subject;
-    previousContext?: Omit<PageContextState, "previousContext">;
+    explanation?: { stage?: CONTEXT_SOURCE, subject?: CONTEXT_SOURCE };
+    previousContext?: Omit<PageContextState, "previousContext" | "explanation">;
 } | null | undefined;
 
 export type PodLayout = "flush" | undefined;

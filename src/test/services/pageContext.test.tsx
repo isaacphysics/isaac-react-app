@@ -1,4 +1,4 @@
-import { STAGE, SUBJECTS, determinePageContextFromPreviousPageContext, isPhy } from "../../app/services";
+import { CONTEXT_SOURCE, STAGE, SUBJECTS, determinePageContextFromPreviousPageContext, isPhy } from "../../app/services";
 import { UserContext, ContentBaseDTO } from "../../IsaacApiTypes";
 import { PageContextState } from "../../IsaacAppTypes";
 import { mockConceptPage } from "../../mocks/data";
@@ -15,6 +15,7 @@ describe("Page context stage derivation", () => {
 
         // Assert
         expect(result?.stage).toEqual([STAGE.GCSE]);
+        expect(result?.explanation?.stage).toEqual(CONTEXT_SOURCE.PAGE_CONTEXT);
     });
 
     it("selects unique stage overlap between page audience and registered contexts", () => {
@@ -28,6 +29,7 @@ describe("Page context stage derivation", () => {
 
         // Assert
         expect(result?.stage).toEqual([STAGE.A_LEVEL]);
+        expect(result?.explanation?.stage).toEqual(CONTEXT_SOURCE.REGISTERED);
     });
     
     it("selects doc stage if there is only one", () => {
@@ -41,6 +43,7 @@ describe("Page context stage derivation", () => {
 
         // Assert
         expect(result?.stage).toEqual([STAGE.A_LEVEL]);
+        expect(result?.explanation?.stage).toEqual(CONTEXT_SOURCE.PAGE_CONTEXT);
     });
 
     it("doesn't infer a stage for anonymous users with no previous context", () => {
@@ -95,6 +98,7 @@ if (isPhy) {
 
             // Assert
             expect(result?.subject).toEqual(SUBJECTS.CHEMISTRY);
+            expect(result?.explanation?.subject).toEqual(CONTEXT_SOURCE.PAGE_CONTEXT);
         });
 
         it("selects highest priority subject from doc tags if subject has changed", () => {
@@ -107,6 +111,7 @@ if (isPhy) {
 
             // Assert
             expect(result?.subject).toEqual(SUBJECTS.PHYSICS);
+            expect(result?.explanation?.subject).toEqual(CONTEXT_SOURCE.PAGE_CONTEXT);
         });
 
         it("doesn't infer a subject if doc has no subject tags", () => {
@@ -119,6 +124,7 @@ if (isPhy) {
 
             // Assert
             expect(result?.subject).toBeUndefined();
+            expect(result?.explanation?.subject).toBeUndefined();
         });
     });
 }
