@@ -102,7 +102,7 @@ export const calculateNewUserContext = (transientUserContext: UserContext, regis
     const explanation: UserViewingContext["explanation"] = {stage: CONTEXT_SOURCE.DEFAULT, examBoard: siteSpecific(CONTEXT_SOURCE.NOT_IMPLEMENTED, CONTEXT_SOURCE.DEFAULT)};
 
     if (isDefined(stageOverride) && !(stageOverrideSource === CONTEXT_SOURCE.REGISTERED && isDefined(transientUserContext?.stage))) {
-        isFixedContext = explanation.stage === CONTEXT_SOURCE.PAGE_CONTEXT;
+        isFixedContext = stageOverrideSource === CONTEXT_SOURCE.PAGE_CONTEXT;
         explanation.stage = stageOverrideSource ?? CONTEXT_SOURCE.NOT_IMPLEMENTED;
         contexts.push({stage: stageOverride, examBoard});
     } else if (gameboardAndPathInfo?.questionIdFromPath && gameboardAndPathInfo?.boardIdFromQueryParams
