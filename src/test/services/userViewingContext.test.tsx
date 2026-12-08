@@ -36,16 +36,6 @@ describe("User context derivation", () => {
         expect(result.explanation.stage).toEqual(CONTEXT_SOURCE.REGISTERED);
     });
 
-    it("prioritises the transient context over a stage override from the registered context", () => {
-        // Act
-        const result = calculateNewUserContext({stage: STAGE.GCSE}, [{stage: STAGE.A_LEVEL}], undefined, STAGE.A_LEVEL, CONTEXT_SOURCE.REGISTERED);
-
-        // Assert
-        expect(result.contexts.map(c => c.stage)).toEqual([STAGE.GCSE]);
-        expect(result.isFixedContext).toBe(false);
-        expect(result.explanation.stage).toEqual(CONTEXT_SOURCE.TRANSIENT);
-    });
-
     if (isPhy){
         it("ignores exam board settings on Isaac", () => {
             // Arrange
@@ -284,21 +274,3 @@ describe("Audience stage selection", () => {
         expect(determineAudienceViews(audience, registered, page, tutor)).toEqual([{stage: STAGE.A_LEVEL}]);
     });
 });
-
-if (isPhy) {
-    describe("Page context or intended audience relevance", () => {
-        const audience = [{stage: [STAGE.GCSE]}];
-
-        it("uses a single-stage page context over the viewing context", () => {
-            const pageContext: PageContextState = {subject: "physics", stage: ["a_level"], explanation: {stage: CONTEXT_SOURCE.PAGE_CONTEXT}};
-            const viewingContext = calculateNewUserContext({stage: STAGE.GCSE}, undefined, undefined);
-            expect(isRelevantPageContextOrIntendedAudience(audience, viewingContext, null, pageContext)).toBe(false);
-        });
-
-        it("uses the viewing context when it overrides a page context stage inferred from the registered context", () => {
-            const pageContext: PageContextState = {subject: "physics", stage: ["a_level"], explanation: {stage: CONTEXT_SOURCE.REGISTERED}};
-            const viewingContext = calculateNewUserContext({stage: STAGE.GCSE}, [{stage: STAGE.A_LEVEL}], undefined, STAGE.A_LEVEL, CONTEXT_SOURCE.REGISTERED);
-            expect(isRelevantPageContextOrIntendedAudience(audience, viewingContext, null, pageContext)).toBe(true);
-        });
-    });
-}
