@@ -38,14 +38,14 @@ interface RelatedContentProps {
 
 export function RelatedContent({content, parentPage}: RelatedContentProps) {
     const user = useAppSelector(selectors.user.orNull);
-    const userContext = useUserViewingContext();
+    const userViewingContext = useUserViewingContext();
 
     const filteredandSortedContent = content.filter(contentSummary => 
         [DOCUMENT_TYPE.QUESTION, DOCUMENT_TYPE.FAST_TRACK_QUESTION].includes(contentSummary.type as DOCUMENT_TYPE)
     ).sort(sortByStringValue("title"));
 
-    const audienceQuestions = filteredandSortedContent.filter(c => isIntendedAudience(c.audience, userContext, user));
-    const remainingQuestions: ContentSummaryDTO[] = filteredandSortedContent.filter(c => !isIntendedAudience(c.audience, userContext, user));
+    const audienceQuestions = filteredandSortedContent.filter(c => isIntendedAudience(c.audience, userViewingContext, user));
+    const remainingQuestions: ContentSummaryDTO[] = filteredandSortedContent.filter(c => !isIntendedAudience(c.audience, userViewingContext, user));
 
     if (audienceQuestions.length + remainingQuestions.length == 0) return null;
 
