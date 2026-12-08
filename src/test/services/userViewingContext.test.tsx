@@ -8,11 +8,10 @@ import {
     isPhy,
     STAGE,
     hasDefaultPreferences,
-    isRelevantPageContextOrIntendedAudience,
     LearningStage
 } from "../../app/services";
 import {UserContext, Stage, ExamBoard} from "../../IsaacApiTypes";
-import {LoggedInUser, PageContextState} from "../../IsaacAppTypes";
+import {LoggedInUser} from "../../IsaacAppTypes";
 
 
 describe("User context derivation", () => {
