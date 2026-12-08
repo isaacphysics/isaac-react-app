@@ -37,7 +37,7 @@ import {
     useAppSelector
 } from "../state";
 import {GameboardContext, PageContextState, PotentialUser, AudienceView} from "../../IsaacAppTypes";
-import {useContext, useEffect, useState} from "react";
+import {useContext, useMemo} from "react";
 import {Immutable} from "immer";
 
 export interface GameboardAndPathInfo {
@@ -64,7 +64,6 @@ export interface UserViewingContext {
 
 export function useUserViewingContext(): UserViewingContext {
     const queryParams = useQueryParams(true);
-    const [contextProps, setContextProps] = useState<UserViewingContext>({ contexts: [{stage: STAGE.ALL, examBoard: EXAM_BOARD_DEFAULT_OPTION}], isFixedContext: false, explanation: { stage: CONTEXT_SOURCE.DEFAULT, examBoard: CONTEXT_SOURCE.DEFAULT } });
 
     const user = useAppSelector((state: AppState) => state && state.user);
     const {questionId} = useParams<{ questionId: string }>();
@@ -87,13 +86,10 @@ export function useUserViewingContext(): UserViewingContext {
 
     const { id, contents } = useContext(GameboardContext) || {};
 
-    useEffect(() => {
+    return useMemo(() => {
         const gameboardAndPathInfo = { boardIdFromDTO: id, contentsFromDTO: contents, boardIdFromQueryParams: queryParams.board, questionIdFromPath: questionId };
-        const newContextProps = calculateNewUserContext(transientUserContext || {}, registeredContexts, gameboardAndPathInfo, stageOverride);
-        setContextProps(newContextProps);
-    }, [transientUserContext, registeredContexts, id, contents, queryParams.board, questionId, stageOverride]);
-
-    return contextProps;
+        return calculateNewUserContext(transientUserContext || {}, registeredContexts, gameboardAndPathInfo, stageOverride, stageOverrideSource);
+    }, [transientUserContext, registeredContexts, id, contents, queryParams.board, questionId, stageOverride, stageOverrideSource]);
 }
 
 export const calculateNewUserContext = (transientUserContext: UserContext, registeredContexts?: UserContext[],
