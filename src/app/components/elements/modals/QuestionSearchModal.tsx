@@ -12,7 +12,6 @@ import {GroupBase, MultiValue} from "react-select";
 import {
     tags,
     DIFFICULTY_ICON_ITEM_OPTIONS,
-    EXAM_BOARD_NULL_OPTIONS,
     getFilteredExamBoardOptions,
     getFilteredStageOptions,
     groupTagSelectionsByParent,
@@ -27,10 +26,9 @@ import {
     SortOrder,
     sortQuestions,
     STAGE,
-    useUserViewingContext,
     ISAAC_BOOKS,
     TAG_LEVEL,
-    EXAM_BOARD, QUESTIONS_PER_GAMEBOARD,
+    QUESTIONS_PER_GAMEBOARD,
     simpleDifficultyLabelMap,
     stageLabelMap,
     TAG_ID,
@@ -77,7 +75,6 @@ interface QuestionSearchModalProps {
 export const QuestionSearchModal = (
     {currentQuestions, undoStack, redoStack, eventLog}: QuestionSearchModalProps) => {
     const dispatch = useAppDispatch();
-    const userViewingContext = useUserViewingContext();
     const sublistDelimiter = " >>> ";
 
     const [searchParams, setSearchParams] = useState<QuestionSearchQuery | typeof skipToken>(skipToken);
