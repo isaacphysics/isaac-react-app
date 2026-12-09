@@ -89,12 +89,6 @@ export const QuestionSearchModal = (
     const [searchStages, setSearchStages] = useState<STAGE[]>([]);
     const [searchDifficulties, setSearchDifficulties] = useState<Difficulty[]>([]);
     const [searchExamBoards, setSearchExamBoards] = useState<ExamBoard[]>([]);
-    useEffect(function populateExamBoardFromUserContext() {
-        const userExamBoard = userViewingContext.contexts[0].examBoard as EXAM_BOARD;
-        if (userViewingContext.contexts.length === 1 && !EXAM_BOARD_NULL_OPTIONS.includes(userExamBoard)) setSearchExamBoards([userExamBoard]);
-    // eslint-disable-next-line @eslint-react/exhaustive-deps
-    }, [userViewingContext.contexts[0].examBoard]);
-
     const [searchBook, setSearchBook] = useState<string[]>([]);
     const isBookSearch = searchBook.length > 0;
 
