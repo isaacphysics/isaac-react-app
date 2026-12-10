@@ -1,7 +1,7 @@
 import React, { useMemo, useRef, useState } from 'react';
 import { selectors, useAppDispatch, useAppSelector, useLazyGetTokenOwnerQuery } from '../../state';
 import { DashboardStreakGauge } from './views/StreakGauge';
-import { Badge, Button, Card, Col, Input, InputGroup, Row, UncontrolledTooltip } from 'reactstrap';
+import { Button, Card, Col, Input, InputGroup, Row, UncontrolledTooltip } from 'reactstrap';
 import { Link } from 'react-router-dom';
 import { getAllSortedWorkToDo, isAssignment, isDefined, isOverdue, isQuiz, PATHS, useDeviceSize } from '../../services';
 import { AssignmentDTO, IAssignmentLike, QuizAssignmentDTO } from '../../../IsaacApiTypes';
@@ -10,6 +10,7 @@ import { AppGroup, UserSnapshot } from '../../../IsaacAppTypes';
 import { authenticateWithTokenAfterPrompt } from './panels/TeacherConnections';
 import { getFriendlyDaysUntil } from './DateString';
 import { FeatureFlag, useFeatureFlag } from '../../services/featureFlag';
+import { studentMyIsaacLinks, MyIsaacDashboardPanel } from './MyIsaacLinks';
 
 const GroupJoinPanel = () => {
     const user = useAppSelector(selectors.user.orNull);
@@ -161,7 +162,7 @@ const CurrentWorkPanel = ({assignments, quizAssignments, groups}: CurrentWorkPan
         {toDo.length === 0 
             ? <div className="mt-3 mt-lg-0 mt-xl-3 text-center">
                 <span className="mb-2 row d-flex justify-content-center">You have no active assignments.</span>
-                <Link to="/assignments" className="d-inline panel-link">
+                <Link to={PATHS.MY_ASSIGNMENTS} className="d-inline panel-link">
                     View older assignments.
                 </Link>
             </div> 
@@ -174,46 +175,15 @@ const CurrentWorkPanel = ({assignments, quizAssignments, groups}: CurrentWorkPan
                 </div>
                 <Spacer/>
                 <div className="d-flex align-items-center">
-                    <Link to="/assignments" className="d-inline panel-link">
+                    <Link to={PATHS.MY_ASSIGNMENTS} className="d-inline panel-link">
                         See all assignments
                     </Link>
-                    <Link to="/tests" className="d-inline panel-link ms-auto ms-lg-7 ms-xl-auto">
+                    <Link to={PATHS.MY_TESTS} className="d-inline panel-link ms-auto ms-lg-7 ms-xl-auto">
                         See all tests
                     </Link>
                 </div>
             </>}
     </div>;
-};
-
-interface MyIsaacPanelProps {
-    assignmentsCount: number;
-    quizzesCount: number;
-};
-
-const MyIsaacPanel = ({assignmentsCount, quizzesCount}: MyIsaacPanelProps) => {
-    return <div className='w-100 dashboard-panel'>
-        <h2 className="panel-title">More in My Isaac</h2>
-        <div className="d-flex flex-column">
-            <Link to={PATHS.MY_GAMEBOARDS} className="panel-my-isaac-link">
-                My saved decks
-            </Link>
-            <Link to="/assignments" className="panel-my-isaac-link">
-                My assignments
-                {assignmentsCount > 0 && <Badge className="rounded-pill ms-2">{assignmentsCount > 99 ? "99+" : assignmentsCount}</Badge>}
-            </Link>
-            <Link to="/progress" className="panel-my-isaac-link">
-                My progress
-            </Link>
-            <Link to="/tests" className="panel-my-isaac-link">
-                My tests
-                {quizzesCount > 0 && <Badge className="rounded-pill ms-2">{quizzesCount > 99 ? "99+" : quizzesCount}</Badge>}
-            </Link>
-            <div className="section-divider"/>
-            <Link to="/account" className="panel-my-isaac-link">
-                My account
-            </Link>
-        </div>
-    </div>; 
 };
 
 type StudentDashboardProps = CurrentWorkPanelProps & DashboardStreakPanelProps;
@@ -222,6 +192,7 @@ export const StudentDashboard = ({assignments, quizAssignments, streakRecord, gr
     const deviceSize = useDeviceSize();
 
     const {all: _, assignmentsCount, quizzesCount} = getAllSortedWorkToDo(assignments, quizAssignments);
+    const myIsaacLinks = studentMyIsaacLinks({assignments: assignmentsCount, tests: quizzesCount});
 
     return deviceSize === "lg"
         ? <>
@@ -238,7 +209,7 @@ export const StudentDashboard = ({assignments, quizAssignments, streakRecord, gr
                     <GroupJoinPanel />
                 </Col>
                 <Col className="mt-4">
-                    <MyIsaacPanel assignmentsCount={assignmentsCount} quizzesCount={quizzesCount} />
+                    <MyIsaacDashboardPanel links={myIsaacLinks} />
                 </Col>
             </Row>
         </>
@@ -254,7 +225,7 @@ export const StudentDashboard = ({assignments, quizAssignments, streakRecord, gr
                     <GroupJoinPanel />
                 </Col>
                 <Col className="mt-4 col-sm-5 col-xl-3">
-                    <MyIsaacPanel assignmentsCount={assignmentsCount} quizzesCount={quizzesCount} />
+                    <MyIsaacDashboardPanel links={myIsaacLinks} />
                 </Col>
             </Row>
         </>;

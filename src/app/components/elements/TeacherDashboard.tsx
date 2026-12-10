@@ -2,7 +2,7 @@ import React, { ChangeEvent, useState } from 'react';
 import { selectors, useAppSelector } from '../../state';
 import { Button, Card, Col, Row } from 'reactstrap';
 import { Link } from 'react-router-dom';
-import { BookInfo, ISAAC_BOOKS, isOverdue, isTutor, sortUpcomingAssignments, Subject, useDeviceSize } from '../../services';
+import { BookInfo, ISAAC_BOOKS, isOverdue, isTutor, PATHS, sortUpcomingAssignments, Subject, useDeviceSize } from '../../services';
 import { AssignmentDTO, QuizAssignmentDTO } from '../../../IsaacApiTypes';
 import { AssignmentCard } from './StudentDashboard';
 import sortBy from 'lodash/sortBy';
@@ -11,6 +11,7 @@ import { AppGroup } from '../../../IsaacAppTypes';
 import { useStatefulElementRef } from './markup/portals/utils';
 import { ScrollShadows } from './ScrollShadows';
 import { ShowLoading } from '../handlers/ShowLoading';
+import { teacherMyIsaacLinks, MyIsaacDashboardPanel } from './MyIsaacLinks';
 
 interface GroupsPanelProps {
     groups?: AppGroup[];
@@ -79,40 +80,6 @@ const AssignmentsPanel = ({ assignments, quizzes, groups }: AssignmentsPanelProp
     </div>;
 };
 
-const MyIsaacPanel = () => {
-    const user = useAppSelector(selectors.user.orNull);
-    return <div className='dashboard-panel'>
-        <h2 className="panel-title">More in My Isaac</h2>
-        <div className="d-flex flex-column">
-            <div className="col">
-                {isTutor(user) 
-                    ? <Link to="/tutor_features" className='d-block panel-my-isaac-link'>
-                        Tutor features
-                    </Link>
-                    : <Link to="/teacher_features" className='d-block panel-my-isaac-link'>
-                        Teacher features
-                    </Link>}
-                <Link to="/groups" className='d-block panel-my-isaac-link'>
-                    Manage groups
-                </Link>
-                <Link to="/question_deck_builder" className='d-block panel-my-isaac-link'>
-                    Create a question deck
-                </Link>
-                <Link to="/assigned" className='d-block panel-my-isaac-link'>
-                    Set / manage work
-                </Link>
-                <Link to="/assignment_progress" className='d-block panel-my-isaac-link'>
-                    Assignment progress
-                </Link>
-            </div>
-        </div>
-        <div className="section-divider" />
-        <Link to="/account" className="panel-my-isaac-link">
-            My account
-        </Link>
-    </div>;
-};
-
 export const BookCardSmall = ({title, image, path}: BookInfo) => {
     return <Card className="p-2 h-100 border-0 bg-transparent">  
         <Link to={path} className="d-flex flex-column align-items-center dashboard-book book-container">
@@ -159,6 +126,8 @@ type TeacherDashboardProps = GroupsPanelProps & AssignmentsPanelProps;
 
 export const TeacherDashboard = ({ assignments, quizzes, groups }: TeacherDashboardProps) => {
     const deviceSize = useDeviceSize();
+    const user = useAppSelector(selectors.user.orNull);
+    const myIsaacLinks = teacherMyIsaacLinks(isTutor(user));
 
     return deviceSize === "lg"
         ? <>
@@ -170,7 +139,7 @@ export const TeacherDashboard = ({ assignments, quizzes, groups }: TeacherDashbo
                     <AssignmentsPanel assignments={assignments} quizzes={quizzes} groups={groups} />
                 </Col>
                 <Col className="mt-4 col-3">
-                    <MyIsaacPanel />
+                    <MyIsaacDashboardPanel links={myIsaacLinks} />
                 </Col>
             </Row>
             <Row>
@@ -190,7 +159,7 @@ export const TeacherDashboard = ({ assignments, quizzes, groups }: TeacherDashbo
                 <BooksPanel />
             </Col>
             <Col className="mt-4 col-sm-5 col-xl-3">
-                <MyIsaacPanel />
+                <MyIsaacDashboardPanel links={myIsaacLinks} />
             </Col>
         </Row>;
 };
