@@ -3,15 +3,13 @@ import { selectors, useAppDispatch, useAppSelector, useLazyGetTokenOwnerQuery } 
 import { DashboardStreakGauge } from './views/StreakGauge';
 import { Badge, Button, Card, Col, Input, InputGroup, Row, UncontrolledTooltip } from 'reactstrap';
 import { Link } from 'react-router-dom';
-import { getAllSortedWorkToDo, isAssignment, isDefined, isOverdue, isQuiz, isTutorOrAbove, PATHS, useDeviceSize } from '../../services';
+import { getAllSortedWorkToDo, isAssignment, isDefined, isOverdue, isQuiz, PATHS, useDeviceSize } from '../../services';
 import { AssignmentDTO, IAssignmentLike, QuizAssignmentDTO } from '../../../IsaacApiTypes';
 import { Spacer } from './Spacer';
-import classNames from 'classnames';
 import { AppGroup, UserSnapshot } from '../../../IsaacAppTypes';
 import { authenticateWithTokenAfterPrompt } from './panels/TeacherConnections';
 import { getFriendlyDaysUntil } from './DateString';
 import { FeatureFlag, useFeatureFlag } from '../../services/featureFlag';
-import { DashboardHeader } from './DashboardHeader';
 
 const GroupJoinPanel = () => {
     const user = useAppSelector(selectors.user.orNull);
@@ -227,46 +225,42 @@ interface StudentDashboardProps {
 
 export const StudentDashboard = ({assignments, quizAssignments, streakRecord, groups}: StudentDashboardProps) => {
     const deviceSize = useDeviceSize();
-    const user = useAppSelector(selectors.user.orNull);
 
     const {all: _, assignmentsCount, quizzesCount} = getAllSortedWorkToDo(assignments, quizAssignments);
 
-    return <div className={classNames("dashboard w-100", {"dashboard-outer": !isTutorOrAbove(user)})}>
-        {/* When shown inside the teacher dashboard, the header is rendered there instead */}
-        {!isTutorOrAbove(user) && <DashboardHeader />}
-        {deviceSize === "lg"
-            ? <>
-                <Row>
-                    <Col className="mt-4">
-                        <CurrentWorkPanel assignments={assignments} quizAssignments={quizAssignments} groups={groups} />
-                    </Col>
-                </Row>
-                <Row className="row-cols-3">
-                    <Col className="mt-4 panel-streak">
-                        <DashboardStreakPanel streakRecord={streakRecord} />
-                    </Col>
-                    <Col className="mt-4">
-                        <GroupJoinPanel />
-                    </Col>
-                    <Col className="mt-4">
-                        <MyIsaacPanel assignmentsCount={assignmentsCount} quizzesCount={quizzesCount} />
-                    </Col>
-                </Row></>
-            : <>
-                <Row className="row-cols-1 row-cols-sm-2 row-cols-xl-4">
-                    <Col className="mt-4 col-xl-4">
-                        <CurrentWorkPanel assignments={assignments} quizAssignments={quizAssignments} groups={groups} />
-                    </Col>
-                    <Col className="mt-4 col-xl-2 panel-streak">
-                        <DashboardStreakPanel streakRecord={streakRecord} />
-                    </Col>
-                    <Col className="mt-4 col-sm-7 col-xl-3">
-                        <GroupJoinPanel />
-                    </Col>
-                    <Col className="mt-4 col-sm-5 col-xl-3">
-                        <MyIsaacPanel assignmentsCount={assignmentsCount} quizzesCount={quizzesCount} />
-                    </Col>
-                </Row></>
-        }
-    </div>;
+    return deviceSize === "lg"
+        ? <>
+            <Row>
+                <Col className="mt-4">
+                    <CurrentWorkPanel assignments={assignments} quizAssignments={quizAssignments} groups={groups} />
+                </Col>
+            </Row>
+            <Row className="row-cols-3">
+                <Col className="mt-4 panel-streak">
+                    <DashboardStreakPanel streakRecord={streakRecord} />
+                </Col>
+                <Col className="mt-4">
+                    <GroupJoinPanel />
+                </Col>
+                <Col className="mt-4">
+                    <MyIsaacPanel assignmentsCount={assignmentsCount} quizzesCount={quizzesCount} />
+                </Col>
+            </Row>
+        </>
+        : <>
+            <Row className="row-cols-1 row-cols-sm-2 row-cols-xl-4">
+                <Col className="mt-4 col-xl-4">
+                    <CurrentWorkPanel assignments={assignments} quizAssignments={quizAssignments} groups={groups} />
+                </Col>
+                <Col className="mt-4 col-xl-2 panel-streak">
+                    <DashboardStreakPanel streakRecord={streakRecord} />
+                </Col>
+                <Col className="mt-4 col-sm-7 col-xl-3">
+                    <GroupJoinPanel />
+                </Col>
+                <Col className="mt-4 col-sm-5 col-xl-3">
+                    <MyIsaacPanel assignmentsCount={assignmentsCount} quizzesCount={quizzesCount} />
+                </Col>
+            </Row>
+        </>;
 };

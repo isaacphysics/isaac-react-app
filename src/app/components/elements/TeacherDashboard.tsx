@@ -4,17 +4,16 @@ import { Button, Card, Col, Row } from 'reactstrap';
 import { Link } from 'react-router-dom';
 import { BookInfo, ISAAC_BOOKS, isOverdue, isTutor, sortUpcomingAssignments, Subject, useDeviceSize } from '../../services';
 import { AssignmentDTO, QuizAssignmentDTO } from '../../../IsaacApiTypes';
-import { AssignmentCard, StudentDashboard } from './StudentDashboard';
-import { DashboardHeader, DashboardView } from './DashboardHeader';
+import { AssignmentCard } from './StudentDashboard';
 import sortBy from 'lodash/sortBy';
 import { Spacer } from './Spacer';
-import { AppGroup, UserSnapshot } from '../../../IsaacAppTypes';
+import { AppGroup } from '../../../IsaacAppTypes';
 import { useStatefulElementRef } from './markup/portals/utils';
 import { ScrollShadows } from './ScrollShadows';
 import { ShowLoading } from '../handlers/ShowLoading';
 
 interface GroupsPanelProps {
-    groups: AppGroup[] | undefined;
+    groups?: AppGroup[];
 }
 
 const GroupsPanel = ({ groups }: GroupsPanelProps) => {
@@ -38,9 +37,9 @@ const GroupsPanel = ({ groups }: GroupsPanelProps) => {
 };
 
 interface AssignmentsPanelProps {
-    assignments: AssignmentDTO[] | undefined;
-    quizzes: QuizAssignmentDTO[] | undefined;
-    groups: AppGroup[] | undefined;
+    assignments?: AssignmentDTO[];
+    quizzes?: QuizAssignmentDTO[];
+    groups?: AppGroup[];
 };
 
 const AssignmentsPanel = ({ assignments, quizzes, groups }: AssignmentsPanelProps) => {
@@ -157,57 +156,45 @@ const BooksPanel = () => {
 };
 
 interface TeacherDashboardProps {
-    assignmentsSetByMe: AssignmentDTO[] | undefined;
-    quizzesSetByMe: QuizAssignmentDTO[] | undefined;
-    myAssignments: AssignmentDTO[] | undefined;
-    myQuizAssignments: QuizAssignmentDTO[] | undefined;
-    groups: AppGroup[] | undefined;
-    streakRecord: UserSnapshot | undefined;
-    dashboardView: DashboardView | undefined; // this is always defined if we are displaying a dashboard; just here for typing
-    setDashboardView: React.Dispatch<React.SetStateAction<DashboardView | undefined>>;
+    assignmentsSetByMe?: AssignmentDTO[];
+    quizzesSetByMe?: QuizAssignmentDTO[];
+    groups?: AppGroup[];
 }
 
-export const TeacherDashboard = ({ assignmentsSetByMe, quizzesSetByMe, myAssignments, myQuizAssignments, groups, streakRecord, dashboardView, setDashboardView }: TeacherDashboardProps) => {
+export const TeacherDashboard = ({ assignmentsSetByMe, quizzesSetByMe, groups }: TeacherDashboardProps) => {
     const deviceSize = useDeviceSize();
 
-    return <div className="dashboard dashboard-outer w-100">
-        <DashboardHeader dashboardView={dashboardView} setDashboardView={setDashboardView} />
-        {dashboardView === "student" ? <StudentDashboard assignments={myAssignments} quizAssignments={myQuizAssignments} streakRecord={streakRecord} groups={groups} /> :
-            <>{deviceSize === "lg"
-                ? <>
-                    <Row className="row-cols-3">
-                        <Col className="mt-4 col-4">
-                            <GroupsPanel groups={groups} />
-                        </Col>
-                        <Col className="mt-4 col-5">
-                            <AssignmentsPanel assignments={assignmentsSetByMe} quizzes={quizzesSetByMe} groups={groups} />
-                        </Col>
-                        <Col className="mt-4 col-3">
-                            <MyIsaacPanel />
-                        </Col>
-                    </Row>
-                    <Row>
-                        <Col className="mt-4">
-                            <BooksPanel />
-                        </Col>
-                    </Row></>
-                : <>
-                    <Row className="row-cols-1 row-cols-sm-2 row-cols-xl-4">
-                        <Col className="mt-4">
-                            <GroupsPanel groups={groups} />
-                        </Col>
-                        <Col className="mt-4">
-                            <AssignmentsPanel assignments={assignmentsSetByMe} quizzes={quizzesSetByMe} groups={groups} />
-                        </Col>
-                        <Col className="mt-4 col-sm-7 col-xl-3">
-                            <BooksPanel />
-                        </Col>
-                        <Col className="mt-4 col-sm-5 col-xl-3">
-                            <MyIsaacPanel />
-                        </Col>
-                    </Row>
-                </>}
-            </>
-        }
-    </div>;
+    return deviceSize === "lg"
+        ? <>
+            <Row className="row-cols-3">
+                <Col className="mt-4 col-4">
+                    <GroupsPanel groups={groups} />
+                </Col>
+                <Col className="mt-4 col-5">
+                    <AssignmentsPanel assignments={assignmentsSetByMe} quizzes={quizzesSetByMe} groups={groups} />
+                </Col>
+                <Col className="mt-4 col-3">
+                    <MyIsaacPanel />
+                </Col>
+            </Row>
+            <Row>
+                <Col className="mt-4">
+                    <BooksPanel />
+                </Col>
+            </Row>
+        </>
+        : <Row className="row-cols-1 row-cols-sm-2 row-cols-xl-4">
+            <Col className="mt-4">
+                <GroupsPanel groups={groups} />
+            </Col>
+            <Col className="mt-4">
+                <AssignmentsPanel assignments={assignmentsSetByMe} quizzes={quizzesSetByMe} groups={groups} />
+            </Col>
+            <Col className="mt-4 col-sm-7 col-xl-3">
+                <BooksPanel />
+            </Col>
+            <Col className="mt-4 col-sm-5 col-xl-3">
+                <MyIsaacPanel />
+            </Col>
+        </Row>;
 };
