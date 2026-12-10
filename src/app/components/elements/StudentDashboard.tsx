@@ -20,7 +20,7 @@ const GroupJoinPanel = () => {
     function processToken(event: React.FormEvent<HTMLFormElement | HTMLButtonElement | HTMLInputElement>) {
         if (event) {event.preventDefault(); event.stopPropagation();}
         if (user && user.loggedIn && user.id && isDefined(authenticationToken)) {
-            authenticateWithTokenAfterPrompt(user.id, authenticationToken, dispatch, getTokenOwner);
+            void authenticateWithTokenAfterPrompt(user.id, authenticationToken, dispatch, getTokenOwner);
         }
     }
 
@@ -47,7 +47,7 @@ const GroupJoinPanel = () => {
 };
 
 interface DashboardStreakPanelProps {
-    streakRecord: UserSnapshot | undefined;
+    streakRecord?: UserSnapshot;
 }
 
 const DashboardStreakPanel = ({ streakRecord }: DashboardStreakPanelProps) => {
@@ -144,9 +144,9 @@ export const AssignmentCard = (props: AssignmentCardProps) => {
 };
 
 interface CurrentWorkPanelProps {
-    assignments: AssignmentDTO[] | undefined;
-    quizAssignments: QuizAssignmentDTO[] | undefined;
-    groups: AppGroup[] | undefined;
+    assignments?: AssignmentDTO[];
+    quizAssignments?: QuizAssignmentDTO[];
+    groups?: AppGroup[];
 }
 
 const CurrentWorkPanel = ({assignments, quizAssignments, groups}: CurrentWorkPanelProps) => {
@@ -217,10 +217,10 @@ const MyIsaacPanel = ({assignmentsCount, quizzesCount}: MyIsaacPanelProps) => {
 };
 
 interface StudentDashboardProps {
-    assignments: AssignmentDTO[] | undefined;
-    quizAssignments: QuizAssignmentDTO[] | undefined;
-    streakRecord: UserSnapshot | undefined;
-    groups: AppGroup[] | undefined;
+    assignments?: AssignmentDTO[];
+    quizAssignments?: QuizAssignmentDTO[];
+    streakRecord?: UserSnapshot;
+    groups?: AppGroup[];
 }
 
 export const StudentDashboard = ({assignments, quizAssignments, streakRecord, groups}: StudentDashboardProps) => {
