@@ -188,7 +188,7 @@ export const HomepagePhy = () => {
                 {isLoggedIn(user) && <div className="dashboard w-100">
                     <DashboardHeader dashboardView={dashboardView} setDashboardView={setDashboardView} />
                     {isTutorOrAbove(user) && dashboardView === "teacher"
-                        ? <TeacherDashboard assignmentsSetByMe={assignmentsSetByMe} quizzesSetByMe={isTutor(user) ? [] : quizzesSetByMe} groups={groups} />
+                        ? <TeacherDashboard assignments={assignmentsSetByMe} quizzes={isTutor(user) ? [] : quizzesSetByMe} groups={groups} />
                         : <StudentDashboard assignments={myAssignments} quizAssignments={myQuizAssignments} streakRecord={streakRecord} groups={groups} />}
                 </div>}
             </section>

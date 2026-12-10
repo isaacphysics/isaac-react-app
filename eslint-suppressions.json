@@ -97,11 +97,6 @@
       "count": 2
     }
   },
-  "src/app/components/elements/StudentDashboard.tsx": {
-    "@typescript-eslint/no-floating-promises": {
-      "count": 1
-    }
-  },
   "src/app/components/elements/TitleAndBreadcrumb.tsx": {
     "@stylistic/indent": {
       "count": 1

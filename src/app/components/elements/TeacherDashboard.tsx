@@ -155,13 +155,9 @@ const BooksPanel = () => {
     </div>;
 };
 
-interface TeacherDashboardProps {
-    assignmentsSetByMe?: AssignmentDTO[];
-    quizzesSetByMe?: QuizAssignmentDTO[];
-    groups?: AppGroup[];
-}
+type TeacherDashboardProps = GroupsPanelProps & AssignmentsPanelProps;
 
-export const TeacherDashboard = ({ assignmentsSetByMe, quizzesSetByMe, groups }: TeacherDashboardProps) => {
+export const TeacherDashboard = ({ assignments, quizzes, groups }: TeacherDashboardProps) => {
     const deviceSize = useDeviceSize();
 
     return deviceSize === "lg"
@@ -171,7 +167,7 @@ export const TeacherDashboard = ({ assignmentsSetByMe, quizzesSetByMe, groups }:
                     <GroupsPanel groups={groups} />
                 </Col>
                 <Col className="mt-4 col-5">
-                    <AssignmentsPanel assignments={assignmentsSetByMe} quizzes={quizzesSetByMe} groups={groups} />
+                    <AssignmentsPanel assignments={assignments} quizzes={quizzes} groups={groups} />
                 </Col>
                 <Col className="mt-4 col-3">
                     <MyIsaacPanel />
@@ -188,7 +184,7 @@ export const TeacherDashboard = ({ assignmentsSetByMe, quizzesSetByMe, groups }:
                 <GroupsPanel groups={groups} />
             </Col>
             <Col className="mt-4">
-                <AssignmentsPanel assignments={assignmentsSetByMe} quizzes={quizzesSetByMe} groups={groups} />
+                <AssignmentsPanel assignments={assignments} quizzes={quizzes} groups={groups} />
             </Col>
             <Col className="mt-4 col-sm-7 col-xl-3">
                 <BooksPanel />

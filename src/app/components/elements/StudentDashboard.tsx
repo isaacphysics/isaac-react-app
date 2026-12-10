@@ -216,12 +216,7 @@ const MyIsaacPanel = ({assignmentsCount, quizzesCount}: MyIsaacPanelProps) => {
     </div>; 
 };
 
-interface StudentDashboardProps {
-    assignments?: AssignmentDTO[];
-    quizAssignments?: QuizAssignmentDTO[];
-    streakRecord?: UserSnapshot;
-    groups?: AppGroup[];
-}
+type StudentDashboardProps = CurrentWorkPanelProps & DashboardStreakPanelProps;
 
 export const StudentDashboard = ({assignments, quizAssignments, streakRecord, groups}: StudentDashboardProps) => {
     const deviceSize = useDeviceSize();
