@@ -14,9 +14,10 @@ interface AdaPodListProps {
     fragmentId: string;
     pageTitle: string;
     itemName: string; // plural to use in text, e.g. "projects"
+    notFoundMessage?: string; // optional override for message to show if no pods found
 }
 
-export const AdaPodList = ({podsTag, fragmentId, pageTitle, itemName}: AdaPodListProps) => {
+export const AdaPodList = ({podsTag, fragmentId, pageTitle, itemName, notFoundMessage}: AdaPodListProps) => {
     const [page, setPage] = useState(0);
     const [allPods, setAllPods] = useState([] as IsaacPodDTO[]); // each query fetches a new page; this acts as a cache for all the pods fetched so far
     const [disableLoadMore, setDisableLoadMore] = useState(false);
@@ -50,7 +51,7 @@ export const AdaPodList = ({podsTag, fragmentId, pageTitle, itemName}: AdaPodLis
         {allPods.length === 0 ?
             <ShowLoadingQuery
                 query={podsQuery}
-                thenRender={() => <div className="w-100 text-start h4">No {itemName} to display...</div>}
+                thenRender={() => <div className="w-100 text-start h4 mb-5">{notFoundMessage ?? `No ${itemName} to display...`}</div>}
                 defaultErrorTitle={`Error fetching ${itemName}`}
             /> :
             <>
