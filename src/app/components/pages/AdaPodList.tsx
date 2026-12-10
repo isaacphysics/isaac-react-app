@@ -8,6 +8,7 @@ import {ShowLoadingQuery} from "../handlers/ShowLoadingQuery";
 import {NEWS_PODS_PER_PAGE} from "../../services";
 import {IsaacPodDTO} from "../../../IsaacApiTypes";
 import {PageFragment} from "../elements/PageFragment";
+import {RenderNothing} from "../elements/RenderNothing";
 
 interface AdaPodListProps {
     podsTag: string;
@@ -47,7 +48,7 @@ export const AdaPodList = ({podsTag, fragmentId, pageTitle, itemName, notFoundMe
     return <Container>
         <TitleAndBreadcrumb currentPageTitle={pageTitle} />
         <MetaDescription description={metaDescription} />
-        <PageFragment fragmentId={fragmentId} />
+        <PageFragment fragmentId={fragmentId} ifNotFound={RenderNothing} />
         {allPods.length === 0 ?
             <ShowLoadingQuery
                 query={podsQuery}
