@@ -28,7 +28,7 @@ import { OnlineCourses } from "../../pages/OnlineCourses";
 import {ExamSpecificationsDirectory} from "../../pages/ExamSpecificationsDirectory";
 import { StudentResources } from "../../pages/StudentResources";
 import { TeacherResources } from "../../pages/TeacherResources";
-import { CSProjects } from "../../pages/CSProjects";
+import { AdaPodList } from "../../pages/AdaPodList";
 import { ViewQuizzes } from "../../pages/quizzes/ViewQuizzes";
 import {StudentChallenges} from "../../pages/StudentChallenges";
 import { QuizView } from "../../pages/quizzes/QuizView";
@@ -107,9 +107,10 @@ export const RoutesCS = [
     <Route key={key++} path="/exam_specifications" element={<ExamSpecificationsDirectory />} />,
     <Route key={key++} path="/teaching_order" element={<TeachingOrders />}/>,
 
-    // Pod pages: news, projects, online courses
+    // Pod pages: news, projects, missions, online courses
     <Route key={key++} path="/news" element={<News />} />,
-    <Route key={key++} path="/projects" element={<CSProjects />} />,
+    <Route key={key++} path="/projects" element={<AdaPodList key="projects" podsTag="projects_pods" fragmentId="projects_help" pageTitle="Projects" itemName="projects" />} />,
+    <Route key={key++} path="/missions" element={<AdaPodList key="missions" podsTag="missions_pods" fragmentId="missions_help" pageTitle="Missions" itemName="missions" />} />,
     <Route key={key++} path="/pages/online_courses" element={<OnlineCourses />} />,
 
     // Events
