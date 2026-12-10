@@ -2,7 +2,7 @@ import React, { ChangeEvent, useState } from 'react';
 import { selectors, useAppSelector } from '../../state';
 import { Button, Card, Col, Row } from 'reactstrap';
 import { Link } from 'react-router-dom';
-import { BookInfo, ISAAC_BOOKS, isOverdue, isTutor, PATHS, sortUpcomingAssignments, Subject, useDeviceSize } from '../../services';
+import { BookInfo, ISAAC_BOOKS, isOverdue, isTutor, sortUpcomingAssignments, Subject, useDeviceSize } from '../../services';
 import { AssignmentDTO, QuizAssignmentDTO } from '../../../IsaacApiTypes';
 import { AssignmentCard } from './StudentDashboard';
 import sortBy from 'lodash/sortBy';
