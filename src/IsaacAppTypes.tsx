@@ -2,7 +2,6 @@ import React, {ReactElement, ReactNode} from "react";
 import * as ApiTypes from "./IsaacApiTypes";
 import {
     AssignmentDTO,
-    AudienceContext,
     AuthenticationProvider,
     ChoiceDTO,
     ContentBase,
@@ -37,6 +36,7 @@ import {
     TAG_LEVEL
 } from "./app/services";
 import {Immutable} from "immer";
+import type {CONTEXT_SOURCE} from "./app/services/userViewingContext";
 import {UniqueIdentifier} from "@dnd-kit/core";
 
 export type Action =
@@ -643,11 +643,7 @@ export interface QuestionSearchQuery {
     bookmarks?: boolean;
 }
 
-export interface ContentSummary extends ContentSummaryDTO {
-    creationContext?: AudienceContext;
-}
-
-export interface ViewingContext extends UserContext {
+export interface AudienceView extends UserContext {
     difficulty?: Difficulty;
 }
 
@@ -772,13 +768,13 @@ export interface PageSettings {
 export interface GameboardBuilderQuestions {
     questionOrder: string[];
     setQuestionOrder: React.Dispatch<React.SetStateAction<string[]>>;
-    selectedQuestions: Map<string, ContentSummary>;
-    setSelectedQuestions: React.Dispatch<React.SetStateAction<Map<string, ContentSummary>>>
+    selectedQuestions: Map<string, ContentSummaryDTO>;
+    setSelectedQuestions: React.Dispatch<React.SetStateAction<Map<string, ContentSummaryDTO>>>
 }
 
 export interface GameboardBuilderQuestionsStackProps {
-    push: ({questionOrder, selectedQuestions} : {questionOrder: string[], selectedQuestions: Map<string, ContentSummary>}) => void;
-    pop: () => {questionOrder: string[], selectedQuestions: Map<string, ContentSummary>};
+    push: ({questionOrder, selectedQuestions} : {questionOrder: string[], selectedQuestions: Map<string, ContentSummaryDTO>}) => void;
+    pop: () => {questionOrder: string[], selectedQuestions: Map<string, ContentSummaryDTO>};
     length: number;
     clear: () => void;
 }
@@ -814,7 +810,8 @@ export type QuestionCorrectness = "CORRECT" | "INCORRECT" | "NOT_ANSWERED" | "NO
 export type PageContextState = {
     stage?: LearningStage[];
     subject?: Subject;
-    previousContext?: Omit<PageContextState, "previousContext">;
+    explanation?: { stage?: CONTEXT_SOURCE, subject?: CONTEXT_SOURCE };
+    previousContext?: Omit<PageContextState, "previousContext" | "explanation">;
 } | null | undefined;
 
 export type PodLayout = "flush" | undefined;

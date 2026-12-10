@@ -12,7 +12,6 @@ import {GroupBase, MultiValue} from "react-select";
 import {
     tags,
     DIFFICULTY_ICON_ITEM_OPTIONS,
-    EXAM_BOARD_NULL_OPTIONS,
     getFilteredExamBoardOptions,
     getFilteredStageOptions,
     groupTagSelectionsByParent,
@@ -27,10 +26,9 @@ import {
     SortOrder,
     sortQuestions,
     STAGE,
-    useUserViewingContext,
     ISAAC_BOOKS,
     TAG_LEVEL,
-    EXAM_BOARD, QUESTIONS_PER_GAMEBOARD,
+    QUESTIONS_PER_GAMEBOARD,
     simpleDifficultyLabelMap,
     stageLabelMap,
     TAG_ID,
@@ -39,8 +37,8 @@ import {
     reactSelectDarkModeStyles,
     examBoardLabelMap
 } from "../../../services";
-import {ContentSummary, GameboardBuilderQuestions, GameboardBuilderQuestionsStackProps, QuestionSearchQuery} from "../../../../IsaacAppTypes";
-import {AudienceContext, ContentSummaryDTO, Difficulty, ExamBoard} from "../../../../IsaacApiTypes";
+import {GameboardBuilderQuestions, GameboardBuilderQuestionsStackProps, QuestionSearchQuery} from "../../../../IsaacAppTypes";
+import {ContentSummaryDTO, Difficulty, ExamBoard} from "../../../../IsaacApiTypes";
 import {Loading} from "../../handlers/IsaacSpinner";
 import {StyledSelect} from "../inputs/StyledSelect";
 import { SortItemHeader } from "../SortableItemHeader";
@@ -77,7 +75,6 @@ interface QuestionSearchModalProps {
 export const QuestionSearchModal = (
     {currentQuestions, undoStack, redoStack, eventLog}: QuestionSearchModalProps) => {
     const dispatch = useAppDispatch();
-    const userContext = useUserViewingContext();
     const sublistDelimiter = " >>> ";
 
     const [searchParams, setSearchParams] = useState<QuestionSearchQuery | typeof skipToken>(skipToken);
@@ -89,26 +86,14 @@ export const QuestionSearchModal = (
     const [searchStages, setSearchStages] = useState<STAGE[]>([]);
     const [searchDifficulties, setSearchDifficulties] = useState<Difficulty[]>([]);
     const [searchExamBoards, setSearchExamBoards] = useState<ExamBoard[]>([]);
-    useEffect(function populateExamBoardFromUserContext() {
-        const userExamBoard = userContext.contexts[0].examBoard as EXAM_BOARD;
-        if (userContext.contexts.length === 1 && !EXAM_BOARD_NULL_OPTIONS.includes(userExamBoard)) setSearchExamBoards([userExamBoard]);
-    // eslint-disable-next-line @eslint-react/exhaustive-deps
-    }, [userContext.contexts[0].examBoard]);
-
     const [searchBook, setSearchBook] = useState<string[]>([]);
     const isBookSearch = searchBook.length > 0;
-
-    const creationContext: AudienceContext = useMemo(() => !isBookSearch ? {
-        stage: searchStages.length > 0 ? searchStages : undefined,
-        difficulty: searchDifficulties.length > 0 ? searchDifficulties : undefined,
-        examBoard: searchExamBoards.length > 0 ? searchExamBoards : undefined,
-    } : {}, [isBookSearch, searchStages, searchDifficulties, searchExamBoards]);
 
     const [searchFastTrack, setSearchFastTrack] = useState<boolean>(false);
     const [searchBookmarks, setSearchBookmarks] = useState<boolean>(false);
 
     const [questionsSort, setQuestionsSort] = useState<Record<string, SortOrder>>({});
-    const [selectedQuestions, setSelectedQuestions] = useState<Map<string, ContentSummary>>(new Map(currentQuestions.selectedQuestions));
+    const [selectedQuestions, setSelectedQuestions] = useState<Map<string, ContentSummaryDTO>>(new Map(currentQuestions.selectedQuestions));
     const [questionOrder, setQuestionOrder] = useState([...currentQuestions.questionOrder]);
 
     const modalQuestions : GameboardBuilderQuestions = {selectedQuestions, questionOrder, setSelectedQuestions, setQuestionOrder};
@@ -160,7 +145,7 @@ export const QuestionSearchModal = (
         searchDebounce(searchQuestionName, searchTopics, searchExamBoards, searchBook, searchStages, searchDifficulties, searchFastTrack, 0, searchBookmarks);
     },[searchDebounce, searchQuestionName, searchTopics, searchExamBoards, searchBook, searchFastTrack, searchStages, searchDifficulties, searchBookmarks]);
 
-    const sortAndFilterBySearch = (questions: ContentSummaryDTO[]) => questions && sortQuestions({...questionsSort, ...(isBookSearch ? {book: SortOrder.ASC} : {})}, creationContext)(
+    const sortAndFilterBySearch = (questions: ContentSummaryDTO[]) => questions && sortQuestions({...questionsSort, ...(isBookSearch ? {book: SortOrder.ASC} : {})})(
         questions.filter(question => {
             const qIsPublic = searchResultIsPublic(question, user);
             if (isBookSearch) return qIsPublic;
@@ -395,7 +380,6 @@ export const QuestionSearchModal = (
                                             currentQuestions={modalQuestions}
                                             undoStack={undoStack}
                                             redoStack={redoStack}
-                                            creationContext={creationContext}
                                         />
                                     );
                                 }}

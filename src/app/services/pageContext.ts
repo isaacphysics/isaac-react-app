@@ -2,6 +2,7 @@ import { ContentBaseDTO, Stage, UserContext } from "../../IsaacApiTypes";
 import { PageContextState } from "../../IsaacAppTypes";
 import { LearningStage, LearningStages, PHY_NAV_SUBJECTS, SiteTheme, STAGE, STAGE_TO_LEARNING_STAGE, Subject, Subjects, TAG_ID } from "./constants";
 import { isDefined } from "./miscUtils";
+import { CONTEXT_SOURCE } from "./userViewingContext";
 import { useLocation } from "react-router";
 import { HUMAN_STAGES, HUMAN_SUBJECTS } from "./constants";
 import { pageContextSlice, selectors, useAppDispatch, useAppSelector } from "../state";
@@ -63,6 +64,7 @@ export const useContextFromContentObjectTags = (doc: ContentBaseDTO | undefined)
 
     if (tags.length) {
         newContext.subject = filterBySubjects(tags)[0] as Subject;
+        newContext.explanation = isDefined(newContext.subject) ? {subject: CONTEXT_SOURCE.PAGE_CONTEXT} : undefined;
     }
 
     useEffect(() => {
@@ -72,7 +74,7 @@ export const useContextFromContentObjectTags = (doc: ContentBaseDTO | undefined)
             dispatch(pageContextSlice.actions.updatePageContext({
                 subject: undefined,
                 stage: undefined,
-                previousContext: newContext,
+                previousContext: {subject: newContext.subject, stage: newContext.stage},
             }));
         };
     }
@@ -81,12 +83,13 @@ export const useContextFromContentObjectTags = (doc: ContentBaseDTO | undefined)
     return useAppSelector(selectors.pageContext.context);
 };
 
-export function determinePageContextFromPreviousPageContext(userContexts: readonly UserContext[] | undefined, previousContext: PageContextState, doc: ContentBaseDTO | undefined): PageContextState {
+export function determinePageContextFromPreviousPageContext(registeredContexts: readonly UserContext[] | undefined, previousContext: PageContextState, doc: ContentBaseDTO | undefined): PageContextState {
     const newContext = {stage: undefined, subject: undefined, previousContext} as NonNullable<PageContextState>;
 
     // if we haven't changed learning stage (GCSE => GCSE), use the learning stage from the old context
     if (previousContext?.stage && doc?.audience?.some(a => a.stage?.map(s => STAGE_TO_LEARNING_STAGE[s]).filter(isDefined).some(s => previousContext.stage?.includes(s)))) {
         newContext.stage = previousContext.stage;
+        newContext.explanation = {...newContext.explanation, stage: CONTEXT_SOURCE.PAGE_CONTEXT};
     }
 
     // if we have changed stage...
@@ -95,13 +98,19 @@ export function determinePageContextFromPreviousPageContext(userContexts: readon
         const stages = doc.audience.flatMap(a => a.stage).filter(isDefined).filter((v, i, a) => a.indexOf(v) === i);
         if (stages.length === 1) {
             newContext.stage = isDefined(STAGE_TO_LEARNING_STAGE[stages[0]]) ? [STAGE_TO_LEARNING_STAGE[stages[0]] as LearningStage] : undefined;
+            if (isDefined(newContext.stage)) {
+                newContext.explanation = {...newContext.explanation, stage: CONTEXT_SOURCE.PAGE_CONTEXT};
+            }
         } 
         
         // ...if there is exactly one match between the user's registered contexts and the audience stage(s), use that stage
-        else if (userContexts) {
-            const stageMatches = userContexts.map(c => c.stage).filter(s => s && stages.includes(s));
+        else if (registeredContexts) {
+            const stageMatches = registeredContexts.map(c => c.stage).filter(s => s && stages.includes(s));
             if (stageMatches.length === 1 && stageMatches[0]) {
                 newContext.stage = isDefined(STAGE_TO_LEARNING_STAGE[stageMatches[0]]) ? [STAGE_TO_LEARNING_STAGE[stageMatches[0]] as LearningStage] : undefined;
+                if (isDefined(newContext.stage)) {
+                    newContext.explanation = {...newContext.explanation, stage: CONTEXT_SOURCE.REGISTERED};
+                }
             }
         }
     }
@@ -114,12 +123,14 @@ export function determinePageContextFromPreviousPageContext(userContexts: readon
     // if we haven't changed subject (Physics => Physics), use the subject from the old context
     if (previousContext?.subject && doc?.tags?.includes(previousContext.subject)) {
         newContext.subject = previousContext.subject;
+        newContext.explanation = {...newContext.explanation, subject: CONTEXT_SOURCE.PAGE_CONTEXT};
     } 
     // if we have changed subject, if the question has subject tags, use the subject of highest priority (physics > maths > chemistry > biology)
     else if (doc?.tags) {
         const subjectTags = filterBySubjects(doc.tags);
         if (subjectTags.length) {
             newContext.subject = subjectTags[0] as Subject;
+            newContext.explanation = {...newContext.explanation, subject: CONTEXT_SOURCE.PAGE_CONTEXT};
         }
     }
     // otherwise we cannot infer a subject to show, so the default of "neutral" is used
@@ -132,17 +143,16 @@ export function determinePageContextFromPreviousPageContext(userContexts: readon
  * 
  * As a general rule, if the previous context can be maintained, it will be. 
  *   - If the stage hasn't changed (e.g. GCSE => GCSE, even if the question is marked as belonging to other stages too), it will remain at GCSE.
- *     If the stage has changed, if the new stage is relevant to a user context, the context will be displayed in that single stage. 
+ *     If the stage has changed, if the new stage is relevant to a registered context, the context will be displayed in that single stage. 
  *     If the question is only targeted at a single stage, that stage is used. Otherwise, no single stage can be determined, so the default of `"all"` is used.
  *   - If the subject hasn't changed (e.g. Physics => Physics, even if the question is tagged as belonging to other subjects too), it will remain at Physics.
  *     If the subject has changed, the subject with the highest priority will be used. If no subject can be determined, the default of `"neutral"` is used.
  * 
- * @param previousContext - The page context from the previous page, if any.
- * @param userContexts - The user's registered contexts, if logged in and any exist.
+ * @param registeredContexts - The user's registered contexts, if logged in and any exist.
  * @param doc - The current page DTO. The audience and tags of this object will be used to determine the new context.
  * @returns The page context for this page.
  */
-export const usePreviousPageContext = (userContexts: readonly UserContext[] | undefined, doc: ContentBaseDTO | undefined): PageContextState => {
+export const usePreviousPageContext = (registeredContexts: readonly UserContext[] | undefined, doc: ContentBaseDTO | undefined): PageContextState => {
     const previousContext = useAppSelector(selectors.pageContext.previousContext) as PageContextState;
     const dispatch = useAppDispatch();
 
@@ -151,7 +161,7 @@ export const usePreviousPageContext = (userContexts: readonly UserContext[] | un
     );
 
     useEffect(() => {
-        const newContext = determinePageContextFromPreviousPageContext(userContexts, previousContext, doc);
+        const newContext = determinePageContextFromPreviousPageContext(registeredContexts, previousContext, doc);
         setPreviousPageContext(newContext);
         dispatch(pageContextSlice.actions.updatePageContext(newContext));
 
@@ -162,7 +172,7 @@ export const usePreviousPageContext = (userContexts: readonly UserContext[] | un
                 previousContext: {subject: newContext?.subject, stage: newContext?.stage},
             }));
         };
-    }, [dispatch, doc, previousContext, userContexts]);
+    }, [dispatch, doc, previousContext, registeredContexts]);
 
     return previousPageContext;
 };
@@ -186,10 +196,16 @@ function isValidIsaacStage(stage?: string): stage is LearningStage {
 
 function determinePageContextFromUrl(url: string): NonNullable<PageContextState> {
     const [subject, stage] = url.split("/").filter(Boolean);
+    const isValidSubject = isValidIsaacSubject(subject);
+    const isValidStage = isValidIsaacStage(stage);
 
     return {
-        subject: isValidIsaacSubject(subject) ? subject : undefined,
-        stage: isValidIsaacStage(stage) ? [stage] : [],
+        subject: isValidSubject ? subject : undefined,
+        stage: isValidStage ? [stage] : [],
+        explanation: {
+            subject: isValidSubject ? CONTEXT_SOURCE.PAGE_CONTEXT : undefined,
+            stage: isValidStage ? CONTEXT_SOURCE.PAGE_CONTEXT : undefined,
+        },
     } as NonNullable<PageContextState>;
 }
 
@@ -218,6 +234,7 @@ export function useUrlPageTheme(): NonNullable<PageContextState> {
         dispatch(pageContextSlice.actions.updatePageContext({
             subject: urlContext?.subject, 
             stage: urlContext?.stage,
+            explanation: urlContext?.explanation,
             previousContext: {subject: urlContext?.subject, stage: urlContext?.stage},
         }));
 

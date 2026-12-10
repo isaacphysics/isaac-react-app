@@ -150,7 +150,6 @@ export const mockGameboards = {
                             ]
                         }
                     ],
-                    creationContext: {},
                     level: 0,
                     questionPartStates: []
                 },
@@ -176,7 +175,6 @@ export const mockGameboards = {
                             ]
                         }
                     ],
-                    creationContext: {},
                     level: 0,
                     questionPartStates: []
                 }
@@ -256,7 +254,6 @@ export const mockGameboards = {
                             ]
                         }
                     ],
-                    creationContext: {},
                     level: 0,
                     questionPartStates: []
                 },
@@ -290,7 +287,6 @@ export const mockGameboards = {
                             ]
                         }
                     ],
-                    creationContext: {},
                     level: 0,
                     questionPartStates: []
                 },
@@ -324,7 +320,6 @@ export const mockGameboards = {
                             ]
                         }
                     ],
-                    creationContext: {},
                     level: 0,
                     questionPartStates: []
                 },
@@ -358,7 +353,6 @@ export const mockGameboards = {
                             ]
                         }
                     ],
-                    creationContext: {},
                     level: 0,
                     questionPartStates: []
                 },
@@ -392,7 +386,6 @@ export const mockGameboards = {
                             ]
                         }
                     ],
-                    creationContext: {},
                     level: 0,
                     questionPartStates: []
                 }
@@ -450,7 +443,6 @@ export const mockGameboards = {
                         "fields",
                         "gravitational"
                     ],
-                    creationContext: {},
                     level: 6,
                     questionPartStates: []
                 },
@@ -484,7 +476,6 @@ export const mockGameboards = {
                             ]
                         }
                     ],
-                    creationContext: {},
                     level: 0,
                     questionPartStates: []
                 },
@@ -518,7 +509,6 @@ export const mockGameboards = {
                             ]
                         }
                     ],
-                    creationContext: {},
                     level: 0,
                     questionPartStates: []
                 },
@@ -550,7 +540,6 @@ export const mockGameboards = {
                             ]
                         }
                     ],
-                    creationContext: {},
                     level: 0,
                     questionPartStates: []
                 },
@@ -582,7 +571,6 @@ export const mockGameboards = {
                             ]
                         }
                     ],
-                    creationContext: {},
                     level: 0,
                     questionPartStates: []
                 },
@@ -615,7 +603,6 @@ export const mockGameboards = {
                             ]
                         }
                     ],
-                    creationContext: {},
                     level: 0,
                     questionPartStates: []
                 },
@@ -647,7 +634,6 @@ export const mockGameboards = {
                             ]
                         }
                     ],
-                    creationContext: {},
                     level: 0,
                     questionPartStates: []
                 },
@@ -680,7 +666,6 @@ export const mockGameboards = {
                             ]
                         }
                     ],
-                    creationContext: {},
                     level: 4,
                     questionPartStates: []
                 },
@@ -714,7 +699,6 @@ export const mockGameboards = {
                             ]
                         }
                     ],
-                    creationContext: {},
                     level: 0,
                     questionPartStates: []
                 },
@@ -748,7 +732,6 @@ export const mockGameboards = {
                             ]
                         }
                     ],
-                    creationContext: {},
                     level: 0,
                     questionPartStates: []
                 }
@@ -818,7 +801,6 @@ export const mockGameboards = {
                             ]
                         }
                     ],
-                    creationContext: {},
                     level: 3,
                     questionPartStates: []
                 },
@@ -851,7 +833,6 @@ export const mockGameboards = {
                             ]
                         }
                     ],
-                    creationContext: {},
                     level: 6,
                     questionPartStates: []
                 },
@@ -885,7 +866,6 @@ export const mockGameboards = {
                             ]
                         }
                     ],
-                    creationContext: {},
                     level: 5,
                     questionPartStates: []
                 },
@@ -919,7 +899,6 @@ export const mockGameboards = {
                             ]
                         }
                     ],
-                    creationContext: {},
                     level: 5,
                     questionPartStates: []
                 },
@@ -953,7 +932,6 @@ export const mockGameboards = {
                             ]
                         }
                     ],
-                    creationContext: {},
                     level: 4,
                     questionPartStates: []
                 },
@@ -987,7 +965,6 @@ export const mockGameboards = {
                             ]
                         }
                     ],
-                    creationContext: {},
                     level: 3,
                     questionPartStates: []
                 },
@@ -1021,7 +998,6 @@ export const mockGameboards = {
                             ]
                         }
                     ],
-                    creationContext: {},
                     level: 3,
                     questionPartStates: []
                 },
@@ -1055,7 +1031,6 @@ export const mockGameboards = {
                             ]
                         }
                     ],
-                    creationContext: {},
                     level: 4,
                     questionPartStates: []
                 },
@@ -1089,7 +1064,6 @@ export const mockGameboards = {
                             ]
                         }
                     ],
-                    creationContext: {},
                     level: 6,
                     questionPartStates: []
                 },
@@ -1123,7 +1097,6 @@ export const mockGameboards = {
                             ]
                         }
                     ],
-                    creationContext: {},
                     level: 3,
                     questionPartStates: []
                 }
@@ -1202,7 +1175,6 @@ export const mockGameboards = {
                             ]
                         }
                     ],
-                    creationContext: {},
                     level: 0,
                     questionPartStates: []
                 },
@@ -1227,7 +1199,6 @@ export const mockGameboards = {
                             ]
                         }
                     ],
-                    creationContext: {},
                     level: 6,
                     questionPartStates: []
                 },
@@ -1261,7 +1232,6 @@ export const mockGameboards = {
                             ]
                         }
                     ],
-                    creationContext: {},
                     level: 0,
                     questionPartStates: []
                 },
@@ -1286,7 +1256,6 @@ export const mockGameboards = {
                             ]
                         }
                     ],
-                    creationContext: {},
                     level: 5,
                     questionPartStates: []
                 },
@@ -1311,7 +1280,6 @@ export const mockGameboards = {
                             ]
                         }
                     ],
-                    creationContext: {},
                     level: 5,
                     questionPartStates: []
                 },
@@ -1345,7 +1313,6 @@ export const mockGameboards = {
                             ]
                         }
                     ],
-                    creationContext: {},
                     level: 0,
                     questionPartStates: []
                 },
@@ -1379,7 +1346,6 @@ export const mockGameboards = {
                             ]
                         }
                     ],
-                    creationContext: {},
                     level: 0,
                     questionPartStates: []
                 },
@@ -1405,7 +1371,6 @@ export const mockGameboards = {
                             ]
                         }
                     ],
-                    creationContext: {},
                     level: 0,
                     questionPartStates: []
                 },
@@ -1430,7 +1395,6 @@ export const mockGameboards = {
                             ]
                         }
                     ],
-                    creationContext: {},
                     level: 4,
                     questionPartStates: []
                 },
@@ -1464,7 +1428,6 @@ export const mockGameboards = {
                             ]
                         }
                     ],
-                    creationContext: {},
                     level: 0,
                     questionPartStates: []
                 }
@@ -1541,15 +1504,6 @@ export const mockGameboards = {
                             ]
                         }
                     ],
-                    creationContext: {
-                        stage: [
-                            "gcse"
-                        ],
-                        difficulty: [
-                            "practice_2",
-                            "challenge_2"
-                        ]
-                    },
                     level: 0,
                     questionPartStates: []
                 },
@@ -1581,15 +1535,6 @@ export const mockGameboards = {
                             ]
                         }
                     ],
-                    creationContext: {
-                        stage: [
-                            "gcse"
-                        ],
-                        difficulty: [
-                            "practice_2",
-                            "challenge_2"
-                        ]
-                    },
                     level: 0,
                     questionPartStates: []
                 },
@@ -1623,15 +1568,6 @@ export const mockGameboards = {
                             ]
                         }
                     ],
-                    creationContext: {
-                        stage: [
-                            "gcse"
-                        ],
-                        difficulty: [
-                            "practice_2",
-                            "challenge_2"
-                        ]
-                    },
                     level: 0,
                     questionPartStates: []
                 },
@@ -1663,15 +1599,6 @@ export const mockGameboards = {
                             ]
                         }
                     ],
-                    creationContext: {
-                        stage: [
-                            "gcse"
-                        ],
-                        difficulty: [
-                            "practice_2",
-                            "challenge_2"
-                        ]
-                    },
                     level: 0,
                     questionPartStates: []
                 },
@@ -1703,15 +1630,6 @@ export const mockGameboards = {
                             ]
                         }
                     ],
-                    creationContext: {
-                        stage: [
-                            "gcse"
-                        ],
-                        difficulty: [
-                            "practice_2",
-                            "challenge_2"
-                        ]
-                    },
                     level: 0,
                     questionPartStates: []
                 },
@@ -1743,15 +1661,6 @@ export const mockGameboards = {
                             ]
                         }
                     ],
-                    creationContext: {
-                        stage: [
-                            "gcse"
-                        ],
-                        difficulty: [
-                            "practice_2",
-                            "challenge_2"
-                        ]
-                    },
                     level: 0,
                     questionPartStates: []
                 },
@@ -1784,15 +1693,6 @@ export const mockGameboards = {
                             ]
                         }
                     ],
-                    creationContext: {
-                        stage: [
-                            "gcse"
-                        ],
-                        difficulty: [
-                            "practice_2",
-                            "challenge_2"
-                        ]
-                    },
                     level: 0,
                     questionPartStates: []
                 },
@@ -1826,15 +1726,6 @@ export const mockGameboards = {
                             ]
                         }
                     ],
-                    creationContext: {
-                        stage: [
-                            "gcse"
-                        ],
-                        difficulty: [
-                            "practice_2",
-                            "challenge_2"
-                        ]
-                    },
                     level: 0,
                     questionPartStates: []
                 },
@@ -1868,15 +1759,6 @@ export const mockGameboards = {
                             ]
                         }
                     ],
-                    creationContext: {
-                        stage: [
-                            "gcse"
-                        ],
-                        difficulty: [
-                            "practice_2",
-                            "challenge_2"
-                        ]
-                    },
                     level: 0,
                     questionPartStates: []
                 },
@@ -1909,15 +1791,6 @@ export const mockGameboards = {
                             ]
                         }
                     ],
-                    creationContext: {
-                        stage: [
-                            "gcse"
-                        ],
-                        difficulty: [
-                            "practice_2",
-                            "challenge_2"
-                        ]
-                    },
                     level: 1,
                     questionPartStates: []
                 }
@@ -2000,7 +1873,6 @@ export const mockGameboards = {
                             ]
                         }
                     ],
-                    creationContext: {},
                     level: 0,
                     questionPartStates: []
                 },
@@ -2034,7 +1906,6 @@ export const mockGameboards = {
                             ]
                         }
                     ],
-                    creationContext: {},
                     level: 0,
                     questionPartStates: []
                 },
@@ -2068,7 +1939,6 @@ export const mockGameboards = {
                             ]
                         }
                     ],
-                    creationContext: {},
                     level: 0,
                     questionPartStates: []
                 },
@@ -2093,7 +1963,6 @@ export const mockGameboards = {
                             ]
                         }
                     ],
-                    creationContext: {},
                     level: 0,
                     questionPartStates: []
                 },
@@ -2118,7 +1987,6 @@ export const mockGameboards = {
                             ]
                         }
                     ],
-                    creationContext: {},
                     level: 0,
                     questionPartStates: []
                 },
@@ -2144,7 +2012,6 @@ export const mockGameboards = {
                             ]
                         }
                     ],
-                    creationContext: {},
                     level: 0,
                     questionPartStates: []
                 },
@@ -2170,7 +2037,6 @@ export const mockGameboards = {
                             ]
                         }
                     ],
-                    creationContext: {},
                     level: 0,
                     questionPartStates: []
                 },
@@ -2195,7 +2061,6 @@ export const mockGameboards = {
                             ]
                         }
                     ],
-                    creationContext: {},
                     level: 0,
                     questionPartStates: []
                 },
@@ -2220,7 +2085,6 @@ export const mockGameboards = {
                             ]
                         }
                     ],
-                    creationContext: {},
                     questionPartStates: []
                 }
             ],
@@ -2466,7 +2330,6 @@ export const mockMyAssignments = [
                             ]
                         }
                     ],
-                    creationContext: {},
                     level: 0,
                     questionPartsCorrect: 0,
                     questionPartsIncorrect: 0,
@@ -2509,7 +2372,6 @@ export const mockMyAssignments = [
                             ]
                         }
                     ],
-                    creationContext: {},
                     level: 0,
                     questionPartsCorrect: 0,
                     questionPartsIncorrect: 0,
@@ -2551,7 +2413,6 @@ export const mockMyAssignments = [
                             ]
                         }
                     ],
-                    creationContext: {},
                     level: 0,
                     questionPartsCorrect: 0,
                     questionPartsIncorrect: 0,
@@ -2593,7 +2454,6 @@ export const mockMyAssignments = [
                             ]
                         }
                     ],
-                    creationContext: {},
                     level: 0,
                     questionPartsCorrect: 0,
                     questionPartsIncorrect: 0,
@@ -2635,7 +2495,6 @@ export const mockMyAssignments = [
                             ]
                         }
                     ],
-                    creationContext: {},
                     level: 0,
                     questionPartsCorrect: 0,
                     questionPartsIncorrect: 0,
@@ -2731,7 +2590,6 @@ export const mockMyAssignments = [
                             ]
                         }
                     ],
-                    creationContext: {},
                     level: 0,
                     questionPartsCorrect: 0,
                     questionPartsIncorrect: 0,
@@ -2774,7 +2632,6 @@ export const mockMyAssignments = [
                             ]
                         }
                     ],
-                    creationContext: {},
                     level: 0,
                     questionPartsCorrect: 0,
                     questionPartsIncorrect: 0,
@@ -2816,7 +2673,6 @@ export const mockMyAssignments = [
                             ]
                         }
                     ],
-                    creationContext: {},
                     level: 0,
                     questionPartsCorrect: 0,
                     questionPartsIncorrect: 0,
@@ -2858,7 +2714,6 @@ export const mockMyAssignments = [
                             ]
                         }
                     ],
-                    creationContext: {},
                     level: 0,
                     questionPartsCorrect: 0,
                     questionPartsIncorrect: 0,
@@ -2900,7 +2755,6 @@ export const mockMyAssignments = [
                             ]
                         }
                     ],
-                    creationContext: {},
                     level: 0,
                     questionPartsCorrect: 0,
                     questionPartsIncorrect: 0,
@@ -2988,7 +2842,6 @@ export const mockMyAssignments = [
                             ]
                         }
                     ],
-                    creationContext: {},
                     level: 0,
                     questionPartsCorrect: 0,
                     questionPartsIncorrect: 0,
@@ -3027,7 +2880,6 @@ export const mockMyAssignments = [
                             ]
                         }
                     ],
-                    creationContext: {},
                     level: 0,
                     questionPartsCorrect: 0,
                     questionPartsIncorrect: 0,
@@ -3106,7 +2958,6 @@ export const mockMyAssignments = [
                         "fields",
                         "gravitational"
                     ],
-                    creationContext: {},
                     level: 6,
                     questionPartsCorrect: 0,
                     questionPartsIncorrect: 0,
@@ -3150,7 +3001,6 @@ export const mockMyAssignments = [
                             ]
                         }
                     ],
-                    creationContext: {},
                     level: 0,
                     questionPartsCorrect: 0,
                     questionPartsIncorrect: 0,
@@ -3194,7 +3044,6 @@ export const mockMyAssignments = [
                             ]
                         }
                     ],
-                    creationContext: {},
                     level: 0,
                     questionPartsCorrect: 0,
                     questionPartsIncorrect: 0,
@@ -3238,7 +3087,6 @@ export const mockMyAssignments = [
                             ]
                         }
                     ],
-                    creationContext: {},
                     level: 0,
                     questionPartsCorrect: 0,
                     questionPartsIncorrect: 0,
@@ -3278,7 +3126,6 @@ export const mockMyAssignments = [
                             ]
                         }
                     ],
-                    creationContext: {},
                     level: 0,
                     questionPartsCorrect: 0,
                     questionPartsIncorrect: 0,
@@ -3319,7 +3166,6 @@ export const mockMyAssignments = [
                             ]
                         }
                     ],
-                    creationContext: {},
                     level: 0,
                     questionPartsCorrect: 0,
                     questionPartsIncorrect: 0,
@@ -3361,7 +3207,6 @@ export const mockMyAssignments = [
                             ]
                         }
                     ],
-                    creationContext: {},
                     level: 0,
                     questionPartsCorrect: 0,
                     questionPartsIncorrect: 0,
@@ -3402,7 +3247,6 @@ export const mockMyAssignments = [
                             ]
                         }
                     ],
-                    creationContext: {},
                     level: 4,
                     questionPartsCorrect: 0,
                     questionPartsIncorrect: 0,
@@ -3447,7 +3291,6 @@ export const mockMyAssignments = [
                             ]
                         }
                     ],
-                    creationContext: {},
                     level: 0,
                     questionPartsCorrect: 0,
                     questionPartsIncorrect: 0,
@@ -3489,7 +3332,6 @@ export const mockMyAssignments = [
                             ]
                         }
                     ],
-                    creationContext: {},
                     level: 0,
                     questionPartsCorrect: 0,
                     questionPartsIncorrect: 0,
@@ -6305,7 +6147,6 @@ const gameboardContents = {
                         ]
                     }
                 ],
-                creationContext: {},
                 level: 0,
                 questionPartsCorrect: 0,
                 questionPartsIncorrect: 0,
@@ -6348,7 +6189,6 @@ const gameboardContents = {
                         ]
                     }
                 ],
-                creationContext: {},
                 level: 0,
                 questionPartsCorrect: 0,
                 questionPartsIncorrect: 0,
@@ -6390,7 +6230,6 @@ const gameboardContents = {
                         ]
                     }
                 ],
-                creationContext: {},
                 level: 0,
                 questionPartsCorrect: 0,
                 questionPartsIncorrect: 0,
@@ -6432,7 +6271,6 @@ const gameboardContents = {
                         ]
                     }
                 ],
-                creationContext: {},
                 level: 0,
                 questionPartsCorrect: 0,
                 questionPartsIncorrect: 0,
@@ -6474,7 +6312,6 @@ const gameboardContents = {
                         ]
                     }
                 ],
-                creationContext: {},
                 level: 0,
                 questionPartsCorrect: 0,
                 questionPartsIncorrect: 0,
@@ -6559,7 +6396,6 @@ const gameboardContents = {
                         ]
                     }
                 ],
-                creationContext: {},
                 level: 0,
                 questionPartsCorrect: 0,
                 questionPartsIncorrect: 0,
@@ -6602,7 +6438,6 @@ const gameboardContents = {
                         ]
                     }
                 ],
-                creationContext: {},
                 level: 0,
                 questionPartsCorrect: 0,
                 questionPartsIncorrect: 0,
@@ -6644,7 +6479,6 @@ const gameboardContents = {
                         ]
                     }
                 ],
-                creationContext: {},
                 level: 0,
                 questionPartsCorrect: 0,
                 questionPartsIncorrect: 0,
@@ -6686,7 +6520,6 @@ const gameboardContents = {
                         ]
                     }
                 ],
-                creationContext: {},
                 level: 0,
                 questionPartsCorrect: 0,
                 questionPartsIncorrect: 0,
@@ -6728,7 +6561,6 @@ const gameboardContents = {
                         ]
                     }
                 ],
-                creationContext: {},
                 level: 0,
                 questionPartsCorrect: 0,
                 questionPartsIncorrect: 0,
@@ -6805,7 +6637,6 @@ const gameboardContents = {
                         ]
                     }
                 ],
-                creationContext: {},
                 level: 0,
                 questionPartsCorrect: 0,
                 questionPartsIncorrect: 0,
@@ -6844,7 +6675,6 @@ const gameboardContents = {
                         ]
                     }
                 ],
-                creationContext: {},
                 level: 0,
                 questionPartsCorrect: 0,
                 questionPartsIncorrect: 0,
@@ -6912,7 +6742,6 @@ const gameboardContents = {
                     "fields",
                     "gravitational"
                 ],
-                creationContext: {},
                 level: 6,
                 questionPartsCorrect: 0,
                 questionPartsIncorrect: 0,
@@ -6956,7 +6785,6 @@ const gameboardContents = {
                         ]
                     }
                 ],
-                creationContext: {},
                 level: 0,
                 questionPartsCorrect: 0,
                 questionPartsIncorrect: 0,
@@ -7000,7 +6828,6 @@ const gameboardContents = {
                         ]
                     }
                 ],
-                creationContext: {},
                 level: 0,
                 questionPartsCorrect: 0,
                 questionPartsIncorrect: 0,
@@ -7044,7 +6871,6 @@ const gameboardContents = {
                         ]
                     }
                 ],
-                creationContext: {},
                 level: 0,
                 questionPartsCorrect: 0,
                 questionPartsIncorrect: 0,
@@ -7084,7 +6910,6 @@ const gameboardContents = {
                         ]
                     }
                 ],
-                creationContext: {},
                 level: 0,
                 questionPartsCorrect: 0,
                 questionPartsIncorrect: 0,
@@ -7125,7 +6950,6 @@ const gameboardContents = {
                         ]
                     }
                 ],
-                creationContext: {},
                 level: 0,
                 questionPartsCorrect: 0,
                 questionPartsIncorrect: 0,
@@ -7167,7 +6991,6 @@ const gameboardContents = {
                         ]
                     }
                 ],
-                creationContext: {},
                 level: 0,
                 questionPartsCorrect: 0,
                 questionPartsIncorrect: 0,
@@ -7208,7 +7031,6 @@ const gameboardContents = {
                         ]
                     }
                 ],
-                creationContext: {},
                 level: 4,
                 questionPartsCorrect: 0,
                 questionPartsIncorrect: 0,
@@ -7253,7 +7075,6 @@ const gameboardContents = {
                         ]
                     }
                 ],
-                creationContext: {},
                 level: 0,
                 questionPartsCorrect: 0,
                 questionPartsIncorrect: 0,
@@ -7295,7 +7116,6 @@ const gameboardContents = {
                         ]
                     }
                 ],
-                creationContext: {},
                 level: 0,
                 questionPartsCorrect: 0,
                 questionPartsIncorrect: 0,
