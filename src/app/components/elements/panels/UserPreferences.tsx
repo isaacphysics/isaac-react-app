@@ -2,41 +2,48 @@ import React from "react";
 import { DisplaySettings } from "../../../../IsaacAppTypes";
 import { MyAccountTab } from "./MyAccountTab";
 import { Alert, Label } from "reactstrap";
-import { LightnessTheme, lightnessThemes, useLightnessTheme } from "../../../services/theme";
+import { LightnessTheme, lightnessThemes } from "../../../services/theme";
 import classNames from "classnames";
 import { Link } from "react-router-dom";
+import { RevisionModeInput } from "./UserBetaFeatures";
 
-interface UserThemeProps {
+interface UserPreferencesProps {
+    displaySettings: DisplaySettings;
     setDisplaySettings: (ds: DisplaySettings | ((oldDs?: DisplaySettings) => DisplaySettings)) => void;
+    editingOtherUser: boolean;
 }
 
 interface ThemeSelectorProps {
     theme: LightnessTheme;
-    isCurrentTheme: boolean;
+    isSelected: boolean;
     onChange: () => void;
 }
 
-const ThemeSelector = ({theme, isCurrentTheme, onChange}: ThemeSelectorProps) => {
-    return <button type={isCurrentTheme ? "button" : "submit"} className={classNames("d-flex flex-column gap-2 theme-preview", { "active": isCurrentTheme })} onClick={() => !isCurrentTheme && onChange()}>
+const ThemeSelector = ({theme, isSelected, onChange}: ThemeSelectorProps) => {
+    return <button type="button" aria-pressed={isSelected} className={classNames("d-flex flex-column gap-2 theme-preview", { "active": isSelected })} onClick={() => !isSelected && onChange()}>
         <img id={theme.value} src={theme.value === "light" ? "/assets/phy/theming/theme-preview-light.svg" : "/assets/phy/theming/theme-preview-dark.svg"} alt={theme.displayName} />
         <Label htmlFor={theme.value}>{theme.displayName}</Label>
     </button>;
 };
 
-export const UserTheme = ({setDisplaySettings}: UserThemeProps) => {
-    const currentTheme = useLightnessTheme();
-
+export const UserPreferences = ({displaySettings, setDisplaySettings, editingOtherUser}: UserPreferencesProps) => {
     return <MyAccountTab
         leftColumn={<>
-            <h2 className="h3">Theme</h2>
+            <h2 className="h3">Preferences</h2>
         </>}
         rightColumn={<>
+            {!editingOtherUser && <section className="mb-4">
+                <h3 className="h4 mb-3">Revision mode</h3>
+                <b><RevisionModeInput displaySettings={displaySettings} setDisplaySettings={setDisplaySettings}/></b>
+                <p id="revision-helptext">{`This feature lets you answer questions again, even if you've answered them before. It's useful if you are reviewing a topic before a test or exam.`}</p>
+            </section>}
+            <h3 className="h4">Theme</h3>
             <span>Here you can select your preferred site theme.</span>
             <div className="d-flex gap-4 mt-4">
                 {Object.values(lightnessThemes).map((theme) => <ThemeSelector 
                     key={theme.value}
                     theme={theme}
-                    isCurrentTheme={theme.value === currentTheme.value}
+                    isSelected={theme.value === (displaySettings.DARK_MODE ? "dark" : "light")}
                     onChange={() => setDisplaySettings?.(prev => ({...prev, DARK_MODE: theme.value === "dark"}))}
                 />)}
             </div>

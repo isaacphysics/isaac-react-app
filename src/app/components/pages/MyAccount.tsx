@@ -64,7 +64,7 @@ import {showEmailChangeModal} from "../elements/modals/EmailChangeModal";
 import { PageContainer } from '../elements/layout/PageContainer';
 import { MyAccountSidebar } from '../elements/sidebar/MyAccountSidebar';
 import { MyAdaSidebar } from '../elements/sidebar/MyAdaSidebar';
-import { UserTheme } from '../elements/panels/UserTheme';
+import { UserPreferences } from '../elements/panels/UserPreferences';
 
 // Avoid loading the (large) QRCode library unless necessary:
 const UserMFA = lazy(() => import("../elements/panels/UserMFA"));
@@ -471,13 +471,13 @@ export const MyAccount = ({user}: AccountPageProps) => {
                                     userAuthSettings={userAuthSettings}
                                 />
                             </TabPane>}
-                            {!isTabHidden(ACCOUNT_TAB.theme) && <TabPane
-                                tabId={ACCOUNT_TAB.theme}
+                            {!isTabHidden(ACCOUNT_TAB.preferences) && <TabPane
+                                tabId={ACCOUNT_TAB.preferences}
                                 role="tabpanel"
-                                id={accountPanelId(ACCOUNT_TAB.theme)}
-                                aria-labelledby={accountTabId(ACCOUNT_TAB.theme)}
+                                id={accountPanelId(ACCOUNT_TAB.preferences)}
+                                aria-labelledby={accountTabId(ACCOUNT_TAB.preferences)}
                             >
-                                <UserTheme setDisplaySettings={setDisplaySettings} />
+                                <UserPreferences displaySettings={myUserPreferences?.DISPLAY_SETTING ?? {}} setDisplaySettings={setDisplaySettings} editingOtherUser={editingOtherUser} />
                             </TabPane>}
                             {!isTabHidden(ACCOUNT_TAB.passwordreset) && <TabPane
                                 tabId={ACCOUNT_TAB.passwordreset}
