@@ -6,10 +6,10 @@ import {above, EventStatusFilter, EventTypeFilter, HUMAN_STAGES, HUMAN_SUBJECTS,
 import { NewsCard } from "../../elements/cards/NewsCard";
 import { ShowLoadingQuery } from "../../handlers/ShowLoadingQuery";
 import { EventCard } from "../../elements/cards/EventCard";
-import { StudentDashboard } from "../../elements/StudentDashboard";
+import { StudentDashboardPanels } from "../../elements/StudentDashboard";
 import { CustomListViewItemProps, ListViewCards, transformItemsForCustomListView } from "../../elements/list-groups/ListView";
 import { Spacer } from "../../elements/Spacer";
-import { TeacherDashboard } from "../../elements/TeacherDashboard";
+import { TeacherDashboardPanels } from "../../elements/TeacherDashboard";
 import { DashboardHeader, DashboardView } from "../../elements/DashboardHeader";
 
 interface HomepageHeroCardProps extends CardProps {
@@ -188,8 +188,8 @@ export const HomepagePhy = () => {
                 {isLoggedIn(user) && <div className="dashboard w-100">
                     <DashboardHeader dashboardView={dashboardView} setDashboardView={setDashboardView} />
                     {isTutorOrAbove(user) && dashboardView === "teacher"
-                        ? <TeacherDashboard assignments={assignmentsSetByMe} quizzes={isTutor(user) ? [] : quizzesSetByMe} groups={groups} />
-                        : <StudentDashboard assignments={myAssignments} quizAssignments={myQuizAssignments} streakRecord={streakRecord} groups={groups} />}
+                        ? <TeacherDashboardPanels assignments={assignmentsSetByMe} quizzes={isTutor(user) ? [] : quizzesSetByMe} groups={groups} />
+                        : <StudentDashboardPanels assignments={myAssignments} quizAssignments={myQuizAssignments} streakRecord={streakRecord} groups={groups} />}
                 </div>}
             </section>
             <section id="homepage-hero">

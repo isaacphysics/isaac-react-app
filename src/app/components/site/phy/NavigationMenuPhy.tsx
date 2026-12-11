@@ -9,7 +9,7 @@ import { LoginLogoutButton } from "./HeaderPhy";
 import { Link, useNavigate } from "react-router-dom";
 import { HoverableNavigationContext, PageContextState } from "../../../../IsaacAppTypes";
 import max from "lodash/max";
-import { studentMyIsaacLinks, teacherMyIsaacLinks, MyIsaacLinkContent } from "../../elements/MyIsaacLinks";
+import { studentMyIsaacLinks, teacherMyIsaacLinks, MyIsaacLinkContent } from "../../elements/MyIsaac";
 
 interface NavigationDropdownProps extends Omit<DropdownProps, "title"> {
     title: React.ReactNode;

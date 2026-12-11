@@ -11,7 +11,7 @@ import { AppGroup } from '../../../IsaacAppTypes';
 import { useStatefulElementRef } from './markup/portals/utils';
 import { ScrollShadows } from './ScrollShadows';
 import { ShowLoading } from '../handlers/ShowLoading';
-import { teacherMyIsaacLinks, MyIsaacDashboardPanel } from './MyIsaacLinks';
+import { teacherMyIsaacLinks, MyIsaacDashboardPanel } from './MyIsaac';
 
 interface GroupsPanelProps {
     groups?: AppGroup[];
@@ -122,9 +122,9 @@ const BooksPanel = () => {
     </div>;
 };
 
-type TeacherDashboardProps = GroupsPanelProps & AssignmentsPanelProps;
+type TeacherDashboardPanelsProps = GroupsPanelProps & AssignmentsPanelProps;
 
-export const TeacherDashboard = ({ assignments, quizzes, groups }: TeacherDashboardProps) => {
+export const TeacherDashboardPanels = ({ assignments, quizzes, groups }: TeacherDashboardPanelsProps) => {
     const deviceSize = useDeviceSize();
     const user = useAppSelector(selectors.user.orNull);
     const myIsaacLinks = teacherMyIsaacLinks(isTutor(user));

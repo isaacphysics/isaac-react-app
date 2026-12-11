@@ -10,7 +10,7 @@ import { AppGroup, UserSnapshot } from '../../../IsaacAppTypes';
 import { authenticateWithTokenAfterPrompt } from './panels/TeacherConnections';
 import { getFriendlyDaysUntil } from './DateString';
 import { FeatureFlag, useFeatureFlag } from '../../services/featureFlag';
-import { studentMyIsaacLinks, MyIsaacDashboardPanel } from './MyIsaacLinks';
+import { studentMyIsaacLinks, MyIsaacDashboardPanel } from './MyIsaac';
 
 const GroupJoinPanel = () => {
     const user = useAppSelector(selectors.user.orNull);
@@ -186,9 +186,9 @@ const CurrentWorkPanel = ({assignments, quizAssignments, groups}: CurrentWorkPan
     </div>;
 };
 
-type StudentDashboardProps = CurrentWorkPanelProps & DashboardStreakPanelProps;
+type StudentDashboardPanelsProps = CurrentWorkPanelProps & DashboardStreakPanelProps;
 
-export const StudentDashboard = ({assignments, quizAssignments, streakRecord, groups}: StudentDashboardProps) => {
+export const StudentDashboardPanels = ({assignments, quizAssignments, streakRecord, groups}: StudentDashboardPanelsProps) => {
     const deviceSize = useDeviceSize();
 
     const {all: _, assignmentsCount, quizzesCount} = getAllSortedWorkToDo(assignments, quizAssignments);
