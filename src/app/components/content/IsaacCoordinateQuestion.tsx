@@ -11,7 +11,7 @@ import { Markup } from "../elements/markup";
 // Custom input component for coordinates
 interface CoordinateInputProps {
     value: Immutable<CoordinateItemDTO>;
-    placeholderValues: Nullable<string[]>;
+    placeholderValues?: string[];
     useBrackets: boolean;
     separator: string;
     prefixes?: string[];
@@ -22,12 +22,12 @@ interface CoordinateInputProps {
     remove?: () => void;
 }
 
-export const coordinateInputValidator = (input: Nullable<(readonly string[])[]>) => {
+export const coordinateInputValidator = (input: (readonly string[])[]) => {
     const errors: string[] = [];
     const allBadChars: string[] = [];
     let containsComma = false;
     let containsOperator = false;
-    input?.forEach((coordinate) => {
+    input.forEach((coordinate) => {
         coordinate.forEach((value) => {
             if (value.includes(",")) {
                 containsComma = true;
@@ -199,7 +199,7 @@ const IsaacCoordinateQuestion = ({doc, questionId, readonly}: IsaacQuestionProps
                 }
             />
         ))}
-        <QuestionInputValidation userInput={currentAttempt?.items?.map(answer => answer.coordinates ?? [])} validator={coordinateInputValidator}/>
+        <QuestionInputValidation userInput={currentAttempt?.items?.map(answer => answer.coordinates ?? []) ?? []} validator={coordinateInputValidator}/>
         {!doc.numberOfCoordinates && <Button color="secondary" size="sm" className="mt-3" onClick={addCoord}>
             {doc.buttonText ? <Markup encoding="latex">{doc.buttonText}</Markup> : "Add coordinate"}
         </Button>}
