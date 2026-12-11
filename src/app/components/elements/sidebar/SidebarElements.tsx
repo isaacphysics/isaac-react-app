@@ -35,7 +35,7 @@ export const CompletionKey = () => {
 
 interface FilterCheckboxProps extends React.HTMLAttributes<HTMLElement> {
     tag: Tag;
-    conceptFilters: Nullable<Tag[]>;
+    conceptFilters: Tag[];
     setConceptFilters: React.Dispatch<React.SetStateAction<Tag[]>>;
     tagCounts?: Record<string, number>;
     incompatibleTags?: Tag[]; // tags that are removed when this tag is added
@@ -49,22 +49,21 @@ interface FilterCheckboxProps extends React.HTMLAttributes<HTMLElement> {
 
 export const FilterCheckbox = (props : FilterCheckboxProps) => {
     const {tag, conceptFilters, setConceptFilters, tagCounts, checkboxStyle, incompatibleTags, dependentTags, baseTag, partial, partiallySelected, ...rest} = props;
-    const [checked, setChecked] = useState(!!conceptFilters?.includes(tag));
+    const [checked, setChecked] = useState(conceptFilters.includes(tag));
     const pageContext = useAppSelector(selectors.pageContext.context);
 
     useEffect(() => {
-        setChecked(!!conceptFilters?.includes(tag));
+        setChecked(conceptFilters.includes(tag));
     }, [conceptFilters, tag]);
 
     const handleCheckboxChange = (checked: boolean) => {
         // Reselect base tag if all children are deselected
         const siblingTags = tag.type === TAG_LEVEL.field && tag.parent ? tags.getChildren(tag.parent).filter(t => t !== tag) : [];
-        const reselectBaseTag = baseTag?.id === tag.parent && siblingTags.every(t => !conceptFilters?.includes(t));
+        const reselectBaseTag = baseTag?.id === tag.parent && siblingTags.every(t => !conceptFilters.includes(t));
 
-        const currentFilters = conceptFilters ?? [];
         const newConceptFilters = checked
-            ? [...currentFilters.filter(c => !incompatibleTags?.includes(c)), ...(!partiallySelected ? [tag] : [])]
-            : [...currentFilters.filter(c => ![tag, ...(dependentTags ?? [])].includes(c)), ...(reselectBaseTag && baseTag ? [baseTag] : [])];
+            ? [...conceptFilters.filter(c => !incompatibleTags?.includes(c)), ...(!partiallySelected ? [tag] : [])]
+            : [...conceptFilters.filter(c => ![tag, ...(dependentTags ?? [])].includes(c)), ...(reselectBaseTag && baseTag ? [baseTag] : [])];
         setConceptFilters(newConceptFilters.length > 0 ? [...new Set(newConceptFilters)] : (baseTag ? [baseTag] : []));
     };
 
@@ -94,7 +93,7 @@ export const AllFiltersCheckbox = (props: Omit<FilterCheckboxProps, "tag"> & {fo
     const pageContext = useAppSelector(selectors.pageContext.context);
 
     return <StyledTabPicker
-        id="all" checked={forceEnabled || !conceptFilters?.length}
+        id="all" checked={forceEnabled || !conceptFilters.length}
         checkboxTitle="All"
         className={className}
         count={tagCounts &&
@@ -111,7 +110,7 @@ export const AllFiltersCheckbox = (props: Omit<FilterCheckboxProps, "tag"> & {fo
                 return;
             }
             if (e.target.checked) {
-                setPreviousFilters(conceptFilters ?? []);
+                setPreviousFilters(conceptFilters);
                 setConceptFilters([]);
             } else {
                 setConceptFilters(previousFilters);

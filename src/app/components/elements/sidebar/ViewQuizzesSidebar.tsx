@@ -14,7 +14,7 @@ import { SearchInputWithIcon } from "../SearchInputs";
 interface ViewQuizzesSidebarProps extends ContentSidebarProps {
     filterText: string;
     setFilterText: Dispatch<SetStateAction<string>>;
-    filterTags?: Tag[];
+    filterTags: Tag[];
     setFilterTags: Dispatch<SetStateAction<Tag[]>>;
     tagCounts: Record<string, number>;
     filterStages?: Stage[];
