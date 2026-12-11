@@ -212,4 +212,4 @@ export const addUrlParams = (url: string, params: string): string => {
     return `${base}${separator}${trimmedParams}${hash}`;
 };
 
-export const getUrlPath = (url: string): string => url.split(/[?#]/)[0];
+export const getBaseUrl = (url: string): string => url.split(/[?#]/)[0];

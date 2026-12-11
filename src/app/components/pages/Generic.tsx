@@ -2,7 +2,7 @@ import React, {useEffect} from "react";
 import {Col, Row} from "reactstrap";
 import {ContentSummaryDTO, GameboardDTO} from "../../../IsaacApiTypes";
 import {IsaacContent} from "../content/IsaacContent";
-import {getUrlPath, isAda, isPhy, showWildcard, siteSpecific, useContextFromContentObjectTags, useUrlHashValue} from "../../services";
+import {getBaseUrl, isAda, isPhy, showWildcard, siteSpecific, useContextFromContentObjectTags, useUrlHashValue} from "../../services";
 import {useParams} from "react-router-dom";
 import {RelatedContent} from "../elements/RelatedContent";
 import {TitleAndBreadcrumb} from "../elements/TitleAndBreadcrumb";
@@ -39,7 +39,7 @@ const SciSidebar = ({pageId, tags, gameboard, relatedContent, ...sidebarProps}: 
     if (tags?.includes("news")) {
         return <NewsSidebar {...sidebarProps} />;
     }
-    if (gameboard?.id && showWildcard(gameboard) && gameboard.wildCard?.url && getUrlPath(gameboard.wildCard.url) === window.location.pathname) {
+    if (gameboard?.id && showWildcard(gameboard) && gameboard.wildCard?.url && getBaseUrl(gameboard.wildCard.url) === window.location.pathname) {
         const urlParams = new URLSearchParams(location.search);
         const linkedBookSection = [urlParams.get("book") ?? "", urlParams.get("section") ?? ""];
         return <GameboardContentSidebar id={gameboard.id} title={gameboard.title || ""} questions={gameboard.contents || []} wildCard={gameboard.wildCard} currentContentId={pageId} linkedBookSection={linkedBookSection} {...sidebarProps} />;
