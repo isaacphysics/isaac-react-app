@@ -8,16 +8,16 @@ import { WithLinkableSetting } from "../WithLinkableSetting";
 import { selectors, useAppSelector } from "../../../state";
 
 interface RevisionModeInputProps {
-    displaySettings: DisplaySettings;
+    displaySettings: Nullable<DisplaySettings>;
     setDisplaySettings: (ds: DisplaySettings | ((oldDs?: DisplaySettings) => DisplaySettings)) => void;
 }
 interface UserBetaFeaturesProps extends RevisionModeInputProps{
-    consentSettings: UserConsent;
+    consentSettings: Nullable<UserConsent>;
     setConsentSettings: (cs: UserConsent | ((oldUC?: UserConsent) => UserConsent)) => void;
 }
 
 export const RevisionModeInput = ({displaySettings, setDisplaySettings}: RevisionModeInputProps) => {
-    return <StyledCheckbox checked={displaySettings.HIDE_QUESTION_ATTEMPTS ?? false}
+    return <StyledCheckbox checked={displaySettings?.HIDE_QUESTION_ATTEMPTS ?? false}
         onChange={e => {
             setDisplaySettings((oldDs) => ({...oldDs, HIDE_QUESTION_ATTEMPTS: e.target.checked}));
         }}
@@ -47,7 +47,7 @@ export const UserBetaFeatures = ({ displaySettings, setDisplaySettings, consentS
             }
 
             {isPhy && <WithLinkableSetting id={"show-chem-text-entry"}>
-                <StyledCheckbox checked={displaySettings.CHEM_TEXT_ENTRY ?? false}
+                <StyledCheckbox checked={displaySettings?.CHEM_TEXT_ENTRY ?? false}
                     onChange={e => {
                         setDisplaySettings((oldDs) => ({...oldDs, CHEM_TEXT_ENTRY: e.target.checked}));
                     }}
@@ -63,7 +63,7 @@ export const UserBetaFeatures = ({ displaySettings, setDisplaySettings, consentS
             {(isStaff(user) || (isAda && !isUnder13(user))) && <>
                 <div className="pt-2"/>
                 <WithLinkableSetting id={"consent-to-openai-marking-feature"}>
-                    <StyledCheckbox checked={consentSettings.OPENAI ?? false}
+                    <StyledCheckbox checked={consentSettings?.OPENAI ?? false}
                         onChange={e => {
                             setConsentSettings((oldCS) => ({...oldCS, OPENAI: e.target.checked}));
                         }}

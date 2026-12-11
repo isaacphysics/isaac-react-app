@@ -11,7 +11,7 @@ import { Markup } from "../elements/markup";
 // Custom input component for coordinates
 interface CoordinateInputProps {
     value: Immutable<CoordinateItemDTO>;
-    placeholderValues: string[];
+    placeholderValues?: string[];
     useBrackets: boolean;
     separator: string;
     prefixes?: string[];
@@ -99,7 +99,7 @@ const CoordinateInput = (props: CoordinateInputProps) => {
                 <Input
                     type="text"
                     className="force-print"
-                    placeholder={placeholderValues[i] ?? ""}
+                    placeholder={placeholderValues?.[i] ?? ""}
                     value={coordItemToValue(value, i)}
                     onChange={event => onChange(updateCoordItem(value, event.target.value, i, numberOfDimensions))}
                     readOnly={readonly}
@@ -184,7 +184,7 @@ const IsaacCoordinateQuestion = ({doc, questionId, readonly}: IsaacQuestionProps
         {displayedCoordinates.map((item, index) => (
             <CoordinateInput
                 key={index}
-                placeholderValues={doc.placeholderValues ?? []}
+                placeholderValues={doc.placeholderValues}
                 useBrackets={doc.useBrackets ?? true}
                 separator={doc.separator ?? ","}
                 prefixes={doc.prefixes}

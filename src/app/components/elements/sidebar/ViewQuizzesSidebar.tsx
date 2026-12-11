@@ -14,7 +14,7 @@ import { SearchInputWithIcon } from "../SearchInputs";
 interface ViewQuizzesSidebarProps extends ContentSidebarProps {
     filterText: string;
     setFilterText: Dispatch<SetStateAction<string>>;
-    filterTags?: Tag[];
+    filterTags: Tag[];
     setFilterTags: Dispatch<SetStateAction<Tag[]>>;
     tagCounts: Record<string, number>;
     filterStages?: Stage[];
@@ -89,14 +89,14 @@ export const ViewQuizzesSidebar = (props: ViewQuizzesSidebarProps) => {
                 <ul className="ps-2">
                     <li>
                         <AllFiltersCheckbox
-                            conceptFilters={filterTags ?? []} setConceptFilters={setFilterTags} tagCounts={tagCounts} baseTag={subjectTag}
+                            conceptFilters={filterTags} setConceptFilters={setFilterTags} tagCounts={tagCounts} baseTag={subjectTag}
                         />
                     </li>
                     <div className="section-divider-small"/>
                     {fields.filter(tag => tagCounts[tag.id] > 0)
                         .map((tag, j) => <li key={j} >
                             <FilterCheckbox
-                                tag={tag} conceptFilters={filterTags ?? []} setConceptFilters={setFilterTags}
+                                tag={tag} conceptFilters={filterTags} setConceptFilters={setFilterTags}
                                 tagCounts={tagCounts} incompatibleTags={[subjectTag]}
                             />
                         </li>)}
