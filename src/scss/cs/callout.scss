@@ -1,0 +1,40 @@
+.image-callout {
+  @extend .my-3;
+  display: flex;
+  align-items: center;
+  gap: 1.5rem;
+  padding: 1rem 1.5rem;
+  border-left: 6px solid;
+  border-radius: 0 0.5rem 0.5rem 0;
+  background-color: rgba($pink-300, 0.15);
+  border-left-color: $pink-100;
+
+  .image-callout-image-container {
+    flex: 0 0 auto;
+    width: 110px;
+  }
+
+  .image-callout-image {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+
+  .image-callout-text {
+    flex: 1 1 auto;
+    min-width: 0;
+
+    > :last-child {
+      margin-bottom: 0;
+    }
+  }
+
+  @include media-breakpoint-down(sm) {
+    gap: 1rem;
+    padding: 1rem;
+
+    .image-callout-image-container {
+      width: 72px;
+    }
+  }
+}

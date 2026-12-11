@@ -20,6 +20,7 @@ import {isQuestion} from "../../services";
 import {IsaacCodeTabs} from "./IsaacCodeTabs";
 import {IsaacInteractiveCodeSnippet} from "./IsaacInteractiveCodeSnippet";
 import {IsaacCallout} from "./IsaacCallout";
+import {IsaacImageCallout} from "./IsaacImageCallout";
 import InlineContextProvider from "../elements/InlineContextProvider";
 import { useLocation } from "react-router";
 import { DesmosEmbedding } from "./DesmosEmbedding";
@@ -83,6 +84,7 @@ export const IsaacContent = (props: IsaacContentProps) => {
             case "codeSnippet": selectedComponent = <Suspense fallback={<div>Loading...</div>}> <IsaacCodeSnippet {...props} key={props.doc.id} /> </Suspense>; break;
             case "interactiveCodeSnippet": selectedComponent = <IsaacInteractiveCodeSnippet {...props} key={props.doc.id} />; break;
             case "glossaryTerm": selectedComponent = <IsaacGlossaryTerm {...props} key={props.doc.id} />; break;
+            case "isaacImageCallout": selectedComponent = <IsaacImageCallout {...props} key={props.doc.id} />; break;
             case "isaacFeaturedProfile": selectedComponent = <IsaacFeaturedProfile {...props} key={props.doc.id} />; break;
             case "isaacQuestion": selectedComponent = <IsaacQuickQuestion {...props} key={props.doc.id} />; break;
             case "anvilApp": selectedComponent = <AnvilApp {...props} key={props.doc.id} />; break;
