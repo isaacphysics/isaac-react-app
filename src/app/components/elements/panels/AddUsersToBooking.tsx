@@ -17,9 +17,8 @@ import { Form, Row, Col, Label, Input, Table, Button } from "reactstrap";
 
 interface AddUsersToBookingProps {
     event: AugmentedEvent;
-    eventBookingUserIds?: number[];
+    eventBookingUserIds: number[];
 }
-
 export const AddUsersToBooking = ({event, eventBookingUserIds}: AddUsersToBookingProps) => {
     const dispatch = useAppDispatch();
 
