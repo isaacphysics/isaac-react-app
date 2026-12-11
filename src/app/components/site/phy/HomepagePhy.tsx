@@ -158,14 +158,14 @@ export const HomepagePhy = () => {
 
     useEffect(() => {
         if (dashboardView === "teacher" && (!isDefined(assignmentsSetByMe) || !isDefined(quizzesSetByMe) || !isDefined(groups))) {
-            getAssignmentsSetByMe(undefined);
-            getGroups(false);
+            void getAssignmentsSetByMe(undefined);
+            void getGroups(false);
             if (!isTutor(user)) {
-                getQuizzesSetByMe(undefined);
+                void getQuizzesSetByMe(undefined);
             }
         } else if (dashboardView === "student" && (!isDefined(myAssignments) || !isDefined(myQuizAssignments))) {
-            getMyAssignments(undefined);
-            getMyQuizAssignments(undefined);
+            void getMyAssignments(undefined);
+            void getMyQuizAssignments(undefined);
         }
     }, [dashboardView]);
 
