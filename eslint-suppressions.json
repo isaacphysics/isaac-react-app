@@ -97,11 +97,6 @@
       "count": 2
     }
   },
-  "src/app/components/elements/StudentDashboard.tsx": {
-    "@typescript-eslint/no-floating-promises": {
-      "count": 1
-    }
-  },
   "src/app/components/elements/TitleAndBreadcrumb.tsx": {
     "@stylistic/indent": {
       "count": 1
@@ -560,9 +555,6 @@
   "src/app/components/site/phy/HomepagePhy.tsx": {
     "@eslint-react/exhaustive-deps": {
       "count": 1
-    },
-    "@typescript-eslint/no-floating-promises": {
-      "count": 5
     }
   },
   "src/app/components/site/phy/NavigationMenuPhy.tsx": {

@@ -3,12 +3,13 @@ import { Accordion, AccordionBody, AccordionHeader, AccordionItem, Badge, Dropdo
 import { Spacer } from "../../elements/Spacer";
 import { MainSearchInput } from "../../elements/SearchInputs";
 import classNames from "classnames";
-import { HUMAN_STAGES, HUMAN_SUBJECTS, LearningStage, PATHS, PHY_NAV_STAGES, PHY_NAV_SUBJECTS, Subject, above, below, ifKeyIsEnter, isFullyDefinedContext, isSingleStageContext, isStudent, isTutor, isTutorOrAbove, isValidStageSubjectPair, useDeviceSize, useUserNotifications } from "../../../services";
+import { HUMAN_STAGES, HUMAN_SUBJECTS, LearningStage, PHY_NAV_STAGES, PHY_NAV_SUBJECTS, Subject, above, below, ifKeyIsEnter, isFullyDefinedContext, isSingleStageContext, isStudent, isTutor, isTutorOrAbove, isValidStageSubjectPair, useDeviceSize, useUserNotifications } from "../../../services";
 import { selectors, useAppSelector } from "../../../state";
 import { LoginLogoutButton } from "./HeaderPhy";
 import { Link, useNavigate } from "react-router-dom";
 import { HoverableNavigationContext, PageContextState } from "../../../../IsaacAppTypes";
 import max from "lodash/max";
+import { studentMyIsaacLinks, teacherMyIsaacLinks, MyIsaacLinkContent } from "../../elements/MyIsaac";
 
 interface NavigationDropdownProps extends Omit<DropdownProps, "title"> {
     title: React.ReactNode;
@@ -312,23 +313,9 @@ const ContentNavProfile = ({toggleMenu}: {toggleMenu: () => void}) => {
 
                         {isTutorOrAbove(user) && <div className="nav-list-title pt-2 pt-sm-0">STUDENT</div>}
                         <ul className="plain-list flex-grow-1">
-                            <NavigationItemClose href={PATHS.MY_GAMEBOARDS}>
-                                My saved decks
-                            </NavigationItemClose>
-                            <NavigationItemClose href={PATHS.BOOKMARKS}>
-                                My bookmarks
-                            </NavigationItemClose>
-                            <NavigationItemClose href="/assignments" className="d-flex align-items-center">
-                                My assignments
-                                {workCounts.assignments > 0 && <Badge className="rounded-pill ms-2 h-max-content">{workCounts.assignments > 99 ? "99+" : workCounts.assignments}</Badge>}
-                            </NavigationItemClose>
-                            <NavigationItemClose href="/tests" className="d-flex align-items-center">
-                                My tests
-                                {workCounts.tests > 0 && <Badge className="rounded-pill ms-2 h-max-content">{workCounts.tests > 99 ? "99+" : workCounts.tests}</Badge>}
-                            </NavigationItemClose>
-                            <NavigationItemClose href="/progress">
-                                My progress
-                            </NavigationItemClose>
+                            {studentMyIsaacLinks(workCounts).map(link => <NavigationItemClose key={link.to} href={link.to} className="align-items-center">
+                                <MyIsaacLinkContent link={link} />
+                            </NavigationItemClose>)}
                         </ul>
 
                         {(above['sm'](deviceSize) || isStudent(user)) && <>
@@ -353,25 +340,9 @@ const ContentNavProfile = ({toggleMenu}: {toggleMenu: () => void}) => {
                         <div className="flex-grow-1">
                             <div className="nav-list-title pt-2 pt-sm-0">{isTutor(user) ? "TUTOR" : "TEACHER"}</div>
                             <ul className="plain-list">
-                                {isTutor(user)
-                                    ? <NavigationItemClose href="/tutor_features">
-                                        Tutor features
-                                    </NavigationItemClose>
-                                    : <NavigationItemClose href="/teacher_features">
-                                        Teacher features
-                                    </NavigationItemClose>}
-                                <NavigationItemClose href="/groups">
-                                    Manage groups
-                                </NavigationItemClose>
-                                <NavigationItemClose href="/question_deck_builder">
-                                    Create a question deck
-                                </NavigationItemClose>
-                                <NavigationItemClose href="/assigned">
-                                    Set / manage work
-                                </NavigationItemClose>
-                                <NavigationItemClose href="/assignment_progress">
-                                    Assignment progress
-                                </NavigationItemClose>
+                                {teacherMyIsaacLinks(isTutor(user)).map(link => <NavigationItemClose key={link.to} href={link.to}>
+                                    <MyIsaacLinkContent link={link} />
+                                </NavigationItemClose>)}
                             </ul>
                         </div>
                     </>}

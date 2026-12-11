@@ -6,11 +6,11 @@ import {above, EventStatusFilter, EventTypeFilter, HUMAN_STAGES, HUMAN_SUBJECTS,
 import { NewsCard } from "../../elements/cards/NewsCard";
 import { ShowLoadingQuery } from "../../handlers/ShowLoadingQuery";
 import { EventCard } from "../../elements/cards/EventCard";
-import { StudentDashboard } from "../../elements/StudentDashboard";
+import { StudentDashboardPanels } from "../../elements/StudentDashboard";
 import { CustomListViewItemProps, ListViewCards, transformItemsForCustomListView } from "../../elements/list-groups/ListView";
 import { Spacer } from "../../elements/Spacer";
-import { TeacherDashboard } from "../../elements/TeacherDashboard";
-import { DashboardView } from "../../elements/DashboardHeader";
+import { TeacherDashboardPanels } from "../../elements/TeacherDashboard";
+import { DashboardHeader, DashboardView } from "../../elements/DashboardHeader";
 
 interface HomepageHeroCardProps extends CardProps {
     title?: string;
@@ -158,14 +158,14 @@ export const HomepagePhy = () => {
 
     useEffect(() => {
         if (dashboardView === "teacher" && (!isDefined(assignmentsSetByMe) || !isDefined(quizzesSetByMe) || !isDefined(groups))) {
-            getAssignmentsSetByMe(undefined);
-            getGroups(false);
+            void getAssignmentsSetByMe(undefined);
+            void getGroups(false);
             if (!isTutor(user)) {
-                getQuizzesSetByMe(undefined);
+                void getQuizzesSetByMe(undefined);
             }
         } else if (dashboardView === "student" && (!isDefined(myAssignments) || !isDefined(myQuizAssignments))) {
-            getMyAssignments(undefined);
-            getMyQuizAssignments(undefined);
+            void getMyAssignments(undefined);
+            void getMyQuizAssignments(undefined);
         }
     }, [dashboardView]);
 
@@ -185,10 +185,12 @@ export const HomepagePhy = () => {
     return <>
         <div id="homepage" className="homepage pb-7">
             <section id="dashboard" aria-label="Dashboard">
-                {isLoggedIn(user) && (isTutorOrAbove(user)
-                    ? <TeacherDashboard assignmentsSetByMe={assignmentsSetByMe} quizzesSetByMe={isTutor(user) ? [] : quizzesSetByMe} groups={groups} myAssignments={myAssignments}
-                        myQuizAssignments={myQuizAssignments} streakRecord={streakRecord} dashboardView={dashboardView} setDashboardView={setDashboardView} />
-                    : <StudentDashboard assignments={myAssignments} quizAssignments={myQuizAssignments} streakRecord={streakRecord} groups={groups} />)}
+                {isLoggedIn(user) && <div className="dashboard w-100">
+                    <DashboardHeader dashboardView={dashboardView} setDashboardView={setDashboardView} />
+                    {isTutorOrAbove(user) && dashboardView === "teacher"
+                        ? <TeacherDashboardPanels assignments={assignmentsSetByMe} quizzes={isTutor(user) ? [] : quizzesSetByMe} groups={groups} />
+                        : <StudentDashboardPanels assignments={myAssignments} quizAssignments={myQuizAssignments} streakRecord={streakRecord} groups={groups} />}
+                </div>}
             </section>
             <section id="homepage-hero">
                 {!isLoggedIn(user) && <HomepageHero />}
