@@ -17,7 +17,7 @@ import { Form, Row, Col, Label, Input, Table, Button } from "reactstrap";
 
 interface AddUsersToBookingProps {
     event: AugmentedEvent;
-    eventBookingUserIds: Nullable<number[]>;
+    eventBookingUserIds: number[];
 }
 export const AddUsersToBooking = ({event, eventBookingUserIds}: AddUsersToBookingProps) => {
     const dispatch = useAppDispatch();
@@ -106,12 +106,12 @@ export const AddUsersToBooking = ({event, eventBookingUserIds}: AddUsersToBookin
                 <tbody>
                     {event && userSearchResults.map(result => <tr key={result.id}>
                         <td className="align-middle">
-                            {!eventBookingUserIds?.includes(result.id as number) &&
+                            {!eventBookingUserIds.includes(result.id as number) &&
                             <Button color="keyline" className="btn-sm" onClick={() => dispatch(openActiveModal(userBookingModal(result, event, eventBookingUserIds)))}>
                                 {formatManageBookingActionButtonMessage(event)}
                             </Button>
                             }
-                            {eventBookingUserIds?.includes(result.id as number) && <div className="text-center">Booking exists</div>}
+                            {eventBookingUserIds.includes(result.id as number) && <div className="text-center">Booking exists</div>}
                         </td>
                         <td className="align-middle">{result.familyName}, {result.givenName}</td>
                         <td className="align-middle">{result.email}</td>

@@ -17,11 +17,11 @@ import {
 import {EventBookingForm} from "../EventBookingForm";
 import { Form, Label, Input } from "reactstrap";
 
-export function userBookingModal(selectedUser: UserSummaryForAdminUsersDTO, selectedEvent: AugmentedEvent, eventBookingIds: Nullable<number[]>) {
+export function userBookingModal(selectedUser: UserSummaryForAdminUsersDTO, selectedEvent: AugmentedEvent, eventBookingIds: number[]) {
     return {
         closeAction: () => {store.dispatch(closeActiveModal());},
 
-        title: eventBookingIds?.includes(selectedUser.id as number) && zeroOrLess(selectedEvent.placesAvailable) ?
+        title: eventBookingIds.includes(selectedUser.id as number) && zeroOrLess(selectedEvent.placesAvailable) ?
             `Add ${selectedUser.givenName} ${selectedUser.familyName} to waiting list` :
             `Create a booking for ${selectedUser.givenName} ${selectedUser.familyName}`,
 
@@ -34,9 +34,9 @@ export function userBookingModal(selectedUser: UserSummaryForAdminUsersDTO, sele
                 setAdditionalInformation(Object.assign({}, additionalInformation, update));
             }
             const userCanBeBookedOnEvent = selectedEvent.eventStatus != 'WAITING_LIST_ONLY' &&
-                !eventBookingIds?.includes(selectedUser.id as number) && atLeastOne(selectedEvent.placesAvailable);
+                !eventBookingIds.includes(selectedUser.id as number) && atLeastOne(selectedEvent.placesAvailable);
             const userCanBeAddedToWaitingList = selectedEvent.eventStatus == 'WAITING_LIST_ONLY' ||
-                (!eventBookingIds?.includes(selectedUser.id as number) && zeroOrLess(selectedEvent.placesAvailable));
+                (!eventBookingIds.includes(selectedUser.id as number) && zeroOrLess(selectedEvent.placesAvailable));
 
             const [bookUserOnEvent] = useBookUserOnEventMutation();
             function makeUserBooking(formEvent: React.FormEvent) {
