@@ -201,3 +201,15 @@ export const isAppLink = (path: string): boolean => {
     // Paths within the app begin with a "/"
     return path.indexOf("/") === 0;
 };
+
+export const addUrlParams = (url: string, params: string): string => {
+    const trimmedParams = params.replace(/^[?&]/, "");
+    if (!trimmedParams) return url;
+    const hashIndex = url.indexOf("#");
+    const base = hashIndex === -1 ? url : url.slice(0, hashIndex);
+    const hash = hashIndex === -1 ? "" : url.slice(hashIndex);
+    const separator = base.includes("?") ? "&" : "?";
+    return `${base}${separator}${trimmedParams}${hash}`;
+};
+
+export const getBaseUrl = (url: string): string => url.split(/[?#]/)[0];

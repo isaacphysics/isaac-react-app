@@ -2,7 +2,7 @@ import classNames from "classnames";
 import React, { useMemo } from "react";
 import { Link } from "react-router-dom";
 import { GameboardItem, IsaacWildcard } from "../../../../IsaacApiTypes";
-import { isAppLink, PATHS } from "../../../services";
+import { addUrlParams, getBaseUrl, isAppLink, PATHS } from "../../../services";
 import { ExternalLink } from "../ExternalLink";
 import { NavigationSidebar } from "../layout/SidebarLayout";
 import { Markup } from "../markup";
@@ -50,9 +50,9 @@ export const GameboardContentSidebar = (props: GameboardContentSidebarProps) => 
             Question deck: {title}
         </Link>
         <ul>
-            {wildCard && wildCard.url && <li className={classNames("board-sidebar-content", {"selected-content": wildCard.url === window.location.pathname})}>
+            {wildCard && wildCard.url && <li className={classNames("board-sidebar-content", {"selected-content": getBaseUrl(wildCard.url) === window.location.pathname})}>
                 {isAppLink(wildCard.url)
-                    ? <Link className="py-2" to={`${wildCard.url}?board=${id}${linkedBookUrlParams.replace("?", "&")}`}>{wildCardContents}</Link>
+                    ? <Link className="py-2" to={addUrlParams(wildCard.url, `?board=${id}${linkedBookUrlParams.replace("?", "&")}`)}>{wildCardContents}</Link>
                     : <ExternalLink className="py-2" href={wildCard.url}>{wildCardContents}</ExternalLink>
                 }
             </li>}
