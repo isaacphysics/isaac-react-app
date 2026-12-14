@@ -62,7 +62,7 @@ const DashboardStreakPanel = ({ streakRecord }: DashboardStreakPanelProps) => {
 
     const remainingToAnswer = 10 - (streakRecord?.weeklyStreakRecord?.currentActivity || 0);
     const streakLength = (streakRecord?.weeklyStreakRecord?.currentStreak || 0);
-    const inStreakFreezeRange = new Date(1766361600000) <= new Date() && new Date() <= new Date(1767571200000);
+    const inStreakFreezeRange = new Date(1797811200000) <= new Date() && new Date() <= new Date(1799020800000);
 
     return <div className='w-100 dashboard-panel'>
         <h2 className="panel-title">Build your weekly streak</h2>
