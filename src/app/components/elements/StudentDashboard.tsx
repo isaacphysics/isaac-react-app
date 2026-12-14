@@ -231,7 +231,6 @@ interface StudentDashboardProps {
 }
 
 export const StudentDashboard = ({assignments, quizAssignments, streakRecord, groups}: StudentDashboardProps) => {
-    const { t } = useTranslation();
     const deviceSize = useDeviceSize();
     const user = useAppSelector(selectors.user.orNull);
 
