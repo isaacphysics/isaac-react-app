@@ -169,9 +169,12 @@
       "rememberNote": "",
       "title": ""
     },
-    "theme": {
-      "darkModeWarning": "",
-      "description": "",
+    "userPreferences": {
+      "themeLabel": "",
+      "themeWarning": "",
+      "themeDescription": "",
+      "revisionModeLabel": "",
+      "revisionModeDescription": "",
       "title": ""
     },
     "tutorRequest": {
