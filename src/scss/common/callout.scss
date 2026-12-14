@@ -11,7 +11,8 @@
   align-items: center;
   gap: 1.5rem;
   padding: 1rem 1.5rem;
-  border-left: 6px solid;
+  background-color: color-mix(in srgb, var(--subject-color-100) 70%, transparent);
+  border-left: 6px solid var(--subject-color-500);
   border-radius: 0 0.5rem 0.5rem 0;
 
   .image-callout-image {
