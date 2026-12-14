@@ -413,14 +413,6 @@
       "count": 1
     }
   },
-  "src/app/components/pages/CSProjects.tsx": {
-    "@eslint-react/exhaustive-deps": {
-      "count": 1
-    },
-    "@typescript-eslint/no-floating-promises": {
-      "count": 1
-    }
-  },
   "src/app/components/pages/ClientError.tsx": {
     "@eslint-react/exhaustive-deps": {
       "count": 1

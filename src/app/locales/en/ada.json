@@ -726,6 +726,7 @@
   "title": {
     "curriculum": "A full curriculum of topics",
     "examSpecifications": "Exam specifications",
+    "missions": "Missions",
     "needHelp": "Need help?",
     "nextChallenge": "The next challenge",
     "onlineCourses": "Online courses",
@@ -737,6 +738,12 @@
     "teacherMentoring": "Teacher mentoring",
     "teachingOrder": "Suggested teaching order",
     "topics": "Topics"
+  },
+  "missions": {
+    "emptyState": "Missions coming January 2027!",
+    "errorTitle": "Error fetching missions",
+    "loadMoreButton": "Load more missions",
+    "metaDescription": "Browse the list of missions available on Ada Computer Science."
   },
   "notifications": {
     "toggle": {
@@ -850,7 +857,8 @@
   "projects": {
     "emptyState": "No projects to display...",
     "errorTitle": "Error fetching projects",
-    "loadMoreButton": "Load more projects"
+    "loadMoreButton": "Load more projects",
+    "metaDescription": "Browse the list of projects available on Ada Computer Science."
   },
   "studentResources": {
     "careers": {
