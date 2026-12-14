@@ -3,7 +3,7 @@ import {followHeaderNavLink, renderTestEnvironment} from "../testUtils";
 import {http} from "msw";
 import {API_PATH, isPhy, useQueryParams} from "../../app/services";
 import {handlerThatReturns} from "../../mocks/handlers";
-import {buildMockEvent, mockUser} from "../../mocks/data";
+import {buildMockEvent, buildMockEventBookings, mockUser} from "../../mocks/data";
 import userEvent from "@testing-library/user-event";
 import {EmailAlterHandler} from "../../app/components/handlers/EmailAlterHandler";
 import * as reactRouterExtension from '../../app/services/reactRouterExtension';
@@ -59,6 +59,7 @@ if (isPhy) {
                 extraEndpoints: [
                     http.get(API_PATH + `/events/overview`, handlerThatReturns({data: {results: [mockEvent], totalResults: 0}})),
                     http.get(API_PATH + `/events/test-event`, handlerThatReturns({data: mockEvent})),
+                    http.get(API_PATH + `/events/test-event/bookings`, handlerThatReturns({data: buildMockEventBookings(mockEvent)})),
                     http.get(API_PATH + `/admin/users`, handlerThatReturns({data: [{...mockUser, id: mockUser.id + 1, email: "test@test.com", emailVerificationStatus: "NOT_VERIFIED"}]})),
                 ]
             });

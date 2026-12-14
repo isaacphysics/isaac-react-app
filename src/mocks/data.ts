@@ -7,6 +7,7 @@ import {
     ContentSummaryDTO,
     DetailedQuizSummaryDTO,
     EmailVerificationStatus,
+    EventBookingDTO,
     EventStatus,
     IsaacQuizDTO,
     QuizAttemptDTO,
@@ -14,6 +15,7 @@ import {
     SearchResultsWrapper,
     USER_ROLES,
     UserRole,
+    UserSummaryDTO,
     UserSummaryWithGroupMembershipDTO
 } from "../IsaacApiTypes";
 import {LoggedInUser} from "../IsaacAppTypes";
@@ -8002,6 +8004,31 @@ export const buildMockEvent = (eventId: string, eventStatus: EventStatus, userBo
     },
     endDate: 4613677200000
 });
+
+export const buildMockEventBookings = (event: ReturnType<typeof buildMockEvent>): EventBookingDTO[] => {
+    const bookings: {userBooked: UserSummaryDTO, bookingStatus: BookingStatus}[] = [
+        {userBooked: {id: 101, givenName: "Alice", familyName: "Confirmed", role: "STUDENT", emailVerificationStatus: "VERIFIED", authorisedFullAccess: false}, bookingStatus: "CONFIRMED"},
+        {userBooked: {id: 102, givenName: "Bob", familyName: "Waiting", role: "STUDENT", emailVerificationStatus: "VERIFIED", authorisedFullAccess: false}, bookingStatus: "WAITING_LIST"},
+        {userBooked: {id: 103, givenName: "Carol", familyName: "Reserved", role: "TEACHER", emailVerificationStatus: "VERIFIED", authorisedFullAccess: false}, bookingStatus: "RESERVED"},
+    ];
+    return bookings.map(({userBooked, bookingStatus}, i) => ({
+        bookingId: 1000 + i,
+        userBooked,
+        eventId: event.id,
+        eventTitle: event.title,
+        eventDate: new Date(event.date),
+        bookingStatus,
+        bookingDate: new Date(SOME_FIXED_PAST_DATE),
+        updated: new Date(SOME_FIXED_PAST_DATE),
+        additionalInformation: {
+            yearGroup: userBooked.role === "TEACHER" ? "TEACHER" : "12",
+            emergencyName: "",
+            emergencyNumber: "",
+            medicalRequirements: "",
+            accessibilityRequirements: "",
+        },
+    }));
+};
 
 export const buildMockQuestions = (n: number) => {
     return Array(n).fill(null).map((_, i) => ({ ...mockQuestionFinderResults.results[0], id: `q${i}`, title: `Question ${i}` }));
