@@ -11,12 +11,9 @@ interface IsaacImageCalloutProps {
 export const IsaacImageCallout = ({doc}: IsaacImageCalloutProps) => {
     const {image} = doc;
     const path = image?.src && apiHelper.determineImageUrl(image.src);
-    const img = path && <img className="image-callout-image" src={path} alt={image?.altText ?? ""} />;
 
     return <div className="image-callout">
-        {img && <div className="image-callout-image-container">
-            {image?.clickUrl ? <a href={image.clickUrl}>{img}</a> : img}
-        </div>}
+        {path && <img className="image-callout-image" src={path} alt={image?.altText ?? ""} />}
         <div className="image-callout-text">
             {doc.title && <h4 className="image-callout-title">
                 <Markup encoding={"latex"}>{doc.title}</Markup>

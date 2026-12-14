@@ -14,14 +14,9 @@
   border-left: 6px solid;
   border-radius: 0 0.5rem 0.5rem 0;
 
-  .image-callout-image-container {
+  .image-callout-image {
     flex: 0 0 auto;
     width: 110px;
-  }
-
-  .image-callout-image {
-    display: block;
-    width: 100%;
     height: auto;
   }
 
@@ -38,7 +33,7 @@
     gap: 1rem;
     padding: 1rem;
 
-    .image-callout-image-container {
+    .image-callout-image {
       width: 72px;
     }
   }
