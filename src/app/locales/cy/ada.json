@@ -730,6 +730,7 @@
   "title": {
     "curriculum": "",
     "examSpecifications": "",
+    "missions": "",
     "needHelp": "",
     "nextChallenge": "",
     "onlineCourses": "",
@@ -741,6 +742,12 @@
     "teacherMentoring": "",
     "teachingOrder": "",
     "topics": ""
+  },
+  "missions": {
+    "emptyState": "",
+    "errorTitle": "",
+    "loadMoreButton": "",
+    "metaDescription": ""
   },
   "notifications": {
     "toggle": {
@@ -854,7 +861,8 @@
   "projects": {
     "emptyState": "",
     "errorTitle": "",
-    "loadMoreButton": ""
+    "loadMoreButton": "",
+    "metaDescription": ""
   },
   "studentResources": {
     "careers": {
