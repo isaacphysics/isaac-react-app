@@ -9,6 +9,7 @@ import {NEWS_PODS_PER_PAGE} from "../../services";
 import {IsaacPodDTO} from "../../../IsaacApiTypes";
 import {PageFragment} from "../elements/PageFragment";
 import {RenderNothing} from "../elements/RenderNothing";
+import { useTranslation } from "react-i18next";
 
 interface AdaPodListProps {
     podsTag: string;
@@ -19,6 +20,7 @@ interface AdaPodListProps {
 }
 
 export const AdaPodList = ({podsTag, fragmentId, pageTitle, itemName, notFoundMessage}: AdaPodListProps) => {
+    const { t } = useTranslation();
     const [page, setPage] = useState(0);
     const [allPods, setAllPods] = useState([] as IsaacPodDTO[]); // each query fetches a new page; this acts as a cache for all the pods fetched so far
     const [disableLoadMore, setDisableLoadMore] = useState(false);

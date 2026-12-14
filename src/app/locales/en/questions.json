@@ -196,7 +196,7 @@
       "uppercaseWarning": "Careful: chemical element names start with an upper-case letter."
     },
     "helpTooltip": {
-      "examples": "Here are some examples of expressions you can type:<br1/><br2/>{{example}}<br3/>As you type, the box below will preview the result."
+      "examples": "Here are some examples of expressions you can type:<br1/><br2/><example/><br3/>As you type, the box below will preview the result."
     },
     "input": {
       "placeholder": "Type your formula here",
