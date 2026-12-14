@@ -25,7 +25,7 @@
     flex: 1 1 auto;
     min-width: 0;
 
-    > :last-child {
+    .content-value > * > p:last-child {
       margin-bottom: 0;
     }
   }
