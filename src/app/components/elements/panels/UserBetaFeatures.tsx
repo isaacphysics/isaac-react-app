@@ -42,10 +42,11 @@ export const UserBetaFeatures = ({ displaySettings, setDisplaySettings, consentS
         </>}
         rightColumn={<>
             <div className="pt-2"/>
-            <WithLinkableSetting id={"hide-previous-q-attempts-feature"}>
-                <b><RevisionModeInput {...{displaySettings, setDisplaySettings}}/></b>
-                <p id="revision-helptext">{t("site:account.betaFeatures.hideAttemptsHelp")}</p>
-            </WithLinkableSetting>
+            {isAda && // This is in Preferences for sci
+                <WithLinkableSetting id={"hide-previous-q-attempts-feature"}>
+                    <b><RevisionModeInput {...{displaySettings, setDisplaySettings}}/></b>
+                    <p id="revision-helptext">{t("site:account.betaFeatures.hideAttemptsHelp")}</p>
+                </WithLinkableSetting>}
 
             {isPhy && <WithLinkableSetting id={"show-chem-text-entry"}>
                 <StyledCheckbox checked={displaySettings.CHEM_TEXT_ENTRY ?? false}

@@ -4,9 +4,13 @@ import {RenderNothing} from "../RenderNothing";
 import { Alert } from "reactstrap";
 import { Trans, useTranslation } from "react-i18next";
 import { TransAnchor } from "../TransAnchor";
+import { siteSpecific } from "../../../services";
+import { Link } from "react-router-dom";
+import { useLinkableSetting } from "../../../services/linkableSetting";
 
 export function RevisionWarningAlert() {
     const { t } = useTranslation();
+    const {setLinkedSetting} = useLinkableSetting();
 
     const hideAttempts: boolean = useAppSelector(
         (state: AppState) => state?.userPreferences?.DISPLAY_SETTING?.HIDE_QUESTION_ATTEMPTS
@@ -29,7 +33,7 @@ export function RevisionWarningAlert() {
             <span><Trans
                 i18nKey="pages:revision.alert.modeNotice"
                 components={{
-                    revisionModeLink: <TransAnchor href="\account#betafeatures" />,
+                    revisionModeLink: <Link to={siteSpecific("/account#preferences", "/account#betafeatures")} onClick={() => setLinkedSetting("hide-previous-q-attempts-feature")} />,
                 }}
             /></span>
             {timespan && <>

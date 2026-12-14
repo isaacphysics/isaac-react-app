@@ -12,6 +12,7 @@ import { Spacer } from "../../elements/Spacer";
 import { TeacherDashboard } from "../../elements/TeacherDashboard";
 import { Trans, useTranslation } from "react-i18next";
 import i18next from "i18next";
+import { DashboardView } from "../../elements/DashboardHeader";
 
 interface HomepageHeroCardProps extends CardProps {
     title?: string;
@@ -142,7 +143,7 @@ export const HomepagePhy = () => {
     
     const newsQuery = useGetNewsPodListQuery({subject: "physics"});
 
-    const [dashboardView, setDashboardView] = useState<"student" | "teacher" | undefined>(undefined);
+    const [dashboardView, setDashboardView] = useState<DashboardView | undefined>(undefined);
 
     // all dashboard queries should be lazy as they may not run depending on dashboard view
     // this also prevents mass-loading queries on page load

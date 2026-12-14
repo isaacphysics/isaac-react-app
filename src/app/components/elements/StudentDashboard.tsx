@@ -3,7 +3,7 @@ import { selectors, useAppDispatch, useAppSelector, useLazyGetTokenOwnerQuery } 
 import { DashboardStreakGauge } from './views/StreakGauge';
 import { Badge, Button, Card, Col, Input, InputGroup, Row, UncontrolledTooltip } from 'reactstrap';
 import { Link } from 'react-router-dom';
-import { getAllSortedWorkToDo, isAssignment, isDefined, isLoggedIn, isOverdue, isQuiz, isTutorOrAbove, PATHS, useDeviceSize } from '../../services';
+import { getAllSortedWorkToDo, isAssignment, isDefined, isOverdue, isQuiz, isTutorOrAbove, PATHS, useDeviceSize } from '../../services';
 import { AssignmentDTO, IAssignmentLike, QuizAssignmentDTO } from '../../../IsaacApiTypes';
 import { Spacer } from './Spacer';
 import classNames from 'classnames';
@@ -12,6 +12,7 @@ import { authenticateWithTokenAfterPrompt } from './panels/TeacherConnections';
 import { getFriendlyDaysUntil } from './DateString';
 import { FeatureFlag, useFeatureFlag } from '../../services/featureFlag';
 import { Trans, useTranslation } from "react-i18next";
+import { DashboardHeader } from './DashboardHeader';
 
 const GroupJoinPanel = () => {
     const { t } = useTranslation();
@@ -233,12 +234,12 @@ export const StudentDashboard = ({assignments, quizAssignments, streakRecord, gr
     const { t } = useTranslation();
     const deviceSize = useDeviceSize();
     const user = useAppSelector(selectors.user.orNull);
-    const nameToDisplay = isLoggedIn(user) && !isTutorOrAbove(user) && user.givenName;
 
     const {all: _, assignmentsCount, quizzesCount} = getAllSortedWorkToDo(assignments, quizAssignments);
 
     return <div className={classNames("dashboard w-100", {"dashboard-outer": !isTutorOrAbove(user)})}>
-        {nameToDisplay && <h1 className="text-wrap h3">{t("sci:dashboard.greeting", { studentName: nameToDisplay })}</h1>}
+        {/* When shown inside the teacher dashboard, the header is rendered there instead */}
+        {!isTutorOrAbove(user) && <DashboardHeader />}
         {deviceSize === "lg"
             ? <>
                 <Row>

@@ -77,9 +77,12 @@ export const getAccessibilityTags = (tags?: string[]) : typeof ACCESSIBILITY_TAG
 
 export const useAccessibilitySettings = () => {
     // since SHOW_INACCESSIBLE_WARNING must default to true for teachers in spite of potentially being undefined, we must use this hook over accessing the state directly
-    const accessibilitySettings = useAppSelector((state: AppState) => state?.userPreferences?.ACCESSIBILITY) || {};
+    const accessibilitySettings = useAppSelector((state: AppState) => state?.userPreferences?.ACCESSIBILITY);
     const user = useAppSelector((state: AppState) => state?.user);
 
-    accessibilitySettings.SHOW_INACCESSIBLE_WARNING = accessibilitySettings?.SHOW_INACCESSIBLE_WARNING ?? (isTeacherOrAbove(user) || !isLoggedIn(user));
-    return accessibilitySettings;
+    // return a copy rather than mutating the store to avoid saving default as user's preference
+    return {
+        ...accessibilitySettings,
+        SHOW_INACCESSIBLE_WARNING: accessibilitySettings?.SHOW_INACCESSIBLE_WARNING ?? (isTeacherOrAbove(user) || !isLoggedIn(user)),
+    };
 };
