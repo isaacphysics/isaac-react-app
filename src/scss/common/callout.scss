@@ -31,11 +31,13 @@
   }
 
   @include media-breakpoint-down(sm) {
-    gap: 1rem;
+    display: flow-root;
     padding: 1rem;
 
     > img {
+      float: left;
       width: 72px;
+      margin: 0 1rem 0.5rem 0;
     }
   }
 }
