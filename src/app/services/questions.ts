@@ -1,7 +1,7 @@
 import React, {ContextType, lazy} from "react";
-import {AppQuestionDTO, InlineContext, IsaacQuestionProps, PageContextState, ValidatedChoice} from "../../IsaacAppTypes";
-import {ChoiceDTO, CompletionState, ContentDTO, GameboardDTO} from "../../IsaacApiTypes";
-import {persistence, KEY, trackEvent, wasTodayUTC, PHY_NAV_SUBJECTS, isSingleStageContext, isFullyDefinedContext} from './';
+import {AppQuestionDTO, InlineContext, IsaacQuestionProps, PageContextState, PotentialUser, ValidatedChoice} from "../../IsaacAppTypes";
+import {ChoiceDTO, CompletionState, ContentDTO, GameboardDTO, IsaacInlineRegionDTO} from "../../IsaacApiTypes";
+import {persistence, KEY, trackEvent, wasTodayUTC, PHY_NAV_SUBJECTS, isSingleStageContext, isFullyDefinedContext, isTutorOrAbove, extractQuestions} from './';
 import {attemptQuestion, selectors, setCurrentAttempt, useAppDispatch, useAppSelector} from "../state";
 import {Immutable} from "immer";
 const IsaacMultiChoiceQuestion = lazy(() => import("../components/content/IsaacMultiChoiceQuestion"));
@@ -75,6 +75,12 @@ export function isQuestion(doc: ContentDTO) {
     return doc.type ? doc.type in QUESTION_TYPES : false;
 }
 
+// The ids of the questions inside some content, as registered in Redux
+export const extractQuestionIds = (content: ContentDTO): string[] =>
+    extractQuestions(content)
+        .flatMap(q => q.type === "isaacInlineRegion" ? (q as IsaacInlineRegionDTO).inlineQuestions ?? [] : [q])
+        .map(q => q.id as string);
+
 export function selectQuestionPart(questions?: AppQuestionDTO[], questionPartId?: string) {
     return questions?.filter(question => question.id == questionPartId)[0];
 }
@@ -93,6 +99,20 @@ export function useCurrentQuestionAttempt<T extends ChoiceDTO>(questionId: strin
         questionPart: questionPart
     };
 }
+
+// Gated progression: accordion sections unlock one at a time
+export const GATED_PROGRESSION_TAG = "gated_progression";
+
+// Gate it only if not tutor or above
+export const isGatedFor = (user: Immutable<PotentialUser> | null, tags?: string[]) =>
+    !!tags?.includes(GATED_PROGRESSION_TAG) && !isTutorOrAbove(user);
+
+// The ids of the locked pages in a quiz: every gated page after the first gated page that isn't all correct
+export const getLockedGatedIds = (user: Immutable<PotentialUser> | null, items: {id?: string, tags?: string[], state?: CompletionState}[]) => {
+    const firstUnfinished = items.findIndex(item => isGatedFor(user, item.tags) && item.state !== CompletionState.ALL_CORRECT);
+    if (firstUnfinished === -1) return [];
+    return items.filter((item, index) => index > firstUnfinished && isGatedFor(user, item.tags)).map(item => item.id as string);
+};
 
 export const submitCurrentAttempt = (questionPart: AppQuestionDTO | undefined, docId: string, questionType: string, currentGameboard: GameboardDTO | undefined, currentUser: any, dispatch: any, inlineContext?: ContextType<typeof InlineContext>): Promise<void> => {
     if (questionPart?.currentAttempt) {

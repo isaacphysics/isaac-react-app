@@ -59,6 +59,16 @@
   }
 }
 
+.gated-status {
+  font-family: $primary-font;
+  font-size: 0.875rem;
+  font-weight: 700;
+
+  .icon {
+    --icon-size: 1.35rem;
+  }
+}
+
 // Nomensa accordions.scss
 .isaac-accordion {
   .accordion-header {

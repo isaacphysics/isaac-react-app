@@ -42,11 +42,25 @@ interface AccordionsProps {
     disabled?: string | boolean;
     audienceString?: string;
     preview?: boolean;
+    gatedStatus?: GatedStatusType;
 }
+
+type GatedStatusType = "locked" | "todo" | "complete";
+
+// Progress badge for the sections of a gated page.
+const GatedStatus = ({status}: {status: GatedStatusType}) =>
+    <div className={classNames("gated-status d-flex align-items-center gap-2", siteSpecific("pe-3 align-self-center", "me-3"), {"complete": status === "complete"})}>
+        {status === "locked"
+            ? <><i className={siteSpecific("icon icon-raw icon-locked", "icon icon-lock")} aria-hidden="true"/>Locked</>
+            : status === "complete"
+                ? <><i className="icon icon-tick" aria-hidden="true"/>Complete</>
+                : <><span className="gated-status-dot" aria-hidden="true"/>To do</>
+        }
+    </div>;
 
 let nextClientId = 0;
 
-export const Accordion = ({id, trustedTitle, index, children, startOpen, deEmphasised, disabled, audienceString, preview}: AccordionsProps) => {
+export const Accordion = ({id, trustedTitle, index, children, startOpen, deEmphasised, disabled, audienceString, preview, gatedStatus}: AccordionsProps) => {
     const dispatch = useAppDispatch();
     const location = useLocation();
     const componentId = useRef(uuid_v4().slice(0, 4)).current;
@@ -227,16 +241,19 @@ export const Accordion = ({id, trustedTitle, index, children, startOpen, deEmpha
                     </div>}
                 </div>
 
-                {accordionState && isPhy && <span className={"accordion-status d-flex align-items-center gap-2 w-max-content pe-3 align-self-center"}>
+                {isPhy && gatedStatus === "locked" && <GatedStatus status={gatedStatus} />}
+                {accordionState && isPhy && gatedStatus !== "locked" && <span className={"accordion-status d-flex align-items-center gap-2 w-max-content pe-3 align-self-center"}>
                     <StatusDisplay status={accordionState} showText className="flex-row-reverse" aria-label={accordionAltText[accordionState]} />
                 </span>}
                 {isAda && <>
                     <Spacer />
+                    {gatedStatus && <GatedStatus status={gatedStatus} />}
                     {<i className={classNames("icon icon-chevron-right icon-dropdown-90 me-3", {"active": isOpen})}/>}
                 </>}
             </button>
         </h3>
-        <Collapse isOpen={isOpen} className={siteSpecific("accordion-body", "mt-1")}>
+        {/* Locked sections aren't printed */}
+        <Collapse isOpen={isOpen} className={classNames(siteSpecific("accordion-body", "mt-1"), {"no-print": gatedStatus === "locked"})}>
             <AccordionSectionContext.Provider value={{id, clientId: clientId.current, open: isOpen}}>
                 <Card>
                     <CardBody>

@@ -111,6 +111,11 @@
   li.list-group-item.correct {
     background-color: var(--color-misc-correct);
   }
+
+  li.list-group-item.disabled {
+    background-color: var(--color-neutral-200);
+    border-color: var(--color-neutral-400);
+  }
 }
 
 .quiz-level-1-tag {
@@ -157,6 +162,12 @@
 .list-view-status-indicator {
   @extend %hex-status-indicator;
   right: 16px;
+
+  // The lock on a locked item sits at the bottom of the hexagon
+  &.locked {
+    top: auto;
+    bottom: 2px;
+  }
 }
 
 .list-group-links li.disabled {
