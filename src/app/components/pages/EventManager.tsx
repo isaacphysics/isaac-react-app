@@ -12,6 +12,7 @@ import {EventAttendance} from "../elements/panels/EventAttendance";
 import {useAdminGetUserIdsSchoolLookupQuery, useGetEventBookingsQuery, useGetEventQuery} from "../../state";
 import {skipToken} from "@reduxjs/toolkit/query";
 import {combineQueries, pairResults, ShowLoadingQuery} from "../handlers/ShowLoadingQuery";
+import { useTranslation } from "react-i18next";
 
 interface EventBookingPanelsProps {
     user: PotentialUser;
@@ -47,6 +48,7 @@ const EventBookingPanels = ({user, eventId, event, eventBookings}: EventBookingP
 };
 
 export const EventManager = ({user}: {user: PotentialUser}) => {
+    const { t } = useTranslation();
     const [selectedEventId, setSelectedEventId] = useState<string | null>(null);
     const selectedEventRef = useRef<HTMLDivElement>(null);
 
@@ -60,7 +62,7 @@ export const EventManager = ({user}: {user: PotentialUser}) => {
     const eventBookingsQuery = useGetEventBookingsQuery(selectedEventId ?? skipToken);
 
     return  <Container>
-        <TitleAndBreadcrumb intermediateCrumbs={[ADMIN_CRUMB]} currentPageTitle="Event booking admin" icon={{type: "icon", icon: "icon-events"}}/>
+        <TitleAndBreadcrumb intermediateCrumbs={[ADMIN_CRUMB]} currentPageTitle={t("events:events.admin.title")} icon={{type: "icon", icon: "icon-events"}}/>
         <div className="my-7">
             <EventOverviews user={user} setSelectedEventId={setSelectedEventId} />
             <div className="mt-3" ref={selectedEventRef}/>

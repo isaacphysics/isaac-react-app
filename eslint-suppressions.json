@@ -530,14 +530,11 @@
   },
   "src/app/components/pages/TeacherOrTutorRequest.tsx": {
     "@stylistic/indent": {
-      "count": 8
+      "count": 6
     }
   },
   "src/app/components/pages/TeacherRequest.tsx": {
     "@eslint-react/exhaustive-deps": {
-      "count": 1
-    },
-    "@stylistic/indent": {
       "count": 1
     },
     "@typescript-eslint/no-floating-promises": {

@@ -7587,6 +7587,9 @@ export const mockUserPreferences = {
     },
     DISPLAY_SETTING: {
         HIDE_QUESTION_ATTEMPTS: true
+    },
+    ACCESSIBILITY: {
+        REDUCED_MOTION: false
     }
 };
 
