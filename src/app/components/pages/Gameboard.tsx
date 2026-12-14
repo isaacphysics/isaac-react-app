@@ -15,6 +15,7 @@ import {ContentSummaryDTO, GameboardDTO} from "../../../IsaacApiTypes";
 import {TitleAndBreadcrumb} from "../elements/TitleAndBreadcrumb";
 import {
     convertGameboardItemToContentSummary,
+    getLockedGatedIds,
     getThemeFromTags,
     isAda,
     isDefined,
@@ -123,6 +124,8 @@ export const GameboardContents = ({gameboard, linkedBookSectionUrlParams}: Gameb
     const wildCard: ContentSummaryDTO = {...gameboard?.wildCard, type: SEARCH_RESULT_TYPE.SHORTCUT, tags: [], className: "wildcard-list-view"} as ContentSummaryDTO;
     const displayQuestions = (gameboard?.wildCard && gameboard && showWildcard(gameboard)) ? [wildCard, ...contentSummary] : contentSummary;
 
+    const lockedIds = getLockedGatedIds(user, contentSummary);
+
     const [searchParams] = useSearchParams();
 
     useEffect(() => {
@@ -140,7 +143,7 @@ export const GameboardContents = ({gameboard, linkedBookSectionUrlParams}: Gameb
     }, [dispatch, gameboard]);
 
     return <>
-        <ListView type="item" items={displayQuestions} linkedBoardId={gameboard.id} linkedBookSection={linkedBookSectionUrlParams} className={classNames("mt-3", {"col col-lg-10 offset-lg-1": isAda})} hasCaret={isAda}/>
+        <ListView type="item" items={displayQuestions} linkedBoardId={gameboard.id} linkedBookSection={linkedBookSectionUrlParams} lockedIds={lockedIds} className={classNames("mt-3", {"col col-lg-10 offset-lg-1": isAda})} hasCaret={isAda}/>
         {user && (isTutorOrAbove(user)
             ? <Row>
                 <Col xs={{size: 10, offset: 1}} sm={{size: 8, offset: 2}} md={{size: 6, offset: 0}} lg={{size: 4, offset: 2}} xl={{size: 3, offset: 2}} className="mt-4">

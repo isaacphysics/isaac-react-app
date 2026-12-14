@@ -211,6 +211,9 @@ export const AbstractListViewItem = ({title, icon, subject, subtitle, breadcrumb
                     {isPhy && isItem && typedProps.status && typedProps.status === CompletionState.ALL_CORRECT && <div className="list-view-status-indicator">
                         <StatusDisplay status={typedProps.status} showText={false} />
                     </div>}
+                    {isPhy && isItem && state === AbstractListViewItemState.DISABLED && <div className="list-view-status-indicator locked d-flex">
+                        <i className="icon icon-raw icon-locked" role="img" aria-label="Locked"/>
+                    </div>}
                     {isGameboard && typedProps.board?.contents && <BoardItemIndicator type="list-view" count={typedProps.board.contents.length} />}
                 </div>
                 <div className={classNames("align-content-center text-overflow-ellipsis", siteSpecific("pe-2 ps-1 ms-n1", "py-3"))}>
@@ -315,7 +318,7 @@ export const AbstractListViewItem = ({title, icon, subject, subtitle, breadcrumb
             className, 
             state
         )} 
-        data-bs-theme={subject && !isDisabled ? subject : "neutral"}
+        data-bs-theme={subject && state !== AbstractListViewItemState.COMING_SOON ? subject : "neutral"}
         data-testid={"list-view-item"}
         tag={componentTag}
     >
