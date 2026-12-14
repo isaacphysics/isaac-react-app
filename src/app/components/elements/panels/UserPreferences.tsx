@@ -2,7 +2,7 @@ import React from "react";
 import { DisplaySettings } from "../../../../IsaacAppTypes";
 import { MyAccountTab } from "./MyAccountTab";
 import { Alert, Label } from "reactstrap";
-import { LightnessTheme, lightnessThemes, useLightnessTheme } from "../../../services/theme";
+import { LightnessTheme, lightnessThemes } from "../../../services/theme";
 import classNames from "classnames";
 import { Link } from "react-router-dom";
 import { Trans, useTranslation } from "react-i18next";
@@ -38,7 +38,7 @@ export const UserPreferences = ({displaySettings, setDisplaySettings, editingOth
             {!editingOtherUser && <section className="mb-4">
                 <h3 className="h4 mb-3">{t("account:account.userPreferences.revisionModeLabel")}</h3>
                 <b><RevisionModeInput displaySettings={displaySettings} setDisplaySettings={setDisplaySettings}/></b>
-                <p id="revision-helptext">{t("account:account.userPreferences.themeDescription")}</p>
+                <p id="revision-helptext">{t("account:account.userPreferences.revisionModeDescription")}</p>
             </section>}
             <h3 className="h4">{t("account:account.userPreferences.themeLabel")}</h3>
             <span>{t("account:account.userPreferences.themeDescription")}</span>

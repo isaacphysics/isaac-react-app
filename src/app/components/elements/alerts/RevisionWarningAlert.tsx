@@ -3,7 +3,6 @@ import {AppState, selectors, useAppSelector} from "../../../state";
 import {RenderNothing} from "../RenderNothing";
 import { Alert } from "reactstrap";
 import { Trans, useTranslation } from "react-i18next";
-import { TransAnchor } from "../TransAnchor";
 import { siteSpecific } from "../../../services";
 import { Link } from "react-router-dom";
 import { useLinkableSetting } from "../../../services/linkableSetting";
