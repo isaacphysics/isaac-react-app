@@ -68,11 +68,18 @@ declare module "bootstrap";
 declare module "math-random-seed";
 declare module "highlightjs-vba";
 
+// Vite alias to this build's own locale file (en/ada.json or en/sci.json); see src/i18n.ts
+declare module "@i18n/en-site" {
+    const strings: Record<string, unknown>;
+    export default strings;
+}
+
 declare let MathJax: any;
 declare let ISAAC_SITE: string;
 declare let REACT_APP_API_VERSION: string;
 declare const ENV_QUIZ_FEATURE_FLAG: boolean;
 declare let EDITOR_PREVIEW: boolean;
+declare const IS_CYPRESS_COMPONENT_TEST: boolean | undefined;
 
 declare module "inequality-grammar" {
     export const parseMathsExpression: (exp: string) => (any[]) | ParsingError;

@@ -26,6 +26,7 @@ import {
 } from "../../services";
 import {selectors, useAppSelector} from "../../state";
 import {useLocation} from "react-router-dom";
+import { useTranslation } from "react-i18next";
 
 const defaultConceptDisplay = siteSpecific(
     {audience: ["closed"], nonAudience: ["de-emphasised", "closed"]},
@@ -40,15 +41,16 @@ interface SectionWithDisplaySettings extends ContentDTO {
 }
 
 const StageInsert = ({stage}: {stage: string}) => {
+    const { t } = useTranslation();
     const isAdditional = stage.startsWith("additional");
     return <>
         <div className="section-divider mt-4 mb-3"/>
         <div className="h4">{isAdditional 
-            ? "Additional learning stages" 
+            ? t("sci:accordion.additionalStagesTitle") 
             : stageLabelMap[stage as keyof typeof stageLabelMap]
         }</div>
         {isAdditional && <p className="small text-muted">
-            You may also be interested in exploring additional material relevant to other learning stages:
+            {t("sci:accordion.additionalStagesDescription")}
         </p>}
     </>;
 };
@@ -60,6 +62,7 @@ export const IsaacAccordion = ({doc, preview}: {doc: ContentDTO, preview?: boole
     const pageContext = useAppSelector(selectors.pageContext.context);
 
     const isConceptPage = page && page !== 404 && page.type === DOCUMENT_TYPE.CONCEPT;
+    const isQuestionPage = page && page !== 404 && [DOCUMENT_TYPE.QUESTION, DOCUMENT_TYPE.FAST_TRACK_QUESTION].includes(page.type as DOCUMENT_TYPE);
 
     // Select different default display depending on page type
     const defaultDisplay = isFound(page) && page.type === DOCUMENT_TYPE.CONCEPT ? defaultConceptDisplay : defaultQuestionDisplay;
@@ -200,7 +203,8 @@ export const IsaacAccordion = ({doc, preview}: {doc: ContentDTO, preview?: boole
             return <React.Fragment key={`${section.id} ${index}`}>
                 {isPhy && stageInserts?.[index] && <StageInsert stage={stageInserts[index]} />}
                 <Accordion
-                    id={section.id} index={index}
+                    id={section.id}
+                    index={index}
                     // On a gated page, only the section the student is up to opens
                     startOpen={!isGatedPage ? section.startOpen : !progressKnown ? false : index === firstIncompleteIndex ? true : undefined}
                     deEmphasised={section.deEmphasised}
@@ -209,6 +213,7 @@ export const IsaacAccordion = ({doc, preview}: {doc: ContentDTO, preview?: boole
                     preview={preview}
                     disabled={locked}
                     gatedStatus={gatedStatus}
+                    disableIndexDisplay={!isQuestionPage || section.tags?.includes("disableIndexDisplay")}
                 >
                     <IsaacContent doc={section} />
                 </Accordion>

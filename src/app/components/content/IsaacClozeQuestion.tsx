@@ -39,6 +39,8 @@ import {DragAndDropRegionContext, IsaacQuestionProps, ReplaceableItem} from "../
 import {v4 as uuid_v4} from "uuid";
 import {Immutable} from "immer";
 import {arraySwap, SortableContext} from "@dnd-kit/sortable";
+import { useTranslation } from "react-i18next";
+import i18next from "i18next";
 import { useDragAndDropAccessibility } from "../../services/accessibility";
 
 const DropZoneItem = lazy(() => import("../elements/DnDItem"));
@@ -52,6 +54,7 @@ const itemNotNullAndNotInAttempt = (currentAttempt: {items?: (Immutable<ItemDTO>
 const replaceNullItems = (items: readonly Immutable<ItemDTO>[] | undefined) => items?.map(i => i.id === NULL_CLOZE_ITEM_ID ? undefined : i);
 
 const ItemSection = ({id, items}: {id: string, items: Immutable<ReplaceableItem>[]}) => {
+    const { t } = useTranslation();
     const itemIds = items.map(i => i.replacementId as string);
     const { over, isOver, setNodeRef } = useDroppable({
         id,
@@ -61,15 +64,12 @@ const ItemSection = ({id, items}: {id: string, items: Immutable<ReplaceableItem>
     const itemSectionInfoId = `item-section-info-${uuid_v4()}`;
 
     return <div className={"mb-3"}>
-        <Label className="mt-3">Items: </Label>
+        <Label className="mt-3">{t("questions:dragAndDrop.itemSectionLabel")} </Label>
         <Label className={"visually-hidden"} id={itemSectionInfoId}>
-            To pick up an item, press space or enter.
-            Use the up and down arrow keys to navigate between drop zones and items in the question.
-            Press space or enter again to drop the item into a new position, or to swap it with another
-            item being hovered over.
+            {t("questions:dragAndDrop.keyboardInstructions")}
         </Label>
         <SortableContext items={itemIds} strategy={() => null}>
-            <div aria-describedby={itemSectionInfoId} ref={setNodeRef} aria-label={"Non-selected items"} className={`item-section rounded p-2 bg-inline-question ${isOverContainer ? "border border-dark" : "border-light"}`}>
+            <div aria-describedby={itemSectionInfoId} ref={setNodeRef} aria-label={t("questions:dragAndDrop.unselectedItems")} className={`item-section rounded p-2 bg-inline-question ${isOverContainer ? "border border-dark" : "border-light"}`}>
                 {items.map((item, i) => <DropZoneItem key={i} item={item} id={item.replacementId as string} type={"item-section"} />)}
             </div>
         </SortableContext>
@@ -115,7 +115,7 @@ const useAutoScroll = ({active, acceleration, interval}: {active: boolean; accel
 
     useEffect(() => {
         return updateScrollAmount(scrollAmount, acceleration, interval);
-    // eslint-disable-next-line react-hooks/exhaustive-deps
+    // eslint-disable-next-line @eslint-react/exhaustive-deps
     }, [scrollAmount, acceleration, interval]);
 
     useEffect(() => {
@@ -128,7 +128,7 @@ const useAutoScroll = ({active, acceleration, interval}: {active: boolean; accel
                 setScrollAmount(0);
             };
         }
-    // eslint-disable-next-line react-hooks/exhaustive-deps
+    // eslint-disable-next-line @eslint-react/exhaustive-deps
     }, [active]);
 };
 
@@ -149,7 +149,7 @@ const IsaacClozeQuestion = ({doc, questionId, readonly, validationResponse}: Isa
 
     const [inlineDropValues, setInlineDropValues] = useState<(Immutable<ReplaceableItem> | undefined)[]>(() => currentAttempt?.items || []);
     // Whenever the inlineDropValues change or a drop region is added, computes a map from drop region id -> drop region value
-    // eslint-disable-next-line react-hooks/exhaustive-deps
+    // eslint-disable-next-line @eslint-react/exhaustive-deps
     const inlineDropValueMap = useMemo<{[p: string]: ReplaceableItem}>(() => Array.from(registeredDropRegionIDs.entries()).reduce((dict, [dropId, i]) => Object.assign(dict, {[dropId]: inlineDropValues[i]}), {}), [inlineDropValues]);
 
     // Compute map used to highlight each inline drop-zone with whether it is correct or not
@@ -162,7 +162,7 @@ const IsaacClozeQuestion = ({doc, questionId, readonly, validationResponse}: Isa
             // drop-zone.
             setDropZoneValidationMap(Array.from(registeredDropRegionIDs.entries()).reduce((dict, [dropId, i]) => Object.assign(dict, {[dropId]: {correct: itemsCorrect.at(i), itemId: inlineDropValueMap[dropId]?.id}}), {}));
         }
-    // eslint-disable-next-line react-hooks/exhaustive-deps
+    // eslint-disable-next-line @eslint-react/exhaustive-deps
     }, [itemsCorrect, inlineDropValueMap]);
 
     // Manual management of which draggable item gets focus at the end of the drag. The new focus id is set in onDragEnd,
@@ -212,7 +212,7 @@ const IsaacClozeQuestion = ({doc, questionId, readonly, validationResponse}: Isa
             setNonSelectedItems(doc.items ? [...doc.items].map((item) => augmentNonSelectedItemWithReplacementID(item, questionId)) : []);
         }
     },
-    // eslint-disable-next-line react-hooks/exhaustive-deps
+    // eslint-disable-next-line @eslint-react/exhaustive-deps
     [doc]);
 
     const findItemById = (id: string) => nonSelectedItems.find(i => i.replacementId === id) ?? inlineDropValues.find(i => i && i.replacementId === id);
@@ -346,7 +346,7 @@ const IsaacClozeQuestion = ({doc, questionId, readonly, validationResponse}: Isa
         // Record the id of the item to be focused after the end of this drag - important for accessibility
         setFocusId(newFocusId);
 
-    // eslint-disable-next-line react-hooks/exhaustive-deps
+    // eslint-disable-next-line @eslint-react/exhaustive-deps
     }, [inlineDropValues, nonSelectedItems, registeredDropRegionIDs, dispatchSetCurrentAttempt]);
 
     // On mobile screens we have a dropdown rather than a drag and drop
@@ -379,7 +379,7 @@ const IsaacClozeQuestion = ({doc, questionId, readonly, validationResponse}: Isa
         // Update both lists of items after any changes
         setInlineDropValues(idvs);
         setNonSelectedItems(nsis);
-    // eslint-disable-next-line react-hooks/exhaustive-deps
+    // eslint-disable-next-line @eslint-react/exhaustive-deps
     }, [inlineDropValues, nonSelectedItems, registeredDropRegionIDs, dispatchSetCurrentAttempt]);
 
     const sensors = useSensors(
@@ -438,38 +438,38 @@ const IsaacClozeQuestion = ({doc, questionId, readonly, validationResponse}: Isa
         restoreFocus: false,
         announcements: {
             onDragStart({active}) {
-                return `Picked up draggable item ${active.data.current?.text}.`;
+                return i18next.t("questions:dragAndDrop.pickup", { itemText: active.data.current?.text });
             },
             onDragOver({active, over}) {
-                if (!over) return usingKeyboard ? undefined : `Draggable item ${active.data.current?.text} is no longer over a droppable area.`;
+                if (!over) return usingKeyboard ? undefined : i18next.t("questions:dragAndDrop.offTarget", { itemText: active.data.current?.text });
 
-                if (active.id === over.id) return `Draggable item ${active.data.current?.text} is over it's previous position.`;
+                if (active.id === over.id) return i18next.t("questions:dragAndDrop.overPreviousPosition", { itemText: active.data.current?.text });
 
                 if (!isDropZone(over)) {
-                    return `Swap draggable item ${active.data.current?.text} with item ${over.data.current?.text}.`;
+                    return i18next.t("questions:clozeQuestion.accessibility.dragOverSwap", { activeItemText: active.data.current?.text, hoveredItemText: over.data.current?.text });
                 } else if (over.id === CLOZE_ITEM_SECTION_ID) {
-                    return `Draggable item is over the items section`;
+                    return i18next.t("questions:dragAndDrop.overItemsSection");
                 } else {
                     const dropZoneIndex = (over.id as string).replace(CLOZE_DROP_ZONE_ID_PREFIX, "");
-                    return `Draggable item is over drop zone number ${dropZoneIndex}`;
+                    return i18next.t("questions:clozeQuestion.accessibility.dragOverDropZone", { dropZoneIndex });
                 }
             },
             onDragEnd({active, over}) {
-                if (!over) return `Draggable item ${active.data.current?.text} was dropped.`;
+                if (!over) return i18next.t("questions:dragAndDrop.dropped", { itemText: active.data.current?.text });
 
-                if (active.id === over.id) return `Draggable item ${active.data.current?.text} was returned to it's previous position.`;
+                if (active.id === over.id) return i18next.t("questions:dragAndDrop.returnedPreviousPosition", { itemText: active.data.current?.text });
 
                 if (!isDropZone(over)) {
-                    return `Draggable item ${active.data.current?.text} was swapped with ${over.data.current?.text}.`;
+                    return i18next.t("questions:clozeQuestion.accessibility.dragEndSwapped", { activeItemText: active.data.current?.text, hoveredItemText: over.data.current?.text });
                 } else if (over.id === CLOZE_ITEM_SECTION_ID) {
-                    return `Draggable item was dropped into the items section`;
+                    return i18next.t("questions:dragAndDrop.droppedIntoItemsSection");
                 } else {
                     const dropZoneIndex = (over.id as string).replace(CLOZE_DROP_ZONE_ID_PREFIX, "");
-                    return `Draggable item ${active.data.current?.text} was dropped into drop zone number ${dropZoneIndex}`;
+                    return i18next.t("questions:clozeQuestion.accessibility.dragEndDropZone", { itemText: active.data.current?.text, dropZoneIndex });
                 }
             },
             onDragCancel({active}) {
-                return `Dragging was cancelled. Draggable item ${active.data.current?.text} was returned to it's previous position.`;
+                return i18next.t("questions:dragAndDrop.cancelled", { itemText: active.data.current?.text });
             }
         },
         screenReaderInstructions: { draggable: "" }

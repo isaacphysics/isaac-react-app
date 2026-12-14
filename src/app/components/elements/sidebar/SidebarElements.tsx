@@ -2,8 +2,8 @@ import classNames from "classnames";
 import React, { useState, useEffect, ChangeEvent } from "react";
 import { Link } from "react-router-dom";
 import { ContentSummaryDTO, GameboardItem, CompletionState } from "../../../../IsaacApiTypes";
-import { TAG_LEVEL, tags, SUBJECT_SPECIFIC_CHILDREN_MAP, isDefined, filterAudienceViewsByProperties, determineAudienceViews, AUDIENCE_DISPLAY_FIELDS, getThemeFromContextAndTags } from "../../../services";
-import { useAppSelector, selectors } from "../../../state";
+import { TAG_LEVEL, tags, SUBJECT_SPECIFIC_CHILDREN_MAP, isDefined, filterAudienceViewsByProperties, determineAudienceViews, AUDIENCE_DISPLAY_FIELDS, getThemeFromContextAndTags, DOCUMENT_TYPE } from "../../../services";
+import { useAppSelector, selectors, useAppDispatch, logAction } from "../../../state";
 import { StyledCheckbox } from "../inputs/StyledCheckbox";
 import { StyledTabPicker } from "../inputs/StyledTabPicker";
 import { Markup } from "../markup";
@@ -11,6 +11,7 @@ import { StageAndDifficultySummaryIcons } from "../StageAndDifficultySummaryIcon
 import { Tag } from "../../../../IsaacAppTypes";
 import { AffixButton } from "../AffixButton";
 import { Spacer } from "../Spacer";
+import { useTranslation } from "react-i18next";
 import { Badge } from "reactstrap";
 
 export const KeyItem = (props: React.HTMLAttributes<HTMLSpanElement> & {icon: string, text: string}) => {
@@ -22,13 +23,14 @@ export const KeyItem = (props: React.HTMLAttributes<HTMLSpanElement> & {icon: st
 };
 
 export const CompletionKey = () => {
+    const { t } = useTranslation();
     return <div className="d-flex flex-column sidebar-key">
-        Question key
+        {t("sci:sidebar.completionKey.title")}
         <ul>
-            <KeyItem icon="not-started" text="Not started"/>
-            <KeyItem icon="in-progress" text="In progress"/>
-            <KeyItem icon="attempted" text="All attempted (some errors)"/>
-            <KeyItem icon="correct" text="All correct"/>
+            <KeyItem icon="not-started" text={t("common:status.notStarted")}/>
+            <KeyItem icon="in-progress" text={t("sci:status.inProgress")}/>
+            <KeyItem icon="attempted" text={t("sci:status.allAttemptedWithErrors")}/>
+            <KeyItem icon="correct" text={t("sci:sidebar.completionKey.allCorrect")}/>
         </ul>
     </div>;
 };
@@ -88,13 +90,14 @@ export const FilterCheckbox = (props : FilterCheckboxProps) => {
 };
 
 export const AllFiltersCheckbox = (props: Omit<FilterCheckboxProps, "tag"> & {forceEnabled?: boolean}) => {
+    const { t } = useTranslation();
     const { conceptFilters, setConceptFilters, tagCounts, baseTag, forceEnabled, className } = props;
     const [previousFilters, setPreviousFilters] = useState<Tag[]>([]);
     const pageContext = useAppSelector(selectors.pageContext.context);
 
     return <StyledTabPicker
         id="all" checked={forceEnabled || !conceptFilters.length}
-        checkboxTitle="All"
+        checkboxTitle={t("common:label.all")}
         className={className}
         count={tagCounts &&
             (baseTag
@@ -119,21 +122,61 @@ export const AllFiltersCheckbox = (props: Omit<FilterCheckboxProps, "tag"> & {fo
     />;
 };
 
+export function getEventDetails(contentSummary: ContentSummaryDTO, parentPageType: "concept" | "question" | "page", parentPageId?: string) {
+    const eventDetails: {
+        type?: "VIEW_RELATED_CONCEPT" | "VIEW_RELATED_QUESTION" | "VIEW_RELATED_PAGE";
+        relatedConceptId?: string; conceptId?: string;
+        relatedQuestionId?: string; questionId?: string;
+        relatedPageId?: string; pageId?: string;
+    } = {};
+
+    // Where are we linking to?
+    switch (contentSummary.type as DOCUMENT_TYPE) {
+        case DOCUMENT_TYPE.CONCEPT:
+            eventDetails.type = "VIEW_RELATED_CONCEPT";
+            eventDetails.relatedConceptId = contentSummary.id;
+            break;
+        case DOCUMENT_TYPE.QUESTION:
+        case DOCUMENT_TYPE.FAST_TRACK_QUESTION:
+            eventDetails.type = "VIEW_RELATED_QUESTION";
+            eventDetails.relatedQuestionId = contentSummary.id;
+            break;
+        case DOCUMENT_TYPE.GENERIC:
+            eventDetails.type = "VIEW_RELATED_PAGE";
+            eventDetails.relatedPageId = contentSummary.id;
+    }
+    // Where have we linked from?
+    switch (parentPageType) {
+        case "concept":
+            eventDetails.conceptId = parentPageId;
+            break;
+        case "question":
+            eventDetails.questionId = parentPageId;
+            break;
+        case "page":
+            eventDetails.pageId = parentPageId;
+    }
+    return eventDetails;
+}
+
 interface QuestionLinkProps {
     question: ContentSummaryDTO | GameboardItem;
     gameboardId?: string;
+    parentPageType?: "concept" | "question" | "page";
+    parentPageId?: string;
     linkedBookSection?: string[];
     locked?: boolean;
 }
 
 export const QuestionLink = (props: React.HTMLAttributes<HTMLLIElement> & QuestionLinkProps) => {
-    const { question, gameboardId, linkedBookSection, locked, ...rest } = props;
+    const { question, gameboardId, linkedBookSection, parentPageType, parentPageId, locked, ...rest } = props;
     const subject = useAppSelector(selectors.pageContext.subject);
     const audienceFields = filterAudienceViewsByProperties(determineAudienceViews(question.audience), AUDIENCE_DISPLAY_FIELDS);
     const boardUrlParams = isDefined(gameboardId) ? `?board=${gameboardId}` : "";
     const hasLinkedBookSection = linkedBookSection && linkedBookSection[0] && linkedBookSection[1];
     const linkedBookUrlParams = hasLinkedBookSection ? `${isDefined(gameboardId) ? "&" : "?"}book=${encodeURIComponent(linkedBookSection[0])}&section=${encodeURIComponent(linkedBookSection[1])}` : "";
     const link = `/questions/${question.id}${boardUrlParams}${linkedBookUrlParams}`;
+    const dispatch = useAppDispatch();
 
     const progressIcon = question.state && (question.state === CompletionState.ALL_CORRECT
         ? "icon icon-raw icon-correct"
@@ -155,7 +198,9 @@ export const QuestionLink = (props: React.HTMLAttributes<HTMLLIElement> & Questi
                 <i className="icon icon-raw icon-locked ms-2" style={{minWidth: "16px"}} role="img" aria-label="Locked"/>
                 {title}
             </div>
-            : <Link to={link} className="py-2">
+            : <Link to={link} className="py-2" {... !isDefined(gameboardId) && isDefined(parentPageType) && isDefined(parentPageId) ? {onClick:
+                async () => await dispatch(logAction(getEventDetails(question, parentPageType, parentPageId)))
+            } : {}}>
                 {(isDefined(gameboardId) || question.state !== CompletionState.NOT_ATTEMPTED)
                     ? <i className={classNames(progressIcon, {"ms-2": isDefined(gameboardId)})} style={{minWidth: "16px"}}/>
                     : <i className="icon icon-question-thick"/>
@@ -176,6 +221,7 @@ interface BackToBookButtonProps extends React.HTMLAttributes<HTMLElement> {
 }
 
 export const BackToBookButton = (props: BackToBookButtonProps) => {
+    const { t } = useTranslation();
     const { linkedBookSection, ...rest } = props;
     const bookId = linkedBookSection[0];
     const sectionId = linkedBookSection[1];
@@ -190,7 +236,7 @@ export const BackToBookButton = (props: BackToBookButtonProps) => {
             type: "icon",
             affixClassName: "icon-inline me-2"
         }}>
-        Back to book section
+        {t("sci:sidebar.backToBook.button")}
         <Spacer />
     </AffixButton>;
 };

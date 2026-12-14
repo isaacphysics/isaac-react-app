@@ -106,3 +106,12 @@ export const userConsistencyCheckerMiddleware: Middleware = (api: MiddlewareAPI)
 
     return result;
 };
+
+// Used only in Cypress, between component tests
+export const stopUserConsistencyChecking = () => {
+    if (!IS_CYPRESS_COMPONENT_TEST) {
+        throw new Error("stopUserConsistencyChecking can only be used in Cypress component tests.");
+    } else if (isDefined(timeoutHandle)) {
+        clearTimeout(timeoutHandle);
+    }
+};

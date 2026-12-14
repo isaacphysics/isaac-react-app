@@ -4,8 +4,10 @@ import {selectors, useAppSelector} from "../../state";
 import {Link} from "react-router-dom";
 import {Markup} from "./markup";
 import classNames from "classnames";
+import { useTranslation } from "react-i18next";
 
 export const NavigationLinks = ({navigation}: {navigation: PageNavigation}) => {
+    const { t } = useTranslation();
     // On a gated page, "Next" only appears once every question on it has been answered correctly
     const page = useAppSelector(selectors.doc.getWithout404);
     const user = useAppSelector(selectors.user.orNull);
@@ -29,7 +31,7 @@ export const NavigationLinks = ({navigation}: {navigation: PageNavigation}) => {
                 <Markup trusted-markup-encoding={"html"}>{navigation.nextItem.title}</Markup>
             </div>
             <div className="d-flex align-items-center gap-2 justify-content-end float-end">
-                Next
+                {t("common:button.next")}
                 <i className="icon icon-arrow-right" aria-hidden="true"/>
             </div>
         </Link>
@@ -42,7 +44,7 @@ export const NavigationLinks = ({navigation}: {navigation: PageNavigation}) => {
             </div>
             <div className="d-flex align-items-center gap-2 float-start">
                 <i className="icon icon-arrow-left" aria-hidden="true"/>
-                Previous
+                {t("common:button.previous")}
             </div>
         </Link>
     </div>;
