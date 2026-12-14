@@ -10,6 +10,7 @@ import { Link, useNavigate } from "react-router-dom";
 import { HoverableNavigationContext, PageContextState } from "../../../../IsaacAppTypes";
 import max from "lodash/max";
 import { studentMyIsaacLinks, teacherMyIsaacLinks, MyIsaacLinkContent } from "../../elements/MyIsaac";
+import { useTranslation } from "react-i18next";
 
 interface NavigationDropdownProps extends Omit<DropdownProps, "title"> {
     title: React.ReactNode;
@@ -177,6 +178,7 @@ interface NavigationSectionProps extends React.HTMLAttributes<HTMLDivElement> {
 }
 
 const ContentNavSection = (props: NavigationSectionProps) => {
+    const { t } = useTranslation();
     const { title, categories, toggleMenu, ...rest } = props;
     const deviceSize = useDeviceSize();
     const pageContext = useAppSelector(selectors.pageContext.context);
@@ -227,7 +229,7 @@ const ContentNavSection = (props: NavigationSectionProps) => {
                         data-bs-theme={quickSwitcher.subject}
                         href={`/${quickSwitcher.subject}/${quickSwitcher.stage}`}
                     >
-                        <span className="mb-1">Quick switch to</span>
+                        <span className="mb-1">{t("sci:navigation.quickSwitch.label")}</span>
                         <span className="d-flex align-items-center">
                             <i className="icon icon-hexagon-bullet me-1" />
                             {`${HUMAN_STAGES[quickSwitcher.stage]} ${HUMAN_SUBJECTS[quickSwitcher.subject]}`}
@@ -286,6 +288,7 @@ const ContentNavSection = (props: NavigationSectionProps) => {
 };
 
 const ContentNavProfile = ({toggleMenu}: {toggleMenu: () => void}) => {
+    const { t } = useTranslation();
     const user = useAppSelector(selectors.user.orNull);
     const { notifications: _, workCounts } = useUserNotifications();
 
@@ -302,16 +305,16 @@ const ContentNavProfile = ({toggleMenu}: {toggleMenu: () => void}) => {
                     <div className="d-flex flex-column flex-grow-1">
 
                         {deviceSize === "xs" && isTutorOrAbove(user) && <>
-                            <div className="nav-list-title mt-2">ACCOUNT</div>
+                            <div className="nav-list-title mt-2">{t("sci:navigation.profile.accountHeading")}</div>
                             <ul className="plain-list">
                                 <NavigationItemClose href="/account">
-                                    My account
+                                    {t("sci:title.myAccount")}
                                 </NavigationItemClose>
                             </ul>
                             <div className="section-divider" />
                         </>}
 
-                        {isTutorOrAbove(user) && <div className="nav-list-title pt-2 pt-sm-0">STUDENT</div>}
+                        {isTutorOrAbove(user) && <div className="nav-list-title pt-2 pt-sm-0">{t("sci:navigation.profile.studentHeading")}</div>}
                         <ul className="plain-list flex-grow-1">
                             {studentMyIsaacLinks(workCounts).map(link => <NavigationItemClose key={link.to} href={link.to} className="align-items-center">
                                 <MyIsaacLinkContent link={link} />
@@ -323,13 +326,13 @@ const ContentNavProfile = ({toggleMenu}: {toggleMenu: () => void}) => {
                                 ? <>
                                     <div className="section-divider me-n2" />
                                     <Spacer />
-                                    <div className="nav-list-title mt-2">ACCOUNT</div>
+                                    <div className="nav-list-title mt-2">{t("sci:navigation.profile.accountHeading")}</div>
                                 </>
                                 : <div className="section-divider" />
                             }
                             <ul className="plain-list">
                                 <NavigationItemClose href="/account">
-                                    My account
+                                    {t("sci:title.myAccount")}
                                 </NavigationItemClose>
                             </ul>
                         </>}
@@ -349,7 +352,7 @@ const ContentNavProfile = ({toggleMenu}: {toggleMenu: () => void}) => {
                 </div>
             </div>
             : <div className="px-4">
-                <span>You&apos;re not currently logged in. Log in or sign up for free below!</span>
+                <span>{t("sci:navigation.profile.notLoggedIn")}</span>
                 <br/>
                 <LoginLogoutButton className="my-2 w-max-content" onClick={toggleMenu}/>
             </div>
@@ -371,7 +374,7 @@ const ContentNavProfile = ({toggleMenu}: {toggleMenu: () => void}) => {
                 </>
                 : <i className="icon icon-my-isaac"/>}
         </div>
-        My Isaac
+        {t("sci:navigation.profile.title")}
         {taskCount > 0 && <Badge className="rounded-pill ms-2 h-max-content" data-testid="my-assignments-badge">
             {taskCount > 99 ? "99+" : taskCount}
         </Badge>}
@@ -380,7 +383,7 @@ const ContentNavProfile = ({toggleMenu}: {toggleMenu: () => void}) => {
     return above["md"](deviceSize)
         ? <ContentNavHoverableWrapper className="ps-0">
             <HoverableNavigationDropdown
-                ariaTitle={`My Isaac (${taskCount} tasks to do)`}
+                ariaTitle={t("sci:navigation.profile.ariaTitle", { taskCount })}
                 title={title}
                 id="my-isaac-dropdown"
                 toggleClassName="ps-0"
@@ -409,6 +412,7 @@ const NavigationItem = (props: NavigationItemProps) => {
 };
 
 export const NavigationMenuPhy = ({toggleMenu}: {toggleMenu: () => void}) => {
+    const { t } = useTranslation();
     const openHoverable = useRef<number | undefined>(undefined);
     // we use a ref over useState for tracking which hoverable is open as the delay from using setState can lead to this not being reset to undefined
     // while moving the mouse between two hoverables, preventing the second dropdown from opening.
@@ -459,8 +463,8 @@ export const NavigationMenuPhy = ({toggleMenu}: {toggleMenu: () => void}) => {
         </div>}
 
         <ContentNavProfile toggleMenu={toggleMenu}/>
-        <ContentNavSection title="Explore by learning stage" categories={stageCategories} className="border-start" ikey={0} toggleMenu={toggleMenu}/>
-        <ContentNavSection title="Explore by subject" categories={subjectCategories} className="border-start" ikey={1} toggleMenu={toggleMenu}/>
+        <ContentNavSection title={t("sci:navigation.explore.stageTitle")} categories={stageCategories} className="border-start" ikey={0} toggleMenu={toggleMenu}/>
+        <ContentNavSection title={t("sci:label.exploreBySubject")} categories={subjectCategories} className="border-start" ikey={1} toggleMenu={toggleMenu}/>
 
         {above["md"](deviceSize) && <>
             <Spacer />

@@ -169,10 +169,13 @@
       "rememberNote": "<strong>Remember</strong>: you can always revoke access to your data from the Teacher Connections tab of My Account.",
       "title": "Sharing your data"
     },
-    "theme": {
-      "darkModeWarning": "Please note that dark mode is a new and extensive feature and, as such, certain areas of the site may not yet be fully optimised for this theme. We also cannot guarantee e.g. AA accessibility compliance for dark mode at this time.<lineBreak1/><lineBreak2/>If you encounter any issues, particularly regarding legibility, please report them to us via the <contactLink>contact form</contactLink> for further investigation. Please include a link to the page containing the issue if possible.",
-      "description": "Here you can select your preferred site theme.",
-      "title": "Theme"
+    "userPreferences": {
+      "themeLabel": "Theme",
+      "themeWarning": "Please note that dark mode is a new and extensive feature and, as such, certain areas of the site may not yet be fully optimised for this theme. We also cannot guarantee e.g. AA accessibility compliance for dark mode at this time.<lineBreak1/><lineBreak2/>If you encounter any issues, particularly regarding legibility, please report them to us via the <contactLink>contact form</contactLink> for further investigation. Please include a link to the page containing the issue if possible.",
+      "themeDescription": "Here you can select your preferred site theme.",
+      "revisionModeLabel": "Revision mode",
+      "revisionModeDescription": "This feature lets you answer questions again, even if you've answered them before. It's useful if you are reviewing a topic before a test or exam.",
+      "title": "Preferences"
     },
     "tutorRequest": {
       "alreadyTutor": "You already have a tutor or teacher account",
