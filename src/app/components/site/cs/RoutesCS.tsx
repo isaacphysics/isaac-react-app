@@ -109,8 +109,8 @@ export const RoutesCS = [
 
     // Pod pages: news, projects, missions, online courses
     <Route key={key++} path="/news" element={<News />} />,
-    <Route key={key++} path="/projects" element={<AdaPodList podType="projects" />} />,
-    <Route key={key++} path="/missions" element={<AdaPodList podType="missions" />} />,
+    <Route key={key++} path="/projects" element={<AdaPodList key="projects" podType="projects" />} />,
+    <Route key={key++} path="/missions" element={<AdaPodList key="missions" podType="missions" />} />,
     <Route key={key++} path="/pages/online_courses" element={<OnlineCourses />} />,
 
     // Events
