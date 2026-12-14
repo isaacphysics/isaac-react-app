@@ -20,7 +20,7 @@
     }
   }
 
-  li > a {
+  li > a, li > .locked {
     display: flex;
     align-items: flex-start;
     text-decoration: none;

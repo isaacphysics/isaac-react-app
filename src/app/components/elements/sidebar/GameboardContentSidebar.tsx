@@ -2,7 +2,8 @@ import classNames from "classnames";
 import React, { useMemo } from "react";
 import { Link } from "react-router-dom";
 import { GameboardItem, IsaacWildcard } from "../../../../IsaacApiTypes";
-import { isAppLink, PATHS } from "../../../services";
+import { getLockedGatedIds, isAppLink, PATHS } from "../../../services";
+import { selectors, useAppSelector } from "../../../state";
 import { ExternalLink } from "../ExternalLink";
 import { NavigationSidebar } from "../layout/SidebarLayout";
 import { Markup } from "../markup";
@@ -22,6 +23,8 @@ export const GameboardContentSidebar = (props: GameboardContentSidebarProps) => 
     const {id, title, questions, wildCard, currentContentId, linkedBookSection} = props;
     const hasLinkedBookSection = linkedBookSection && linkedBookSection[0] && linkedBookSection[1];
     const linkedBookUrlParams = hasLinkedBookSection ? `?book=${encodeURIComponent(linkedBookSection[0])}&section=${encodeURIComponent(linkedBookSection[1])}` : "";
+    const user = useAppSelector(selectors.user.orNull);
+    const lockedIds = getLockedGatedIds(user, questions ?? []);
 
     const wildCardContents = useMemo(() => {
         if (!wildCard?.url) return null;
@@ -56,7 +59,7 @@ export const GameboardContentSidebar = (props: GameboardContentSidebarProps) => 
                     : <ExternalLink className="py-2" href={wildCard.url}>{wildCardContents}</ExternalLink>
                 }
             </li>}
-            {questions?.map(q => <li key={q.id}><QuestionLink question={q} gameboardId={id} linkedBookSection={linkedBookSection} className={classNames("board-sidebar-content", {"selected-content": q.id === currentContentId})}/></li>)}
+            {questions?.map(q => <li key={q.id}><QuestionLink question={q} gameboardId={id} linkedBookSection={linkedBookSection} locked={lockedIds.includes(q.id as string)} className={classNames("board-sidebar-content", {"selected-content": q.id === currentContentId})}/></li>)}
         </ul>
         <div className="section-divider"/>
         <CompletionKey/>
