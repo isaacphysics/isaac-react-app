@@ -1,13 +1,9 @@
 import React from "react";
-import {IsaacImageCalloutDTO} from "../../../IsaacApiTypes";
 import {apiHelper} from "../../services";
 import {IsaacContentValueOrChildren} from "./IsaacContentValueOrChildren";
+import {IsaacImageCalloutDTO} from "../../../IsaacApiTypes";
 
-interface IsaacImageCalloutProps {
-    doc: IsaacImageCalloutDTO;
-}
-
-export const IsaacImageCallout = ({doc}: IsaacImageCalloutProps) => {
+export const IsaacImageCallout = ({doc}: {doc: IsaacImageCalloutDTO}) => {
     const {image} = doc;
     const path = image?.src && apiHelper.determineImageUrl(image.src);
 
