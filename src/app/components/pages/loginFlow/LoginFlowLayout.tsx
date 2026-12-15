@@ -13,27 +13,22 @@ const ILLUSTRATIONS: Record<LoginFlowIllustration, string> = {
     success: "/assets/phy/decor/login/login-success.webp",
 };
 
-export const NeedHelpSigningInLink = () =>
-    <Link className="login-flow-help-link" to="/support/student/general#create_account">Need help signing in?</Link>;
+export const NeedHelpSigningInLink = ({to = "/support/student/general#create_account"}: {to?: string}) =>
+    <Link className="login-flow-help-link" to={to}>Need help signing in?</Link>;
 
 interface LoginFlowLayoutProps {
     heading: ReactNode;
-    /** Used for the document title; defaults to the heading if it is a string. */
     documentTitle?: string;
     illustration?: LoginFlowIllustration;
     children?: ReactNode;
-    /** Buttons pinned to the bottom of the right-hand panel. */
     actions?: ReactNode;
     hideHelpLink?: boolean;
+    helpLinkTo?: string;
     headingRef?: React.Ref<HTMLHeadingElement>;
     headingClassName?: string;
 }
 
-/**
- * Shared two-panel card used by every page of the (Isaac) log in and sign up flow: an illustration on the left and
- * the page's content on the right, under a "Welcome to Isaac" title bar.
- */
-export const LoginFlowLayout = ({heading, documentTitle, illustration = "default", children, actions, hideHelpLink, headingRef, headingClassName}: LoginFlowLayoutProps) => {
+export const LoginFlowLayout = ({heading, documentTitle, illustration = "default", children, actions, hideHelpLink, helpLinkTo, headingRef, headingClassName}: LoginFlowLayoutProps) => {
     const title = documentTitle ?? (typeof heading === "string" ? heading : undefined);
 
     useEffect(() => {
@@ -60,7 +55,7 @@ export const LoginFlowLayout = ({heading, documentTitle, illustration = "default
                         {actions}
                     </div>}
                     {!hideHelpLink && <div className="d-flex justify-content-end mt-3">
-                        <NeedHelpSigningInLink />
+                        <NeedHelpSigningInLink to={helpLinkTo} />
                     </div>}
                 </div>
             </div>
