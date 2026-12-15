@@ -94,7 +94,7 @@ export const RegistrationSetDetails = ({userRole}: RegistrationSetDetailsProps) 
     const detailsValid = familyNameIsValid && givenNameIsValid &&
         (isSSO || passwordValid) && (!showEmailInput || emailIsValid) && tosAccepted;
     const aboutValid = countryCodeIsValid && dobValid && isGenderValid &&
-        ((userRole === 'STUDENT') || isPhy || schoolIsValid);
+        (schoolIsValid || (isAda && userRole === 'STUDENT'));
 
     const continueToPhyNextStep = async () => {
         await dispatch(requestCurrentUser()); // Make sure the user is logged in locally before moving on
@@ -267,13 +267,17 @@ export const RegistrationSetDetails = ({userRole}: RegistrationSetDetailsProps) 
             countryCodeValid={countryCodeIsValid}
             submissionAttempted={attemptedSignUp}
             required={true}
+            hideDescription={isPhy}
+            label={isPhy ? (userRole === "STUDENT" ? "Country you go to school in" : "Country you teach in") : undefined}
         />
         <SchoolInput
             className={siteSpecific("mb-3", "my-4")}
             userToUpdate={registrationUser}
             setUserToUpdate={setRegistrationUser}
             submissionAttempted={attemptedSignUp}
-            required={isAda && isTeacherOrAbove({ role: userRole })}
+            required={isPhy || isTeacherOrAbove({ role: userRole })}
+            hideDescription={isPhy}
+            specialOptionsInDropdown={isPhy}
         />
     </div>;
 
@@ -289,6 +293,7 @@ export const RegistrationSetDetails = ({userRole}: RegistrationSetDetailsProps) 
         setUserToUpdate={setRegistrationUser}
         submissionAttempted={attemptedSignUp}
         required={isAda}
+        hideDescription={isPhy}
     />;
 
     const termsInput = <FormGroup className={siteSpecific("form-group mb-0", "form-group my-4")}>
@@ -326,7 +331,7 @@ export const RegistrationSetDetails = ({userRole}: RegistrationSetDetailsProps) 
                         {nameInputs}
                         {emailAndPasswordInputs}
                     </>
-                    : <p>Only your country is required. This data helps us measure our reach and promote events near you.</p>
+                    : <p>Only your country and school are required. This data helps us measure our reach and promote events near you.</p>
                 }
                 {showAboutInputs && <>
                     {locationInputs}
