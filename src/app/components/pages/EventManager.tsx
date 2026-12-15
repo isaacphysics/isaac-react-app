@@ -68,7 +68,7 @@ export const EventManager = ({user}: {user: PotentialUser}) => {
             <div className="mt-3" ref={selectedEventRef}/>
             {selectedEventId !== null && <ShowLoadingQuery
                 query={combineQueries(eventQuery, eventBookingsQuery, pairResults)}
-                defaultErrorTitle="Error loading event bookings"
+                defaultErrorTitle={t("events:events.bookings.fetch.errorTitle")}
                 maintainOnRefetch
                 thenRender={([event, eventBookings]) =>
                     <EventBookingPanels user={user} eventId={selectedEventId} event={event} eventBookings={eventBookings} />
