@@ -14,7 +14,7 @@ const ILLUSTRATIONS: Record<LoginFlowIllustration, string> = {
 };
 
 export const NeedHelpSigningInLink = () =>
-    <Link className="login-flow-help-link" to="/support/student/general#login_issues">Need help signing in?</Link>;
+    <Link className="login-flow-help-link" to="/support/student/general#create_account">Need help signing in?</Link>;
 
 interface LoginFlowLayoutProps {
     heading: ReactNode;
