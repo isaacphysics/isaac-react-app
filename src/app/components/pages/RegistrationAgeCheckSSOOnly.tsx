@@ -29,10 +29,7 @@ export const RegistrationAgeCheckSSOOnly = () => {
         }, "");
 
     return siteSpecific(
-        <LoginFlowLayout
-            heading={`Age verification: ${ageRange}`}
-            actions={<Button color="keyline" block onClick={() => navigate(-1)}>Go back</Button>}
-        >
+        <LoginFlowLayout heading={`Age verification: ${ageRange}`}>
             <p>
                 As you are between {ageRange}, we need you to sign up using a third-party provider.
                 This is so that your account can be safely managed by your school or carers.
