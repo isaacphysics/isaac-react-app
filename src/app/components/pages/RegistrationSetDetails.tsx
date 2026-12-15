@@ -79,9 +79,8 @@ export const RegistrationSetDetails = ({userRole}: RegistrationSetDetailsProps) 
 
     const phyCombinedSteps = isSSO && userRole === "STUDENT";
     const [phyStep, setPhyStep] = useState<PhyStep>("details");
-    const phyExtraSchoolOptions: ExtraSchoolOption[] = userRole === "STUDENT" ? ["NOT_APPLICABLE", "HOME_EDUCATED"]
-        : userRole === "TUTOR" ? ["NOT_APPLICABLE"]
-            : [];
+    const showSchoolInput = isAda || userRole !== "TUTOR";
+    const phyExtraSchoolOptions: ExtraSchoolOption[] = userRole === "STUDENT" ? ["NOT_APPLICABLE", "HOME_EDUCATED"] : [];
     const showEmailInput = !isSSO || (isPhy && userRole !== "STUDENT");
     const showDetailsInputs = isAda || phyStep === "details";
     const showAboutInputs = isAda || phyCombinedSteps || phyStep === "about";
@@ -97,7 +96,7 @@ export const RegistrationSetDetails = ({userRole}: RegistrationSetDetailsProps) 
     const detailsValid = familyNameIsValid && givenNameIsValid &&
         (isSSO || passwordValid) && (!showEmailInput || emailIsValid) && tosAccepted;
     const aboutValid = countryCodeIsValid && dobValid && isGenderValid &&
-        (schoolIsValid || (isAda && userRole === 'STUDENT'));
+        (!showSchoolInput || schoolIsValid || (isAda && userRole === 'STUDENT'));
 
     const continueToPhyNextStep = async () => {
         await dispatch(requestCurrentUser()); // Make sure the user is logged in locally before moving on
@@ -273,7 +272,7 @@ export const RegistrationSetDetails = ({userRole}: RegistrationSetDetailsProps) 
             hideDescription={isPhy}
             label={isPhy ? (userRole === "STUDENT" ? "Country you go to school in" : "Country you teach in") : undefined}
         />
-        <SchoolInput
+        {showSchoolInput && <SchoolInput
             className={siteSpecific("mb-3", "my-4")}
             userToUpdate={registrationUser}
             setUserToUpdate={setRegistrationUser}
@@ -281,7 +280,7 @@ export const RegistrationSetDetails = ({userRole}: RegistrationSetDetailsProps) 
             required={isPhy || isTeacherOrAbove({ role: userRole })}
             hideDescription={isPhy}
             extraOptionsInDropdown={isPhy ? phyExtraSchoolOptions : undefined}
-        />
+        />}
     </div>;
 
     const dobInput = <DobInput
@@ -334,8 +333,8 @@ export const RegistrationSetDetails = ({userRole}: RegistrationSetDetailsProps) 
                         {emailAndPasswordInputs}
                     </>
                     : <>
-                        <p className={classNames({"mb-2": userRole !== "STUDENT"})}>Only your country and school are required. This data helps us measure our reach and promote events near you.</p>
-                        {userRole !== "STUDENT" && <p>If you are a trainee teacher please use your training institution as your school.</p>}
+                        <p className={classNames({"mb-2": userRole === "TEACHER"})}>Only your country{showSchoolInput && " and school"} {showSchoolInput ? "are" : "is"} required. This data helps us measure our reach and promote events near you.</p>
+                        {userRole === "TEACHER" && <p>If you are a trainee teacher please use your training institution as your school.</p>}
                     </>
                 }
                 {showAboutInputs && <>
