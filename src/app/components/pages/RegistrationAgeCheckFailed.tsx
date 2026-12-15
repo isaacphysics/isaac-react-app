@@ -19,6 +19,7 @@ export const RegistrationAgeCheckFailed = () => {
     return siteSpecific(
         <LoginFlowLayout
             heading={`Age verification: under ${SITE_LOWER_AGE_LIMIT}`}
+            hideHelpLink
             actions={<Button color="keyline" block onClick={returnToHomepage}>Go home</Button>}
         >
             {unableToCreate}
