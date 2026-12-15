@@ -8,7 +8,7 @@ import { WithLinkableSetting } from "../WithLinkableSetting";
 import { useTranslation } from "react-i18next";
 
 interface UserAccessibilitySettingsProps {
-    accessibilitySettings: AccessibilitySettings;
+    accessibilitySettings: Nullable<AccessibilitySettings>;
     setAccessibilitySettings: (as: AccessibilitySettings | ((oldAS?: AccessibilitySettings) => AccessibilitySettings)) => void;
 }
 
@@ -24,7 +24,7 @@ export const UserAccessibilitySettings = ({ accessibilitySettings, setAccessibil
         rightColumn={<>
             <div className="pt-2"/>
             <WithLinkableSetting id={"reduced-motion-feature"}>
-                <b><StyledCheckbox checked={accessibilitySettings.REDUCED_MOTION ?? false}
+                <b><StyledCheckbox checked={accessibilitySettings?.REDUCED_MOTION ?? false}
                     onChange={e => {
                         setAccessibilitySettings((oldDs) => ({...oldDs, REDUCED_MOTION: e.target.checked}));
                     }}
@@ -38,7 +38,7 @@ export const UserAccessibilitySettings = ({ accessibilitySettings, setAccessibil
             </WithLinkableSetting>
             <WithLinkableSetting id={"show-inaccessible-warning-feature"}>
                 <b><StyledCheckbox 
-                    checked={accessibilitySettings.SHOW_INACCESSIBLE_WARNING ?? isTeacherOrAbove(user)}
+                    checked={accessibilitySettings?.SHOW_INACCESSIBLE_WARNING ?? isTeacherOrAbove(user)}
                     onChange={e => {
                         setAccessibilitySettings((oldDs) => ({...oldDs, SHOW_INACCESSIBLE_WARNING: e.target.checked}));
                     }}
@@ -51,7 +51,7 @@ export const UserAccessibilitySettings = ({ accessibilitySettings, setAccessibil
                 <p id="show-inaccessible-helptext">{t("account:account.accessibility.inaccessibleWarning.helpText")}</p>
             </WithLinkableSetting>
             <WithLinkableSetting id={"non-dragging-movement-feature"}>
-                <b><StyledCheckbox checked={accessibilitySettings.NON_DRAGGING_INPUTS ?? false}
+                <b><StyledCheckbox checked={accessibilitySettings?.NON_DRAGGING_INPUTS ?? false}
                     onChange={e => {
                         setAccessibilitySettings((oldDs) => ({...oldDs, NON_DRAGGING_INPUTS: e.target.checked}));
                     }}
@@ -67,7 +67,7 @@ export const UserAccessibilitySettings = ({ accessibilitySettings, setAccessibil
             <div className="section-divider" />
             <div className="pt-2"/>
             <WithLinkableSetting id={"prefer-mathml-feature"}>
-                <b><StyledCheckbox checked={accessibilitySettings.PREFER_MATHML ?? false}
+                <b><StyledCheckbox checked={accessibilitySettings?.PREFER_MATHML ?? false}
                     onChange={e => {
                         setAccessibilitySettings((oldDs) => ({...oldDs, PREFER_MATHML: e.target.checked}));
                     }}

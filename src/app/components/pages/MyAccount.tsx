@@ -531,7 +531,7 @@ export const MyAccount = ({user}: AccountPageProps) => {
                                 aria-labelledby={accountTabId(ACCOUNT_TAB.accessibility)}
                             >
                                 <UserAccessibilitySettings
-                                    accessibilitySettings={myUserPreferences?.ACCESSIBILITY ?? {}} setAccessibilitySettings={setAccessibilitySettings}
+                                    accessibilitySettings={myUserPreferences?.ACCESSIBILITY} setAccessibilitySettings={setAccessibilitySettings}
                                 />
                             </TabPane>}
                             {!isTabHidden(ACCOUNT_TAB.betafeatures) && <TabPane
@@ -541,8 +541,8 @@ export const MyAccount = ({user}: AccountPageProps) => {
                                 aria-labelledby={accountTabId(ACCOUNT_TAB.betafeatures)}
                             >
                                 <UserBetaFeatures
-                                    displaySettings={myUserPreferences?.DISPLAY_SETTING ?? {}} setDisplaySettings={setDisplaySettings}
-                                    consentSettings={myUserPreferences?.CONSENT ?? {}} setConsentSettings={setConsentSettings}
+                                    displaySettings={myUserPreferences?.DISPLAY_SETTING} setDisplaySettings={setDisplaySettings}
+                                    consentSettings={myUserPreferences?.CONSENT} setConsentSettings={setConsentSettings}
                                 />
                             </TabPane>}
                         </TabContent>

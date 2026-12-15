@@ -23,7 +23,7 @@ interface EventAttendanceProps {
     eventId: string;
     event: AugmentedEvent;
     eventBookings: EventBookingDTO[];
-    userIdToSchoolMapping: UserSchoolLookup;
+    userIdToSchoolMapping?: UserSchoolLookup;
 }
 export const EventAttendance = ({user, eventId, event, eventBookings, userIdToSchoolMapping}: EventAttendanceProps) => {
     const { t } = useTranslation();
@@ -47,7 +47,7 @@ export const EventAttendance = ({user, eventId, event, eventBookings, userIdToSc
     }
 
     return <>
-        {canRecordAttendance && atLeastOne(eventBookings?.length) && <Accordion id="record-event-attendance" index={0} disableIndexDisplay trustedTitle={t("events:events.attendance.title")} disabled={event.isCancelled && t("events:events.attendance.cancelledEventNotice")}>
+        {canRecordAttendance && atLeastOne(eventBookings.length) && <Accordion id="record-event-attendance" index={0} disableIndexDisplay trustedTitle={t("events:events.attendance.title")} disabled={event.isCancelled && t("events:events.attendance.cancelledEventNotice")}>
             {isEventLeader(user) && <div className="bg-grey p-2 mb-3 text-center">
                 {t("common:label.eventLeaderRestriction")}
             </div>}
@@ -100,7 +100,7 @@ export const EventAttendance = ({user, eventId, event, eventBookings, userIdToSc
                         </tr>
                     </thead>
                     <tbody>
-                        {[...eventBookings]?.sort(sortOnPredicateAndReverse(sortPredicate, reverse))
+                        {eventBookings.slice().sort(sortOnPredicateAndReverse(sortPredicate, reverse))
                             .filter(filterOnSurname)
                             .map(booking => {
                                 const userBooked = booking.userBooked as UserSummaryWithEmailAddressDTO;

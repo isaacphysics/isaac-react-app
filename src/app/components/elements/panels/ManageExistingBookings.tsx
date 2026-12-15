@@ -32,7 +32,7 @@ interface ManageExistingBookingsProps {
     user: PotentialUser;
     eventId: string;
     eventBookings: EventBookingDTO[];
-    userIdToSchoolMapping: UserSchoolLookup;
+    userIdToSchoolMapping?: UserSchoolLookup;
 }
 export const ManageExistingBookings = ({user, eventId, eventBookings, userIdToSchoolMapping}: ManageExistingBookingsProps) => {
     const { t } = useTranslation();
@@ -49,7 +49,7 @@ export const ManageExistingBookings = ({user, eventId, eventBookings, userIdToSc
         setReverse(!reverse);
     };
 
-    const augmentedEventBookings = eventBookings?.map(produce((booking: EventBookingDTO & {schoolName?: string}) => {
+    const augmentedEventBookings = eventBookings.map(produce((booking: EventBookingDTO & {schoolName?: string}) => {
         if (booking.userBooked && booking.userBooked.id) {
             const schoolDetails = userIdToSchoolMapping?.[booking.userBooked.id];
             booking.schoolName = schoolDetails ? schoolDetails.schoolName : "UNKNOWN";
@@ -59,7 +59,7 @@ export const ManageExistingBookings = ({user, eventId, eventBookings, userIdToSc
 
     function relevantUsers (bookingType: string) {
         const idsToReturn: number[] = [];
-        augmentedEventBookings?.map((booking: EventBookingDTO & {schoolName?: string}) => {
+        augmentedEventBookings.map((booking: EventBookingDTO & {schoolName?: string}) => {
             if (booking.userBooked?.id && booking.bookingStatus == bookingType) {
                 idsToReturn.push(booking.userBooked.id);
             }
@@ -77,7 +77,7 @@ export const ManageExistingBookings = ({user, eventId, eventBookings, userIdToSc
             {t("common:label.eventLeaderRestriction")}
         </div>}
 
-        {eventBookings && atLeastOne(eventBookings.length) && <div>
+        {atLeastOne(eventBookings.length) && <div>
             <div className="overflow-auto">
                 <Table bordered className="mb-0 bg-white">
                     <thead>
@@ -152,7 +152,7 @@ export const ManageExistingBookings = ({user, eventId, eventBookings, userIdToSc
                         </tr>
                     </thead>
                     <tbody>
-                        {[...augmentedEventBookings]?.sort(sortOnPredicateAndReverse(sortPredicate, reverse))
+                        {augmentedEventBookings.sort(sortOnPredicateAndReverse(sortPredicate, reverse))
                             .map(booking => {
                                 const userId = booking.userBooked && booking.userBooked.id;
                                 return !isDefined(userId) ? RenderNothing : <tr key={booking.bookingId}>
@@ -253,7 +253,7 @@ export const ManageExistingBookings = ({user, eventId, eventBookings, userIdToSc
             </div>
         </div>}
 
-        {(!eventBookings || zeroOrLess(eventBookings.length)) && <p className="text-center m-0">
+        {zeroOrLess(eventBookings.length) && <p className="text-center m-0">
             <strong>{t("events:events.manageBookings.emptyState")}</strong>
         </p>}
     </Accordion>;
