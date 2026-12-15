@@ -12,6 +12,7 @@ import { AdaNewsSection } from "../../elements/AdaNewsSection";
 import classNames from "classnames";
 import { Trans, useTranslation } from "react-i18next";
 import { WhitePrintableLogo } from "./FooterCS";
+import { useTranslation } from "react-i18next";
 
 export const HomepageCS = () => {
     const { t } = useTranslation();

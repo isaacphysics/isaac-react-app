@@ -59,6 +59,7 @@ const renameIndexPlugin = (indexPath: string): Plugin => {
 interface GenerateConfigOptions {
     additionalPlugins?: Plugin[];
     isCypressComponentTest?: boolean;
+    crowdinInContext?: boolean;
 }
 
 const generateConfigInternal = (site: "sci" | "ada", renderer = false, options: GenerateConfigOptions = {}) => (env: Record<string, any>) => {
@@ -66,6 +67,7 @@ const generateConfigInternal = (site: "sci" | "ada", renderer = false, options: 
     const oldStyleSite = site === "sci" ? "phy" : "ada";
     const isBuild = env['command'] === 'build';
     const indexPath = `index-${site}${renderer ? '-renderer' : ''}.html`;
+    const outDirSuffix = renderer ? "-renderer" : options.crowdinInContext ? "-translations" : "";
 
     return {
         plugins: [
@@ -87,7 +89,7 @@ const generateConfigInternal = (site: "sci" | "ada", renderer = false, options: 
 
         build: {
             target: 'es2015', // maximal backwards compatibility
-            outDir: renderer ? `build-${oldStyleSite}-renderer` : `build-${oldStyleSite}`,
+            outDir: `build-${oldStyleSite}${outDirSuffix}`,
             emptyOutDir: true,
             assetsInlineLimit: 0, // prevent inlining fonts (breaks content security policy)
             rollupOptions: {
@@ -142,6 +144,7 @@ const generateConfigInternal = (site: "sci" | "ada", renderer = false, options: 
             EDITOR_PREVIEW: JSON.stringify(renderer),
             ISAAC_SITE: JSON.stringify(site),
             IS_CYPRESS_COMPONENT_TEST: options.isCypressComponentTest ?? false,
+            CROWDIN_IN_CONTEXT: options.crowdinInContext ?? false,
         }
     } satisfies UserConfig;
 };
@@ -150,8 +153,9 @@ export const generateCypressCompatibleViteConfig = (site: "sci" | "ada", rendere
     return generateConfigInternal(site, renderer, {isCypressComponentTest: true})(env);
 };
 
-export const generateViteConfig = (site: "sci" | "ada", renderer = false) => async (env: Record<string, any>) => {
+export const generateViteConfig = (site: "sci" | "ada", renderer = false, options: GenerateConfigOptions = {}) => async (env: Record<string, any>) => {
     return generateConfigInternal(site, renderer, {
+        ...options,
         additionalPlugins: [
             checker({ typescript: true }),
         ].filter(Boolean) as Plugin[],

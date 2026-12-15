@@ -10,6 +10,7 @@
 // * Language: ?lng=cy (remembered in localStorage) or the remembered choice; English otherwise. Changing
 //   language means reloading the page, so text translated at module level never goes stale. That relies on
 //   initI18n() finishing before the app's modules are imported: see src/index-*.tsx.
+// * The translator site (`yarn build-ada-translations`) also has Crowdin's In-Context pseudo-language, see below.
 
 import i18next, { type BackendModule, type ResourceKey } from "i18next";
 import { initReactI18next } from "react-i18next";
@@ -18,6 +19,10 @@ import enSite from "@i18n/en-site";
 import { KEY, persistence } from "./app/services/localStorage";
 
 const SITE_NS = ISAAC_SITE; // "ada" | "sci"
+
+// Crowdin In-Context, using the "pseudo language" `ach-UG`.
+const IN_CONTEXT_LNG = "ach-UG";
+const CROWDIN_PROJECT = "ada-cs-frontend-content";
 
 // One lazily loaded chunk per non-English locale file
 const lazyLocales = import.meta.glob<{ default: ResourceKey }>(["./app/locales/*/*.json", "!./app/locales/en/*.json"]);
@@ -42,7 +47,7 @@ const lazyBackend: BackendModule = {
 function detectLanguage(): string {
     const fromQuery = new URLSearchParams(window.location.search).get("lng");
     if (fromQuery) persistence.save(KEY.LANGUAGE, fromQuery);
-    return fromQuery ?? persistence.load(KEY.LANGUAGE) ?? "en";
+    return fromQuery ?? persistence.load(KEY.LANGUAGE) ?? (CROWDIN_IN_CONTEXT ? IN_CONTEXT_LNG : "en");
 }
 
 export async function initI18n(): Promise<typeof i18next> {
@@ -52,7 +57,7 @@ export async function initI18n(): Promise<typeof i18next> {
         .init({
             lng: detectLanguage(),
             fallbackLng: "en",
-            supportedLngs: ["en", "cy"],
+            supportedLngs: ["en", "cy", ...(CROWDIN_IN_CONTEXT ? [IN_CONTEXT_LNG] : [])],
             ns: [...SHARED_NAMESPACES, "site", SITE_NS],
             defaultNS: "common",
             resources: { en: { ...sharedEnglish, site: enSite, [SITE_NS]: enSite } },
@@ -62,7 +67,20 @@ export async function initI18n(): Promise<typeof i18next> {
             react: { useSuspense: false },
         });
     document.documentElement.lang = i18next.resolvedLanguage ?? "en";
+    if (CROWDIN_IN_CONTEXT && i18next.language === IN_CONTEXT_LNG) startCrowdinInContext();
     return i18next;
+}
+
+// Crowdin's usual snippet is two <script> tags in the page, but the first is inline and our CSP blocks inline
+// scripts, so we add them from here instead.
+function startCrowdinInContext() {
+    (window as unknown as { _jipt: unknown[] })._jipt = [
+        ["project", CROWDIN_PROJECT],
+        ["preload_texts", true], // text that appears later (pop-ups, tabs) is ready to edit straight away
+    ];
+    const script = document.createElement("script");
+    script.src = "https://cdn.crowdin.com/jipt/jipt.js";
+    document.head.appendChild(script);
 }
 
 export default i18next;

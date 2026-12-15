@@ -1,0 +1,9 @@
+services:
+  ada-app-translations:
+    container_name: ada-app-translations
+    image: ghcr.io/isaacphysics/isaac-ada-app-translations:latest
+    restart: no
+networks:
+  default:
+    name: isaac
+    external: true

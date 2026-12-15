@@ -89,6 +89,8 @@
     "build-phy-renderer": "vite build --config config/vite.config.sci.renderer.ts",
     "start-phy-renderer": "vite --port 3002 --config config/vite.config.sci.renderer.ts",
     "build-renderer": "yarn run build-ada-renderer && yarn run build-phy-renderer",
+    "build-ada-translations": "vite build --config config/vite.config.ada.translations.ts",
+    "start-ada-translations": "vite --port 8005 --config config/vite.config.ada.translations.ts",
     "deps:package-json-updates": "./scripts/package-updates.sh"
   },
   "browserslist": [
