@@ -11,7 +11,7 @@ import {AddUsersToBooking} from "../elements/panels/AddUsersToBooking";
 import {EventAttendance} from "../elements/panels/EventAttendance";
 import {useAdminGetUserIdsSchoolLookupQuery, useGetEventBookingsQuery, useGetEventQuery} from "../../state";
 import {skipToken} from "@reduxjs/toolkit/query";
-import {combineQueries, pairResults, ShowLoadingQuery} from "../handlers/ShowLoadingQuery";
+import {combineQueries, pairResults, ShowLoadingQuery, withCurrentData} from "../handlers/ShowLoadingQuery";
 import { useTranslation } from "react-i18next";
 
 interface EventBookingPanelsProps {
@@ -58,8 +58,8 @@ export const EventManager = ({user}: {user: PotentialUser}) => {
         }
     }, [selectedEventId]);
 
-    const eventQuery = useGetEventQuery(selectedEventId ?? skipToken);
-    const eventBookingsQuery = useGetEventBookingsQuery(selectedEventId ?? skipToken);
+    const eventQuery = withCurrentData(useGetEventQuery(selectedEventId ?? skipToken));
+    const eventBookingsQuery = withCurrentData(useGetEventBookingsQuery(selectedEventId ?? skipToken));
 
     return  <Container>
         <TitleAndBreadcrumb intermediateCrumbs={[ADMIN_CRUMB]} currentPageTitle={t("events:events.admin.title")} icon={{type: "icon", icon: "icon-events"}}/>

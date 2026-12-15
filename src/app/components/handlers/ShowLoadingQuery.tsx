@@ -47,6 +47,10 @@ export function combineQueries<T, R, S>(firstQuery: ShowLoadingQueryInfo<T>, sec
         error: firstQuery.error ?? secondQuery.error,
     };
 }
+// Replaces a query's `data` with its `currentData`, which is reset whenever the query arg changes.
+// Use with `maintainOnRefetch` to keep showing data while refetching for the same arg, but show the placeholder 
+// (rather than the previous arg's stale data) when the arg changes.
+export const withCurrentData = <Q extends {currentData?: unknown}>(query: Q): Omit<Q, "data"> & {data: Q["currentData"]} => ({...query, data: query.currentData});
 // Convenience function to get both results out of a combine query
 export const pairResults = <T, R>(first: T, second: R): [T, R] => [first, second];
 // Convenience function to discard the results of a combine query. Result value must be truthy so the combined query is
