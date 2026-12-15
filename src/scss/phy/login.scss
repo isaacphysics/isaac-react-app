@@ -114,11 +114,11 @@
 }
 
 .login-flow-role-option {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: flex-end;
-    gap: 0.75rem;
+    display: grid;
+    grid-row: span 2;
+    grid-template-rows: subgrid;
+    justify-items: center;
+    row-gap: 0.75rem;
     min-height: 172px;
     padding: 1rem 0.5rem;
     border: 1px solid $color-neutral-300;
@@ -130,12 +130,20 @@
         max-width: 100%;
         max-height: 140px;
         opacity: 0.6;
+        align-self: end;
     }
 
     .login-flow-role-label {
         font-weight: 600;
         font-size: 1rem;
         text-align: center;
+        align-self: start;
+    }
+
+    .login-flow-role-sublabel {
+        display: block;
+        font-weight: 400;
+        font-size: 0.7rem;
     }
 
     &:hover .login-flow-role-image {

@@ -331,7 +331,10 @@ export const RegistrationSetDetails = ({userRole}: RegistrationSetDetailsProps) 
                         {nameInputs}
                         {emailAndPasswordInputs}
                     </>
-                    : <p>Only your country and school are required. This data helps us measure our reach and promote events near you.</p>
+                    : <>
+                        <p className={classNames({"mb-2": userRole !== "STUDENT"})}>Only your country and school are required. This data helps us measure our reach and promote events near you.</p>
+                        {userRole !== "STUDENT" && <p>If you are a trainee teacher please use your training institution as your school.</p>}
+                    </>
                 }
                 {showAboutInputs && <>
                     {locationInputs}

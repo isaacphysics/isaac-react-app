@@ -9,10 +9,10 @@ import { LoginFlowLayout } from "./loginFlow/LoginFlowLayout";
 
 type SignupRole = Extract<UserRole, "STUDENT" | "TUTOR" | "TEACHER">;
 
-const PHY_ROLE_OPTIONS: {role: SignupRole, label: string, image: string}[] = [
+const PHY_ROLE_OPTIONS: {role: SignupRole, label: string, subLabel?: string, image: string}[] = [
     {role: "STUDENT", label: "Student", image: "/assets/phy/decor/login/role-student.svg"},
     {role: "TUTOR", label: "Parent or tutor", image: "/assets/phy/decor/login/role-tutor.svg"},
-    {role: "TEACHER", label: "Teacher", image: "/assets/phy/decor/login/role-teacher.svg"},
+    {role: "TEACHER", label: "Teacher", subLabel: "(including trainee teachers)", image: "/assets/phy/decor/login/role-teacher.svg"},
 ];
 
 export const RegistrationRoleSelect = () => {
@@ -65,7 +65,10 @@ export const RegistrationRoleSelect = () => {
                                     onChange={() => setSelectedRole(option.role)}
                                 />
                                 <img src={option.image} alt="" className="login-flow-role-image" />
-                                <span className="login-flow-role-label">{option.label}</span>
+                                <span className="login-flow-role-label">
+                                    {option.label}
+                                    {option.subLabel && <span className="login-flow-role-sublabel">{option.subLabel}</span>}
+                                </span>
                             </label>
                         )}
                     </div>
