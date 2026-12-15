@@ -6,17 +6,20 @@ import {isDefined, isFound, NO_CONTENT, NOT_FOUND, SITE_TITLE, WEBMASTER_EMAIL} 
 import {getRTKQueryErrorMessage} from "../../state";
 import {Alert} from "reactstrap";
 import {NOT_FOUND_TYPE} from "../../../IsaacAppTypes";
+import { useTranslation } from "react-i18next";
+import i18next from "i18next";
 
 export const LoadingPlaceholder = () => <div className="w-100 text-center pb-2">
-    <div aria-hidden="true" className="pt-7 h2">Loading...</div>
+    <div aria-hidden="true" className="pt-7 h2">{i18next.t("common:status.loading")}</div>
     <IsaacSpinner />
 </div>;
 
 export const DefaultQueryError = ({error, title}: {error?: FetchBaseQueryError | SerializedError, title: string}) => {
+    const { t } = useTranslation();
     const errorDetails = getRTKQueryErrorMessage(error);
     return <Alert color={"warning"} className={"my-2"}>
-        {title ?? "Error fetching data from server"}: {window.navigator.onLine ? errorDetails.message : "You appear to be offline."}
-        {errorDetails.status ? <><br/>Status code: {errorDetails.status}</> : ""}
+        {title ?? t("common:clientError.defaultTitle")}: {window.navigator.onLine ? errorDetails.message : t("common:clientError.offlineWarning")}
+        {errorDetails.status ? <><br/>{t("common:clientError.statusCode", { statusCode: errorDetails.status })}</> : ""}
         <br/>
         You may want to{!window.navigator.onLine && " check your internet connection,"} refresh the page, or <a href={`mailto:${WEBMASTER_EMAIL}`}>email</a> us if
         this continues to happen.
@@ -44,6 +47,10 @@ export function combineQueries<T, R, S>(firstQuery: ShowLoadingQueryInfo<T>, sec
         error: firstQuery.error ?? secondQuery.error,
     };
 }
+// Replaces a query's `data` with its `currentData`, which is reset whenever the query arg changes.
+// Use with `maintainOnRefetch` to keep showing data while refetching for the same arg, but show the placeholder 
+// (rather than the previous arg's stale data) when the arg changes.
+export const withCurrentData = <Q extends {currentData?: unknown}>(query: Q): Omit<Q, "data"> & {data: Q["currentData"]} => ({...query, data: query.currentData});
 // Convenience function to get both results out of a combine query
 export const pairResults = <T, R>(first: T, second: R): [T, R] => [first, second];
 // Convenience function to discard the results of a combine query. Result value must be truthy so the combined query is

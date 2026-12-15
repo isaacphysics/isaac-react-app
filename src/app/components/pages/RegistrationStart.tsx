@@ -9,8 +9,10 @@ import { Navigate, useNavigate } from "react-router";
 import { PageContainer } from "../elements/layout/PageContainer";
 import { LoginFlowLayout } from "./loginFlow/LoginFlowLayout";
 import { selectors, useAppSelector } from "../../state";
+import { useTranslation } from "react-i18next";
 
 export const RegistrationStart = () => {
+    const { t } = useTranslation();
     const navigate = useNavigate();
     const user = useAppSelector(selectors.user.orNull);
 
@@ -41,14 +43,14 @@ export const RegistrationStart = () => {
                 </div>
                 <div className="d-flex gap-2">
                     <Button color="solid" className="w-50" onClick={emailSignUp}>Register</Button>
-                    <Button color="keyline" className="w-50" onClick={login}>Log in</Button>
+                    <Button color="keyline" className="w-50" onClick={login}>{t("common:button.logIn")}</Button>
                 </div>
             </div>
         </LoginFlowLayout>,
 
         <PageContainer
             pageTitle={
-                <TitleAndBreadcrumb currentPageTitle={`Create an ${SITE_TITLE} account`} className="mb-4" icon={{type: "icon", icon: "icon-account"}} />
+                <TitleAndBreadcrumb currentPageTitle={t("account:auth.registration.pageTitle", { siteTitle: SITE_TITLE })} className="mb-4" icon={{type: "icon", icon: "icon-account"}} />
             }
         >
             <Card className="my-5">
@@ -56,11 +58,11 @@ export const RegistrationStart = () => {
                     <Row className="align-items-start">
                         <Col xs={12} lg={6}>
                             <div className="mb-5">
-                                <h3>How would you like to sign up?</h3>
-                                <p>You will have access to the same content no matter how you sign up.</p>
+                                <h3>{t("ada:auth.register.signupChoiceTitle")}</h3>
+                                <p>{t("ada:auth.register.signupChoiceDescription")}</p>
                             </div>
                             <div className="my-7">
-                                <h3>Continue with:</h3>
+                                <h3>{t("account:auth.registration.socialSignIn.title")}</h3>
                                 <div className="d-flex flex-column gap-2 mb-2">
                                     <RaspberryPiSignInButton />
                                     <GoogleSignInButton />
@@ -68,13 +70,13 @@ export const RegistrationStart = () => {
                                 </div>
                             </div>
                             <div className="my-5">
-                                <h3>Or use an email:</h3>
-                                <Button block onClick={emailSignUp}>Sign up with email</Button>
+                                <h3>{t("account:auth.registration.emailSection.title")}</h3>
+                                <Button block onClick={emailSignUp}>{t("account:auth.registration.emailSection.button")}</Button>
                             </div>
                             <hr/>
                             <div className="my-5">
-                                <h3>Already have an account?</h3>
-                                <Button color="keyline" block onClick={login}>Log in</Button>
+                                <h3>{t("account:auth.register.existingAccount")}</h3>
+                                <Button color="keyline" block onClick={login}>{t("common:button.logIn")}</Button>
                             </div>
                         </Col>
                         <Col xs={12} lg={6}>

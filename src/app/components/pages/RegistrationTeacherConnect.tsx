@@ -26,8 +26,11 @@ import { authenticateWithTokenAfterPrompt } from "../elements/panels/TeacherConn
 import { useNavigate } from "react-router";
 import { PageContainer } from "../elements/layout/PageContainer";
 import { LoginFlowLayout } from "./loginFlow/LoginFlowLayout";
+import { Trans, useTranslation } from "react-i18next";
+import { TransAnchor } from "../elements/TransAnchor";
 
 export const RegistrationTeacherConnect = () => {
+    const { t } = useTranslation();
     const dispatch = useAppDispatch();
     const user = useAppSelector(selectors.user.orNull);
     const navigate = useNavigate();
@@ -78,7 +81,7 @@ export const RegistrationTeacherConnect = () => {
 
     const connectCodeInput = (label: React.ReactNode, buttonColor: string, placeholder?: string) => <FormGroup className="form-group">
         {label}
-        {isAda && <p className={"input-description"}>Enter the code given by your teacher to join a group</p>}
+        {isAda && <p className={"input-description"}>{t("ada:auth.teacherConnect.codeHelp")}</p>}
         <InputGroup className={"separate-input-group mb-4 d-flex flex-row align-items-center"}>
             <Input
                 id="connect-code-input"
@@ -92,12 +95,12 @@ export const RegistrationTeacherConnect = () => {
             />
             <div className="input-group-append">
                 <Button disabled={!codeIsValid} onClick={submit} color={buttonColor}>
-                    Connect
+                    {t("common:button.connect")}
                 </Button>
             </div>
         </InputGroup>
         <FormFeedback id="codeValidationMessage">
-            Please enter a valid code.
+            {t("account:auth.teacherConnect.codeError")}
         </FormFeedback>
     </FormGroup>;
 
@@ -119,20 +122,25 @@ export const RegistrationTeacherConnect = () => {
 
     return <PageContainer
         pageTitle={
-            <TitleAndBreadcrumb currentPageTitle={`Create an ${SITE_TITLE} account`} className="mb-4" icon={{type: "icon", icon: "icon-account"}}/>
+            <TitleAndBreadcrumb currentPageTitle={t("account:auth.registration.pageTitle", { siteTitle: SITE_TITLE })} className="mb-4" icon={{type: "icon", icon: "icon-account"}}/>
         }
     >
         <Card className={"my-7"}>
             <CardBody>
                 <Form onSubmit={submit}>
-                    <h2 className="h3">Connect your account to your teacher</h2>
-                    <p>This lets you see the work your teacher sets, and lets your teacher see your progress. You can join more than one group and you always have control over which groups you are in. <a href="/support/student/general">Learn more</a></p>
-                    <p>You can always skip this now and connect to your teacher later.</p>
+                    <h2 className="h3">{t("account:auth.teacherConnect.heading")}</h2>
+                    <p><Trans
+                        i18nKey="ada:auth.teacherConnect.groupInfo"
+                        components={{
+                            learnMoreLink: <TransAnchor href="/support/student/general" />,
+                        }}
+                    /></p>
+                    <p>{t("ada:auth.teacherConnect.skipNote")}</p>
                     <Col xs={12} lg={6}>
-                        {connectCodeInput(<Label className={"fw-bold"} htmlFor="connect-code-input">{"Teacher connection code"}</Label>, "keyline")}
+                        {connectCodeInput(<Label className={"fw-bold"} htmlFor="connect-code-input">{t("common:label.teacherConnectionCode")}</Label>, "keyline")}
                         {connectedTeachers &&
                             <div className="mb-3">
-                                <div className="h5">Connected teachers:</div>
+                                <div className="h5">{t("account:auth.teacherConnect.connectedTeachers")}</div>
                                 {connectedTeachers}
                             </div>
                         }
@@ -140,7 +148,7 @@ export const RegistrationTeacherConnect = () => {
                     <hr />
                     <Row className="justify-content-end">
                         <Col xs={6} md={4} lg={3}>
-                            <Button className="w-100 my-2 px-2" color="solid" onClick={continueToNext}>Continue</Button>
+                            <Button className="w-100 my-2 px-2" color="solid" onClick={continueToNext}>{t("common:button.continue")}</Button>
                         </Col>
                     </Row>
                 </Form>

@@ -2,7 +2,7 @@ import React, {useEffect} from "react";
 import {Col, Row} from "reactstrap";
 import {ContentSummaryDTO, GameboardDTO} from "../../../IsaacApiTypes";
 import {IsaacContent} from "../content/IsaacContent";
-import {isAda, isPhy, showWildcard, siteSpecific, useContextFromContentObjectTags, useUrlHashValue} from "../../services";
+import {getBaseUrl, isAda, isPhy, showWildcard, siteSpecific, useContextFromContentObjectTags, useUrlHashValue} from "../../services";
 import {useParams} from "react-router-dom";
 import {RelatedContent} from "../elements/RelatedContent";
 import {TitleAndBreadcrumb} from "../elements/TitleAndBreadcrumb";
@@ -26,6 +26,7 @@ import { GenericSidebarWithRelatedContent } from "../elements/sidebar/RelatedCon
 import { PageContainer } from "../elements/layout/PageContainer";
 import { getAccessibilityTags, useAccessibilitySettings } from "../../services/accessibility";
 import { InaccessibleContentWarningAlert } from "../elements/alerts/InaccessibleContentWarningAlert";
+import { useTranslation } from "react-i18next";
 
 interface GenericPageComponentProps {
     pageIdOverride?: string;
@@ -39,7 +40,7 @@ const SciSidebar = ({pageId, tags, gameboard, relatedContent, ...sidebarProps}: 
     if (tags?.includes("news")) {
         return <NewsSidebar {...sidebarProps} />;
     }
-    if (gameboard?.id && showWildcard(gameboard) && gameboard.wildCard?.url === window.location.pathname) {
+    if (gameboard?.id && showWildcard(gameboard) && gameboard.wildCard?.url && getBaseUrl(gameboard.wildCard.url) === window.location.pathname) {
         const urlParams = new URLSearchParams(location.search);
         const linkedBookSection = [urlParams.get("book") ?? "", urlParams.get("section") ?? ""];
         return <GameboardContentSidebar id={gameboard.id} title={gameboard.title || ""} questions={gameboard.contents || []} wildCard={gameboard.wildCard} currentContentId={pageId} linkedBookSection={linkedBookSection} {...sidebarProps} />;
@@ -51,6 +52,7 @@ const SciSidebar = ({pageId, tags, gameboard, relatedContent, ...sidebarProps}: 
 };
 
 export const Generic = ({pageIdOverride}: GenericPageComponentProps) => {
+    const { t } = useTranslation();
     const params = useParams();
     const accessibilitySettings = useAccessibilitySettings();
     const pageId = pageIdOverride || params.pageId || "";
@@ -76,7 +78,7 @@ export const Generic = ({pageIdOverride}: GenericPageComponentProps) => {
 
     return <ShowLoadingQuery 
         query={pageQuery}
-        defaultErrorTitle="Unable to load page"
+        defaultErrorTitle={t("common:error.loadPage")}
         ifNotFound={<NotFound />}
         thenRender={doc => {
             const isNews = doc.tags?.includes("news") || false;
@@ -92,7 +94,7 @@ export const Generic = ({pageIdOverride}: GenericPageComponentProps) => {
                     <TitleAndBreadcrumb 
                         currentPageTitle={doc.title as string} 
                         subTitle={doc.subtitle}
-                        displayTitleOverride={isPhy && isNews ? "News" : undefined}
+                        displayTitleOverride={isPhy && isNews ? t("sci:title.news") : undefined}
                         icon={{type: "icon", icon: isNews ? "icon-news" : "icon-generic"}}
                     /> 
                 }

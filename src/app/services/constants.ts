@@ -1174,7 +1174,7 @@ export enum MEMBERSHIP_STATUS {
     INACTIVE = "INACTIVE",
 }
 
-export enum ACCOUNT_TAB {account, customise, theme, passwordreset, teacherconnections, emailpreferences, accessibility, betafeatures}
+export enum ACCOUNT_TAB {account, customise, preferences, passwordreset, teacherconnections, emailpreferences, accessibility, betafeatures}
 
 export interface AccountTabs {
     tab: ACCOUNT_TAB,
@@ -1186,7 +1186,7 @@ export interface AccountTabs {
 export const ACCOUNT_TABS : AccountTabs[] = [
     {tab: ACCOUNT_TAB.account, title: "Profile"},
     {tab: ACCOUNT_TAB.customise, title: "Customise", isHidden: () => isPhy},
-    {tab: ACCOUNT_TAB.theme, title: "Theme", isHidden: () => isAda},
+    {tab: ACCOUNT_TAB.preferences, title: "Preferences", isHidden: (_, editingOtherUser) => isAda || !!editingOtherUser},
     {tab: ACCOUNT_TAB.passwordreset, title: "Security"},
     {tab: ACCOUNT_TAB.teacherconnections, title: "Teacher connections", titleShort: "Connections"},
     {tab: ACCOUNT_TAB.emailpreferences, title: "Notifications", isHidden: (user, editingOtherUser) => !!editingOtherUser || isUnder13(user)},
@@ -1201,6 +1201,7 @@ export const accountPanelId = (tab: ACCOUNT_TAB) => `account-panel-${accountTabS
 
 // we can't change the names of tabs as we have historic links to them, so use aliases to use updated names instead
 export const ACCOUNT_TABS_ALIASES: {[alias: string]: ACCOUNT_TAB} = {
+    "preferences": ACCOUNT_TAB.preferences,
     "security": ACCOUNT_TAB.passwordreset,
     "connections": ACCOUNT_TAB.teacherconnections,
     "notifications": ACCOUNT_TAB.emailpreferences,
@@ -1389,6 +1390,7 @@ export const PATHS = {
         GAMEBOARD_FILTER: "/question_decks/new",
         GAMEBOARD: "/question_decks",
         SET_ASSIGNMENTS: "/set_assignments",
+        MANAGE_ASSIGNMENTS: "/assigned",
         GAMEBOARD_BUILDER: "/question_deck_builder",
         ADD_GAMEBOARD: "/add_question_deck",
     },
@@ -1400,12 +1402,14 @@ export const PATHS = {
         GAMEBOARD_FILTER: "/quizzes/new",
         GAMEBOARD: "/quizzes/view",
         SET_ASSIGNMENTS: "/quizzes/set",
+        MANAGE_ASSIGNMENTS: "/quizzes/set",
         GAMEBOARD_BUILDER: "/quizzes/builder",
         ADD_GAMEBOARD: "/quizzes/add",
     }),
     // Common paths
     MANAGE_GROUPS: "/groups",
     MY_TESTS: "/tests",
+    MY_PROGRESS: "/progress",
     TEST: "/test/assignment",
     PREVIEW_TEST: "/test/preview",
     BOOKMARKS: "/bookmarks",

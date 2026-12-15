@@ -17,19 +17,12 @@ import classNames from "classnames";
 import { useNavigate } from "react-router";
 import { PageContainer } from "../elements/layout/PageContainer";
 import { LoginFlowLayout } from "./loginFlow/LoginFlowLayout";
+import { useTranslation } from "react-i18next";
 
 type AgePermission = "denied" | "SSO_only" | "allowed";
 
-const AGE_OPTIONS: {permission: AgePermission, id: string, label: string}[] = [
-    {permission: "allowed", id: "registration-age-check-over", label: siteSpecific(`${SITE_LOWER_AGE_LIMIT_WITHOUT_PARENTAL_CONSENT} or over`, `${SITE_LOWER_AGE_LIMIT_WITHOUT_PARENTAL_CONSENT} and over`)},
-    {permission: "SSO_only", id: "registration-age-check-SSO_only", label: siteSpecific(
-        `${SITE_LOWER_AGE_LIMIT}-${SITE_LOWER_AGE_LIMIT_WITHOUT_PARENTAL_CONSENT - 1}`,
-        `${SITE_LOWER_AGE_LIMIT} - ${SITE_LOWER_AGE_LIMIT_WITHOUT_PARENTAL_CONSENT - 1} years old`
-    )},
-    {permission: "denied", id: "registration-age-check-under", label: `${SITE_LOWER_AGE_LIMIT - 1} or under`},
-];
-
 export const RegistrationAgeCheck = () => {
+    const { t } = useTranslation();
 
     const navigate = useNavigate();
 
@@ -55,19 +48,34 @@ export const RegistrationAgeCheck = () => {
 
     const goBack = () => {
         confirmThen(
-            "Are you sure you want go back? Any information you have entered will be lost.",
+            t("account:auth.registration.goBackConfirm"),
             () => navigate(siteSpecific("/register/role", "/register")));
     };
 
     const isInvalid = submissionAttempted && agePermission === undefined;
 
-    const ageOptions = <fieldset>
+    const ageOptions: {permission: AgePermission, id: string, label: string}[] = [
+        {permission: "allowed", id: "registration-age-check-over", label: siteSpecific(
+            `${SITE_LOWER_AGE_LIMIT_WITHOUT_PARENTAL_CONSENT} or over`,
+            t("account:auth.registration.ageCheck.optionOver", { minAgeWithConsent: SITE_LOWER_AGE_LIMIT_WITHOUT_PARENTAL_CONSENT })
+        )},
+        {permission: "SSO_only", id: "registration-age-check-SSO_only", label: siteSpecific(
+            `${SITE_LOWER_AGE_LIMIT}-${SITE_LOWER_AGE_LIMIT_WITHOUT_PARENTAL_CONSENT - 1}`,
+            t("account:auth.registration.ageCheck.optionBetween", { minAge: SITE_LOWER_AGE_LIMIT, maxAgeWithConsent: SITE_LOWER_AGE_LIMIT_WITHOUT_PARENTAL_CONSENT - 1 })
+        )},
+        {permission: "denied", id: "registration-age-check-under", label: t("account:auth.registration.ageCheck.optionUnder", { maxAge: SITE_LOWER_AGE_LIMIT - 1 })},
+    ];
+
+    const ageOptionsFieldset = <fieldset>
         {siteSpecific(
-            <legend className="login-flow-subheading">How old are you?</legend>,
-            <h2 className="h3">How old are you?</h2>
+            <legend className="login-flow-subheading">{t("account:auth.registration.ageCheck.ageQuestion")}</legend>,
+            <h2 className="h3">{t("account:auth.registration.ageCheck.ageQuestion")}</h2>
         )}
-        <p>We can only create accounts for users {siteSpecific("aged", "")} {SITE_LOWER_AGE_LIMIT}{siteSpecific(" and", " years old or")} over.</p>
-        {siteSpecific([...AGE_OPTIONS].reverse(), AGE_OPTIONS).map(option =>
+        <p>{siteSpecific(
+            `We can only create accounts for users aged ${SITE_LOWER_AGE_LIMIT} and over.`,
+            t("account:auth.registration.ageCheck.terms", { minAge: SITE_LOWER_AGE_LIMIT })
+        )}</p>
+        {siteSpecific([...ageOptions].reverse(), ageOptions).map(option =>
             <FormGroup check key={option.permission} className="d-flex align-items-center my-2">
                 <Input
                     id={option.id}
@@ -82,16 +90,16 @@ export const RegistrationAgeCheck = () => {
             </FormGroup>
         )}
         <FormFeedback className={classNames({"d-block": isInvalid})}>
-            Please make a selection.
+            {t("account:auth.registration.ageCheck.selectionRequired")}
         </FormFeedback>
     </fieldset>;
 
     return siteSpecific(
         <LoginFlowLayout heading="Age verification">
             <Form onSubmit={submit}>
-                {ageOptions}
+                {ageOptionsFieldset}
                 <div className="login-flow-actions">
-                    <Button type="submit" color="solid" block>Next</Button>
+                    <Button type="submit" color="solid" block>{t("common:button.next")}</Button>
                     <Button color="keyline" block onClick={goBack}>Go back</Button>
                 </div>
             </Form>
@@ -99,20 +107,20 @@ export const RegistrationAgeCheck = () => {
 
         <PageContainer
             pageTitle={
-                <TitleAndBreadcrumb currentPageTitle={`Create an ${SITE_TITLE} account`} className="mb-4" icon={{type: "icon", icon: "icon-account"}} />
+                <TitleAndBreadcrumb currentPageTitle={t("account:auth.registration.pageTitle", { siteTitle: SITE_TITLE })} className="mb-4" icon={{type: "icon", icon: "icon-account"}} />
             }
         >
             <Card className="my-7">
                 <CardBody>
                     <Form onSubmit={submit}>
-                        {ageOptions}
+                        {ageOptionsFieldset}
                         <hr/>
                         <Row className="justify-content-end">
                             <Col sm={4} lg={3} className="d-flex justify-content-end mb-1 mb-sm-0">
-                                <Button className="w-100 h-100" color="keyline" onClick={goBack}>Back</Button>
+                                <Button className="w-100 h-100" color="keyline" onClick={goBack}>{t("common:button.back")}</Button>
                             </Col>
                             <Col sm={5} lg={3}>
-                                <Button type="submit" color="solid" className="w-100 h-100">Continue</Button>
+                                <Button type="submit" color="solid" className="w-100 h-100">{t("common:button.continue")}</Button>
                             </Col>
                         </Row>
                     </Form>
