@@ -66,8 +66,8 @@ export const RegistrationTeacherSubmitted = () => {
         actions={<Button color="solid" block onClick={finish}>Go home</Button>}
     >
         <p>
-            You should hear back from us via email within a working week. In the meantime, you can explore
-            {SITE_TITLE} with your account but you will be unable to access teacher features until your account is upgraded.
+            You should hear back from us via email within a working week. In the meantime, you can explore {SITE_TITLE} 
+            with your account but you will be unable to access teacher features until your account is upgraded.
         </p>
     </LoginFlowLayout>;
 };
