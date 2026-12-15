@@ -192,7 +192,7 @@ export const HomepagePhy = () => {
             <section id="dashboard" aria-label={t("sci:homepage.dashboard.ariaLabel")}>
                 {isLoggedIn(user) && <div className="dashboard w-100">
                     <DashboardHeader dashboardView={dashboardView} setDashboardView={setDashboardView} />
-                    {isTutorOrAbove(user) && dashboardView === "teacher"
+                    {isTutorOrAbove(user) && dashboardView !== "student"
                         ? <TeacherDashboardPanels assignments={assignmentsSetByMe} quizzes={isTutor(user) ? [] : quizzesSetByMe} groups={groups} />
                         : <StudentDashboardPanels assignments={myAssignments} quizAssignments={myQuizAssignments} streakRecord={streakRecord} groups={groups} />}
                 </div>}
