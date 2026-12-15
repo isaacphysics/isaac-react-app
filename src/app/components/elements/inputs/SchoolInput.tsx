@@ -20,16 +20,17 @@ interface SchoolInputProps {
     disableInput?: boolean;
     required: boolean;
     hideDescription?: boolean;
-    specialOptionsInDropdown?: boolean; // Offer "not associated" and "home educated" as dropdown options shown before anything is typed
+    extraOptionsInDropdown?: ExtraSchoolOption[];
 }
+export type ExtraSchoolOption = "NOT_APPLICABLE" | "HOME_EDUCATED";
 const NOT_APPLICABLE = "N/A";
 const HOME_EDUCATED = "Home educated";
 const NOT_APPLICABLE_LABEL = `Not associated with a ${siteSpecific("","UK ")}school`;
 
-const specialSchoolOptions = [
-    {value: NOT_APPLICABLE, label: NOT_APPLICABLE_LABEL},
-    {value: HOME_EDUCATED, label: HOME_EDUCATED},
-];
+const extraSchoolOptions: Record<ExtraSchoolOption, {value: string, label: string}> = {
+    NOT_APPLICABLE: {value: NOT_APPLICABLE, label: NOT_APPLICABLE_LABEL},
+    HOME_EDUCATED: {value: HOME_EDUCATED, label: HOME_EDUCATED},
+};
 
 const schoolSearch = (searchFn: (school : string) => Promise<School[]>) => (schoolSearchText: string, setAsyncSelectOptionsCallback: (options: {value: string | School, label: string | undefined}[]) => void) => {
     searchFn(schoolSearchText).then((schools) => {
@@ -49,7 +50,7 @@ const customComponents = {
     SingleValue: ((props: SingleValueProps) => <components.SingleValue {...props} className="ms-1" />) as () => React.JSX.Element, 
     Input: ((props: InputProps) => <components.Input {...props} className="ms-1" />) as () => React.JSX.Element };
 
-export const SchoolInput = ({userToUpdate, setUserToUpdate, submissionAttempted, className, idPrefix="school", disableInput, required, hideDescription, specialOptionsInDropdown}: SchoolInputProps) => {
+export const SchoolInput = ({userToUpdate, setUserToUpdate, submissionAttempted, className, idPrefix="school", disableInput, required, hideDescription, extraOptionsInDropdown}: SchoolInputProps) => {
     const [selectedSchoolObject, setSelectedSchoolObject] = useState<School | null>();
 
     const [searchSchools] = useLazySearchSchoolsQuery();
@@ -123,7 +124,7 @@ export const SchoolInput = ({userToUpdate, setUserToUpdate, submissionAttempted,
         {!hideDescription && <p className="d-block input-description">
             {siteSpecific("This helps us promote events near you.", "This helps us measure our reach and impact.")}
         </p>}
-        {(specialOptionsInDropdown || userToUpdate.schoolOther !== NOT_APPLICABLE) && <React.Fragment>
+        {(extraOptionsInDropdown || userToUpdate.schoolOther !== NOT_APPLICABLE) && <React.Fragment>
             <AsyncCreatableSelect
                 isClearable
                 isDisabled={disableInput}
@@ -135,17 +136,17 @@ export const SchoolInput = ({userToUpdate, setUserToUpdate, submissionAttempted,
                 classNamePrefix="select"
                 onChange={handleSetSchool}
                 loadOptions={searchSchoolsFn}
-                defaultOptions={specialOptionsInDropdown ? specialSchoolOptions : undefined}
+                defaultOptions={extraOptionsInDropdown?.map(option => extraSchoolOptions[option])}
                 filterOption={() => true}
                 formatCreateLabel={(input) => `Use "${input}" as your school name`}
                 styles={reactSelectDarkModeStyles}
             />
-            {specialOptionsInDropdown && isInvalid && <div className="invalid-feedback d-block">
+            {extraOptionsInDropdown && isInvalid && <div className="invalid-feedback d-block">
                 Please select your school.
             </div>}
         </React.Fragment>}
 
-        {!specialOptionsInDropdown && ((userToUpdate.schoolOther == undefined && !(selectedSchoolObject && selectedSchoolObject.schoolName)) || userToUpdate.schoolOther == NOT_APPLICABLE) && <div className="d-flex flex-column mt-2 align-content-center">
+        {!extraOptionsInDropdown && ((userToUpdate.schoolOther == undefined && !(selectedSchoolObject && selectedSchoolObject.schoolName)) || userToUpdate.schoolOther == NOT_APPLICABLE) && <div className="d-flex flex-column mt-2 align-content-center">
             <StyledCheckbox
                 type="checkbox" id={`${idPrefix}-not-associated-with-school`}
                 checked={userToUpdate.schoolOther === NOT_APPLICABLE}

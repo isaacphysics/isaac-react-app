@@ -25,7 +25,7 @@ import {
 import {getRTKQueryErrorMessage, mutationSucceeded, requestCurrentUser, selectors, useAppDispatch, useAppSelector, useCreateNewMutation, useSubmitContactFormMutation, useUpdateCurrentMutation, useUpgradeToTeacherAccountMutation} from "../../state";
 import {Immutable} from "immer";
 import {ValidationUser} from "../../../IsaacAppTypes";
-import {SchoolInput} from "../elements/inputs/SchoolInput";
+import {SchoolInput, ExtraSchoolOption} from "../elements/inputs/SchoolInput";
 import {CountryInput} from "../elements/inputs/CountryInput";
 import {SetPasswordInput} from "../elements/inputs/SetPasswordInput";
 import {UserRole} from "../../../IsaacApiTypes";
@@ -79,6 +79,9 @@ export const RegistrationSetDetails = ({userRole}: RegistrationSetDetailsProps) 
 
     const phyCombinedSteps = isSSO && userRole === "STUDENT";
     const [phyStep, setPhyStep] = useState<PhyStep>("details");
+    const phyExtraSchoolOptions: ExtraSchoolOption[] = userRole === "STUDENT" ? ["NOT_APPLICABLE", "HOME_EDUCATED"]
+        : userRole === "TUTOR" ? ["NOT_APPLICABLE"]
+            : [];
     const showEmailInput = !isSSO || (isPhy && userRole !== "STUDENT");
     const showDetailsInputs = isAda || phyStep === "details";
     const showAboutInputs = isAda || phyCombinedSteps || phyStep === "about";
@@ -277,7 +280,7 @@ export const RegistrationSetDetails = ({userRole}: RegistrationSetDetailsProps) 
             submissionAttempted={attemptedSignUp}
             required={isPhy || isTeacherOrAbove({ role: userRole })}
             hideDescription={isPhy}
-            specialOptionsInDropdown={isPhy}
+            extraOptionsInDropdown={isPhy ? phyExtraSchoolOptions : undefined}
         />
     </div>;
 
