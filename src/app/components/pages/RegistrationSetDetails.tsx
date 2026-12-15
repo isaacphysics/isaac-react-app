@@ -314,12 +314,11 @@ export const RegistrationSetDetails = ({userRole}: RegistrationSetDetailsProps) 
 
     if (isPhy) {
         const detailsDescription = userRole === "TEACHER"
-            ? (isSSO
-                ? <>
-                    <p className="mb-2">In order for your teacher account to pass verification, please use an institutional email address.</p>
-                    <p>Note that your students will be able to see this email address.</p>
-                </>
-                : <p>In order for your teacher account to pass verification, please use an institutional email address (if possible).</p>)
+            ? (<><p>
+                In order for your teacher account to pass verification, please use an institutional email address (if possible). 
+                If you are a trainee teacher please give the professional email address that you have at your training institution.</p>
+            <p>Note that your students will be able to see this email address.</p>
+            </>)
             : <p>You can change these at any time after creating your account.</p>;
 
         return <LoginFlowLayout heading={showDetailsInputs ? `Your ${SITE_TITLE} details` : "About you"} headingClassName="h3">
