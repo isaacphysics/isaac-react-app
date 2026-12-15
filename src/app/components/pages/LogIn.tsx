@@ -1,6 +1,6 @@
 import classNames from "classnames";
 import React, { useRef, useEffect } from "react";
-import { Navigate, Form } from "react-router";
+import { Navigate, Form, Link } from "react-router";
 import { Container, Row, Col, Card, CardBody, Button } from "reactstrap";
 import { SITE_TITLE, siteSpecific, isAda, isPhy } from "../../services";
 import { useAppSelector, selectors } from "../../state";
@@ -89,6 +89,9 @@ export const LogIn = () => {
                         {emailPasswordInputs}
                         <div role="alert" className="text-danger text-end mb-0 h4">
                             {errorMessage}
+                            {errorMessage === "Incorrect credentials provided." && <p className="small fw-normal mt-1 mb-0">
+                                If you usually log in with Google or Microsoft, <Link to="/login" className="text-danger">try a different way</Link>
+                            </p>}
                         </div>
                         {rememberMeAndPasswordReset}
                         {logInButton}
