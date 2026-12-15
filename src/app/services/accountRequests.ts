@@ -30,7 +30,7 @@ interface TeacherAccountRequestDetails {
 
 export const teacherAccountRequestMessage = ({firstName, lastName, school, verificationDetails, otherInformation = ""}: TeacherAccountRequestDetails) => {
     const teacherVerificationMethodMessage = siteSpecific(
-        "A link to my school website with a staff list showing my name and email (or a phone number to contact the school) is: " + verificationDetails,
+        verificationDetails ? "A link to my school website with a staff list showing my name and email (or a phone number to contact the school) is: " + verificationDetails : "",
         ""
     );
     return "Hello,\n\n" +

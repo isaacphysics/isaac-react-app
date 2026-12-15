@@ -23,9 +23,7 @@ import {RegistrationAgeCheckSSOOnly} from "../../pages/RegistrationAgeCheckSSOOn
 import {RegistrationSetDetails} from "../../pages/RegistrationSetDetails";
 import {RegistrationTeacherConnect} from "../../pages/RegistrationTeacherConnect";
 import {
-    RegistrationTeacherInfo,
     RegistrationTeacherSubmitted,
-    RegistrationTeacherVerify,
     RegistrationTutorInfo
 } from "../../pages/loginFlow/RegistrationAccountRequests";
 import {ViewQuizzes} from "../../pages/quizzes/ViewQuizzes";
@@ -92,8 +90,6 @@ export const RoutesPhy = [
     <Route key={key++} path="/register/teacher/details" element={<RegistrationSetDetails userRole="TEACHER" />} />,
     <Route key={key++} path="/register/connect" element={<RequireAuth auth={isLoggedIn} element={<RegistrationTeacherConnect />} />} />,
     <Route key={key++} path="/register/tutor/info" element={<RequireAuth auth={isLoggedIn} element={<RegistrationTutorInfo />} />} />,
-    <Route key={key++} path="/register/teacher/info" element={<RequireAuth auth={isLoggedIn} element={<RegistrationTeacherInfo />} />} />,
-    <Route key={key++} path="/register/teacher/verify" element={<RequireAuth auth={isLoggedIn} element={<RegistrationTeacherVerify />} />} />,
     <Route key={key++} path="/register/teacher/submitted" element={<RequireAuth auth={isLoggedIn} element={<RegistrationTeacherSubmitted />} />} />,
     // Pages of the previous registration flow
     <Route key={key++} path="/register/student/additional_info" element={<Navigate to="/register/student/age" replace />} />,

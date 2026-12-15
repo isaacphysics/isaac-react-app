@@ -10,8 +10,11 @@ import {
     isTeacherOrAbove,
     KEY,
     persistence,
+    schoolNameWithTownAndPostcode,
     SITE_TITLE,
     siteSpecific,
+    TEACHER_ACCOUNT_REQUEST_SUBJECT,
+    teacherAccountRequestMessage,
     trackEvent,
     TUTOR_ACCOUNT_REQUEST_SUBJECT,
     tutorAccountRequestMessage,
@@ -22,7 +25,7 @@ import {
     validateUserGender,
     validateUserSchool
 } from "../../services";
-import {getRTKQueryErrorMessage, mutationSucceeded, requestCurrentUser, selectors, useAppDispatch, useAppSelector, useCreateNewMutation, useSubmitContactFormMutation, useUpdateCurrentMutation, useUpgradeToTeacherAccountMutation} from "../../state";
+import {getRTKQueryErrorMessage, mutationSucceeded, requestCurrentUser, selectors, useAppDispatch, useAppSelector, useCreateNewMutation, useLazyGetSchoolByIdQuery, useSubmitContactFormMutation, useUpdateCurrentMutation, useUpgradeToTeacherAccountMutation} from "../../state";
 import {Immutable} from "immer";
 import {ValidationUser} from "../../../IsaacAppTypes";
 import {SchoolInput, ExtraSchoolOption} from "../elements/inputs/SchoolInput";
@@ -76,6 +79,7 @@ export const RegistrationSetDetails = ({userRole}: RegistrationSetDetailsProps) 
     const [updateCurrentUser, {error: updateCurrentUserError}] = useUpdateCurrentMutation();
     const [upgradeToTeacherAccount] = useUpgradeToTeacherAccountMutation();
     const [submitContactForm] = useSubmitContactFormMutation();
+    const [getSchoolById] = useLazyGetSchoolByIdQuery();
 
     const [passwordValid, setPasswordValid] = useState(false);
     const [tosAccepted, setTosAccepted] = useState(false);
@@ -103,6 +107,7 @@ export const RegistrationSetDetails = ({userRole}: RegistrationSetDetailsProps) 
 
     const continueToPhyNextStep = async () => {
         await dispatch(requestCurrentUser()); // Make sure the user is logged in locally before moving on
+        let teacherRequestFailed = false;
         if (userRole === "TUTOR") {
             await submitContactForm({
                 firstName: registrationUser.givenName ?? "",
@@ -115,8 +120,30 @@ export const RegistrationSetDetails = ({userRole}: RegistrationSetDetailsProps) 
                     reason: "I chose \"Parent or tutor\" when registering."
                 }),
             });
+        } else if (userRole === "TEACHER") {
+            let school = registrationUser.schoolOther;
+            if (registrationUser.schoolId) {
+                const {data} = await getSchoolById(registrationUser.schoolId);
+                if (data && data.length > 0) school = schoolNameWithTownAndPostcode(data[0]);
+            }
+            const response = await submitContactForm({
+                firstName: registrationUser.givenName ?? "",
+                lastName: registrationUser.familyName ?? "",
+                emailAddress: registrationUser.email ?? "",
+                subject: TEACHER_ACCOUNT_REQUEST_SUBJECT,
+                message: teacherAccountRequestMessage({
+                    firstName: registrationUser.givenName ?? "",
+                    lastName: registrationUser.familyName ?? "",
+                    school,
+                    otherInformation: "Requested during registration.",
+                }),
+            });
+            teacherRequestFailed = !mutationSucceeded(response);
         }
-        void navigate(userRole === "STUDENT" ? "/register/connect" : `/register/${userRole.toLowerCase()}/info`);
+        void navigate(
+            {STUDENT: "/register/connect", TUTOR: "/register/tutor/info", TEACHER: "/register/teacher/submitted"}[userRole as "STUDENT" | "TUTOR" | "TEACHER"],
+            {state: {teacherRequestFailed}}
+        );
     };
 
     const register = async () => {
