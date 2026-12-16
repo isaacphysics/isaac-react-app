@@ -107,9 +107,9 @@ export const RegistrationSetDetails = ({userRole}: RegistrationSetDetailsProps) 
 
     const continueToPhyNextStep = async () => {
         await dispatch(requestCurrentUser()); // Make sure the user is logged in locally before moving on
-        let teacherRequestFailed = false;
+        let requestFailed = false;
         if (userRole === "TUTOR") {
-            await submitContactForm({
+            const response = await submitContactForm({
                 firstName: registrationUser.givenName ?? "",
                 lastName: registrationUser.familyName ?? "",
                 emailAddress: registrationUser.email ?? "",
@@ -120,6 +120,7 @@ export const RegistrationSetDetails = ({userRole}: RegistrationSetDetailsProps) 
                     reason: t("sci:auth.loginFlow.details.tutorRequestReason")
                 }),
             });
+            requestFailed = !mutationSucceeded(response);
         } else if (userRole === "TEACHER") {
             let school = registrationUser.schoolOther;
             if (registrationUser.schoolId) {
@@ -138,11 +139,11 @@ export const RegistrationSetDetails = ({userRole}: RegistrationSetDetailsProps) 
                     otherInformation: t("sci:auth.loginFlow.details.teacherRequestOtherInfo"),
                 }),
             });
-            teacherRequestFailed = !mutationSucceeded(response);
+            requestFailed = !mutationSucceeded(response);
         }
         void navigate(
             {STUDENT: "/register/connect", TUTOR: "/register/tutor/info", TEACHER: "/register/teacher/submitted"}[userRole as "STUDENT" | "TUTOR" | "TEACHER"],
-            {state: {teacherRequestFailed}}
+            {state: {requestFailed}}
         );
     };
 

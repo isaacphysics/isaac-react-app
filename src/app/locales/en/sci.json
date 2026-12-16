@@ -328,7 +328,12 @@
         "heading": "Parent / tutor info",
         "requestReceived": "You've successfully created an account, and we've received your request for a <strong>parent / tutor</strong> account.",
         "onceApproved": "Once your request is approved, you'll have access to managing groups, setting assignments, and viewing the progress of any learners in those groups. You should hear back from us via email within a working week.",
-        "teacherInstead": "If you are a teacher at a school, you can access additional features by <teacherRequestLink>requesting a teacher account</teacherRequestLink> instead."
+        "teacherInstead": "If you are a teacher at a school, you can access additional features by <teacherRequestLink>requesting a teacher account</teacherRequestLink> instead.",
+        "failedHeading": "Account created",
+        "failedTitle": "We couldn't send your parent / tutor account request.",
+        "failedBody": "Your account has been created but we were unable to submit a parent / tutor upgrade request. Please try again.",
+        "failedMeantime": "In the meantime, you can explore {{siteTitle}} with your account but you will be unable to access parent / tutor features until your account is upgraded.",
+        "requestButton": "Request a parent / tutor account"
       },
       "teacherSubmitted": {
         "heading": "Teacher request submitted!",

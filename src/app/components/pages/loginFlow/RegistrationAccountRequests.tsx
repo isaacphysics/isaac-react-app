@@ -6,6 +6,11 @@ import {continueToAfterAuthPath, selectors, useAppSelector} from "../../../state
 import {LoginFlowLayout} from "./LoginFlowLayout";
 import {Trans, useTranslation} from "react-i18next";
 
+const useRequestFailed = () => {
+    const location = useLocation();
+    return !!(location.state as {requestFailed?: boolean} | null)?.requestFailed;
+};
+
 const useFinishRegistration = () => {
     const user = useAppSelector(selectors.user.orNull);
     return () => {
@@ -17,6 +22,25 @@ const useFinishRegistration = () => {
 export const RegistrationTutorInfo = () => {
     const {t} = useTranslation();
     const finish = useFinishRegistration();
+    const navigate = useNavigate();
+    const requestFailed = useRequestFailed();
+
+    if (requestFailed) {
+        return <LoginFlowLayout
+            heading={t("sci:auth.loginFlow.tutorInfo.failedHeading")}
+            hideHelpLink
+            actions={<>
+                <Button color="solid" block onClick={() => navigate("/tutor_account_request")}>{t("sci:auth.loginFlow.tutorInfo.requestButton")}</Button>
+                <Button color="keyline" block onClick={finish}>{t("sci:auth.loginFlow.goHome")}</Button>
+            </>}
+        >
+            <div role="alert" className="text-danger">
+                <p className="fw-bold mb-1">{t("sci:auth.loginFlow.tutorInfo.failedTitle")}</p>
+                <p>{t("sci:auth.loginFlow.tutorInfo.failedBody")}</p>
+            </div>
+            <p>{t("sci:auth.loginFlow.tutorInfo.failedMeantime", {siteTitle: SITE_TITLE})}</p>
+        </LoginFlowLayout>;
+    }
 
     return <LoginFlowLayout
         heading={t("sci:auth.loginFlow.tutorInfo.heading")}
@@ -36,8 +60,7 @@ export const RegistrationTeacherSubmitted = () => {
     const {t} = useTranslation();
     const finish = useFinishRegistration();
     const navigate = useNavigate();
-    const location = useLocation();
-    const requestFailed = !!(location.state as {teacherRequestFailed?: boolean} | null)?.teacherRequestFailed;
+    const requestFailed = useRequestFailed();
 
     if (requestFailed) {
         return <LoginFlowLayout
