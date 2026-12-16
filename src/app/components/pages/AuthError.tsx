@@ -44,10 +44,7 @@ const SSOLoginFailed = ({ state }: { state: State }) => {
 
     return <LoginFlowLayout
         heading={t("sci:auth.loginFlow.ssoLoginFailed.heading", { provider })}
-        actions={<>
-            <Button color="solid" block onClick={() => navigate("/login")}>{t("sci:auth.loginFlow.logIn.tryDifferentWay")}</Button>
-            <Button color="keyline" block onClick={() => navigate(-1)}>{t("sci:auth.loginFlow.goBack")}</Button>
-        </>}
+        actions={<Button color="solid" block onClick={() => navigate("/login")}>{t("sci:auth.loginFlow.logIn.tryDifferentWay")}</Button>}
     >
         <p>{t("sci:auth.loginFlow.ssoLoginFailed.noAccount", { provider })}</p>
         <p><Trans

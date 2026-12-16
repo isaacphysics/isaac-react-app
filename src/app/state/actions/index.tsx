@@ -384,7 +384,7 @@ export const handleProviderCallback = async (dispatch: Dispatch<Action>, navigat
             isaacError: error?.response?.data?.responseCode || error?.code || 'unknown',
             isaacErrorDescription: error?.response?.data?.errorMessage || error?.message || 'unknown'
         }});
-        await navigate("/auth_error", { state: { errorMessage: extractMessage(error), provider, providerErrors } });
+        await navigate("/auth_error", { replace: true, state: { errorMessage: extractMessage(error), provider, providerErrors } });
         dispatch({type: ACTION_TYPE.USER_LOG_IN_RESPONSE_FAILURE, errorMessage: "Login Failed"});
         if (!extractMessage(error).startsWith("You do not use") && !providerErrors.errorDescription?.startsWith("AADSTS65004")) {
             dispatch(showAxiosErrorToastIfNeeded(i18next.t("account:auth.loginFailure.toastMessage"), error));
