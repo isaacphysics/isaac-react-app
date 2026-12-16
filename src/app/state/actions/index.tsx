@@ -367,16 +367,17 @@ export const handleProviderCallback = async (dispatch: Dispatch<Action>, navigat
 
         // On first login (registration), redirect to the signup flow. Leave the after-auth path in persistence for when the flow is completed.
         // SSO login does not require an age check, so we can jump to student details (sci OR ada 11-12) / role selection (ada, not known to be 11-12)
-        const nextPage = providerResponse.data.firstLogin 
-            ? siteSpecific(
+        // On subsequent logins, continue to the after-auth path
+        if (user.firstLogin) {
+            await navigate(siteSpecific(
                 "/register/student/details",
                 signupRole === "STUDENT"
                     ? "/register/student/details"
                     : "/register/role?method=sso"
-            )
-            : "/";
-            
-        await navigate(nextPage);
+            ));
+        } else {
+            continueToAfterAuthPath(user);
+        }
     } catch (error: any) {
         const providerErrors = fetchErrorFromParameters(parameters);
         trackEvent("sign_in_failure", { props: {
