@@ -141,6 +141,10 @@
       "signupChoiceTitle": "",
       "pageTitle": ""
     },
+    "studentSurvey": {
+      "button": "",
+      "message": ""
+    },
     "teacherConnect": {
       "codeHelp": "",
       "groupInfo": "",
