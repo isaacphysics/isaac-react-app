@@ -32,7 +32,7 @@ export const RegistrationSuccess = () => {
                         <img className="img-fluid mx-auto mt-3 mb-7 w-sm-50" src="/assets/cs/decor/verify_done.png" alt="" />
                     )}
                     <AdaStudentSurveyAlert />
-                    <div className="d-flex w-100 gap-3 mx-3">
+                    <div className="d-flex flex-column flex-sm-row w-100 gap-3 mx-3">
                         <Button color="solid" className="flex-grow-1" onClick={() => continueToAfterAuthPath(user)} aria-label="Continue to the site">{t("account:auth.registration.success.continue")}</Button>
                         <Button color="keyline" onClick={continueToMyAccount}>{t("account:auth.registration.success.viewAccount")}</Button>
                     </div>
