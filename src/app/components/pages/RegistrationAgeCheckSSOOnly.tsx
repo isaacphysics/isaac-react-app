@@ -19,7 +19,7 @@ export const RegistrationAgeCheckSSOOnly = () => {
         void navigate("/");
     };
 
-    const ageRange = `${SITE_LOWER_AGE_LIMIT}-${SITE_LOWER_AGE_LIMIT_WITHOUT_PARENTAL_CONSENT - 1}`;
+    const ageRange = { minAge: SITE_LOWER_AGE_LIMIT, maxAge: SITE_LOWER_AGE_LIMIT_WITHOUT_PARENTAL_CONSENT - 1 };
 
     const authProviderListString = AUTHENTICATOR_PROVIDERS
         .map(auth => AUTHENTICATOR_FRIENDLY_NAMES_MAP[auth])
@@ -31,12 +31,9 @@ export const RegistrationAgeCheckSSOOnly = () => {
         }, "");
 
     return siteSpecific(
-        <LoginFlowLayout heading={`Age verification: ${ageRange}`} helpLinkTo="/pages/single_sign_on">
-            <p>
-                As you are between {ageRange}, we need you to sign up using a third-party provider.
-                This is so that your account can be safely managed by your school or carers.
-            </p>
-            <p>Please use one of the signup options below:</p>
+        <LoginFlowLayout heading={t("sci:auth.loginFlow.ageCheckSSOOnly.heading", ageRange)} helpLinkTo="/pages/single_sign_on">
+            <p>{t("sci:auth.loginFlow.ageCheckSSOOnly.explanation", ageRange)}</p>
+            <p>{t("sci:auth.loginFlow.ageCheckSSOOnly.chooseProvider")}</p>
             <div className="d-flex flex-column gap-2">
                 <MicrosoftSignInButton knownRole="STUDENT" />
                 <GoogleSignInButton knownRole="STUDENT" />

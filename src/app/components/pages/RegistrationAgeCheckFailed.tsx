@@ -20,9 +20,9 @@ export const RegistrationAgeCheckFailed = () => {
 
     return siteSpecific(
         <LoginFlowLayout
-            heading={`Age verification: under ${SITE_LOWER_AGE_LIMIT}`}
+            heading={t("sci:auth.loginFlow.ageCheckFailed.heading", { minAge: SITE_LOWER_AGE_LIMIT })}
             hideHelpLink
-            actions={<Button color="keyline" block onClick={returnToHomepage}>Go home</Button>}
+            actions={<Button color="keyline" block onClick={returnToHomepage}>{t("sci:auth.loginFlow.goHome")}</Button>}
         >
             {unableToCreate}
             <p><Trans i18nKey="sci:auth.ageCheckFailed.freeAccessNote" components={{ b: <b /> }} /></p>

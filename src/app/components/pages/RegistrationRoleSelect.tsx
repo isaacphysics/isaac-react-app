@@ -11,17 +11,17 @@ import { TransAnchor } from "../elements/TransAnchor";
 
 type SignupRole = Extract<UserRole, "STUDENT" | "TUTOR" | "TEACHER">;
 
-const PHY_ROLE_OPTIONS: {role: SignupRole, label: string, subLabel?: string, image: string}[] = [
-    {role: "STUDENT", label: "Student", image: "/assets/phy/decor/login/role-student.svg"},
-    {role: "TUTOR", label: "Parent or tutor", image: "/assets/phy/decor/login/role-tutor.svg"},
-    {role: "TEACHER", label: "Teacher", subLabel: "(including trainee teachers)", image: "/assets/phy/decor/login/role-teacher.svg"},
-];
-
 export const RegistrationRoleSelect = () => {
     const { t } = useTranslation();
     const navigate = useNavigate();
     const params = useQueryParams();
     const isSSO = params.method === "SSO";
+
+    const phyRoleOptions: {role: SignupRole, label: string, subLabel?: string, image: string}[] = [
+        {role: "STUDENT", label: t("sci:auth.loginFlow.roleSelect.student"), image: "/assets/phy/decor/login/role-student.svg"},
+        {role: "TUTOR", label: t("sci:auth.loginFlow.roleSelect.tutor"), image: "/assets/phy/decor/login/role-tutor.svg"},
+        {role: "TEACHER", label: t("sci:auth.loginFlow.roleSelect.teacher"), subLabel: t("sci:auth.loginFlow.roleSelect.teacherSubLabel"), image: "/assets/phy/decor/login/role-teacher.svg"},
+    ];
 
     const [selectedRole, setSelectedRole] = useState<SignupRole>();
     const [submissionAttempted, setSubmissionAttempted] = useState(false);
@@ -52,12 +52,12 @@ export const RegistrationRoleSelect = () => {
     };
 
     return siteSpecific(
-        <LoginFlowLayout heading="Register a new account">
+        <LoginFlowLayout heading={t("sci:auth.loginFlow.roleSelect.heading")}>
             <Form onSubmit={submit}>
                 <fieldset>
-                    <legend className="login-flow-subheading">Which best describes you?</legend>
+                    <legend className="login-flow-subheading">{t("sci:auth.loginFlow.roleSelect.question")}</legend>
                     <div className="login-flow-role-options">
-                        {PHY_ROLE_OPTIONS.map(option =>
+                        {phyRoleOptions.map(option =>
                             <label key={option.role} className={classNames("login-flow-role-option", {"selected": selectedRole === option.role})}>
                                 <input
                                     type="radio"
@@ -76,12 +76,12 @@ export const RegistrationRoleSelect = () => {
                         )}
                     </div>
                     <FormFeedback className={classNames({"d-block": submissionAttempted && !selectedRole})}>
-                        Please choose an option.
+                        {t("sci:auth.loginFlow.roleSelect.selectionRequired")}
                     </FormFeedback>
                 </fieldset>
                 <div className="login-flow-actions">
                     <Button type="submit" color="solid" block>{t("common:button.next")}</Button>
-                    {!isSSO && <Button color="keyline" block onClick={() => navigate("/login")}>Go back</Button>}
+                    {!isSSO && <Button color="keyline" block onClick={() => navigate("/login")}>{t("sci:auth.loginFlow.goBack")}</Button>}
                 </div>
             </Form>
         </LoginFlowLayout>,

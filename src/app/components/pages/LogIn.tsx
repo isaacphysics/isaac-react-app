@@ -14,7 +14,7 @@ import { TFAInput, EmailPasswordInputs, PasswordResetButton, SSOHelpLink } from 
 import { useLoginLogic } from "../../services/login";
 import { useNavigate } from "react-router";
 import { LoginFlowLayout } from "./loginFlow/LoginFlowLayout";
-import { useTranslation } from "react-i18next";
+import { Trans, useTranslation } from "react-i18next";
 import i18next from "i18next";
 
 export const LogIn = () => {
@@ -80,7 +80,7 @@ export const LogIn = () => {
     />;
 
     if (isPhy) {
-        return <LoginFlowLayout heading="Log in with email" documentTitle="Login" headingRef={headingRef}>
+        return <LoginFlowLayout heading={t("sci:auth.loginFlow.logIn.heading")} documentTitle={t("sci:auth.loginFlow.logIn.documentTitle")} headingRef={headingRef}>
             <MetaDescription description={metaDescription} />
             <Form id="login-page" name="login" onSubmit={validateAndLogIn} noValidate>
                 {totpChallengePending ?
@@ -91,12 +91,15 @@ export const LogIn = () => {
                         <div role="alert" className="text-danger text-end mb-0 h4">
                             {errorMessage}
                             {errorMessage === "Incorrect credentials provided." && <p className="small fw-normal mt-1 mb-0">
-                                If you usually log in with Google or Microsoft, <Link to="/login" className="text-danger">try a different way</Link>
+                                <Trans
+                                    i18nKey="sci:auth.loginFlow.logIn.ssoHint"
+                                    components={{differentWayLink: <Link to="/login" className="text-danger" />}}
+                                />
                             </p>}
                         </div>
                         {rememberMeAndPasswordReset}
                         {logInButton}
-                        <Button color="keyline" block onClick={() => navigate("/login")}>Try a different way</Button>
+                        <Button color="keyline" block onClick={() => navigate("/login")}>{t("sci:auth.loginFlow.logIn.tryDifferentWay")}</Button>
                     </>
                 }
             </Form>

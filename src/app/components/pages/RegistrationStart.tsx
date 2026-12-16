@@ -32,17 +32,17 @@ export const RegistrationStart = () => {
     }
 
     return siteSpecific(
-        <LoginFlowLayout heading={`Welcome to ${SITE_TITLE}!`} illustration="welcome">
+        <LoginFlowLayout heading={t("sci:auth.loginFlow.welcome.heading", {siteTitle: SITE_TITLE})} illustration="welcome">
             <div className="login-flow-welcome-options">
                 <div className="d-flex flex-column gap-2">
                     <MicrosoftSignInButton />
                     <GoogleSignInButton />
                 </div>
                 <div className="login-flow-divider" role="separator">
-                    <span>or use an email:</span>
+                    <span>{t("sci:auth.loginFlow.welcome.emailDivider")}</span>
                 </div>
                 <div className="d-flex gap-2">
-                    <Button color="solid" className="w-50" onClick={emailSignUp}>Register</Button>
+                    <Button color="solid" className="w-50" onClick={emailSignUp}>{t("sci:auth.loginFlow.welcome.register")}</Button>
                     <Button color="keyline" className="w-50" onClick={login}>{t("common:button.logIn")}</Button>
                 </div>
             </div>

@@ -4,6 +4,7 @@ import {Link, useLocation, useNavigate} from "react-router-dom";
 import {KEY, persistence, SITE_TITLE} from "../../../services";
 import {continueToAfterAuthPath, selectors, useAppSelector} from "../../../state";
 import {LoginFlowLayout} from "./LoginFlowLayout";
+import {Trans, useTranslation} from "react-i18next";
 
 const useFinishRegistration = () => {
     const user = useAppSelector(selectors.user.orNull);
@@ -14,26 +15,25 @@ const useFinishRegistration = () => {
 };
 
 export const RegistrationTutorInfo = () => {
+    const {t} = useTranslation();
     const finish = useFinishRegistration();
 
     return <LoginFlowLayout
-        heading="Parent / tutor info"
+        heading={t("sci:auth.loginFlow.tutorInfo.heading")}
         hideHelpLink
-        actions={<Button color="solid" block onClick={finish}>Go home</Button>}
+        actions={<Button color="solid" block onClick={finish}>{t("sci:auth.loginFlow.goHome")}</Button>}
     >
-        <p>You&apos;ve successfully created an account, and we&apos;ve received your request for a <strong>parent / tutor</strong> account.</p>
-        <p>
-            Once your request is approved, you&apos;ll have access to managing groups, setting assignments, and viewing the
-            progress of any learners in those groups. You should hear back from us via email within a working week.
-        </p>
-        <p>
-            If you are a teacher at a school, you can access additional features
-            by <Link to="/teacher_account_request">requesting a teacher account</Link> instead.
-        </p>
+        <p><Trans i18nKey="sci:auth.loginFlow.tutorInfo.requestReceived" components={{strong: <strong />}} /></p>
+        <p>{t("sci:auth.loginFlow.tutorInfo.onceApproved")}</p>
+        <p><Trans
+            i18nKey="sci:auth.loginFlow.tutorInfo.teacherInstead"
+            components={{teacherRequestLink: <Link to="/teacher_account_request" />}}
+        /></p>
     </LoginFlowLayout>;
 };
 
 export const RegistrationTeacherSubmitted = () => {
+    const {t} = useTranslation();
     const finish = useFinishRegistration();
     const navigate = useNavigate();
     const location = useLocation();
@@ -41,33 +41,27 @@ export const RegistrationTeacherSubmitted = () => {
 
     if (requestFailed) {
         return <LoginFlowLayout
-            heading="Account created"
+            heading={t("sci:auth.loginFlow.teacherSubmitted.failedHeading")}
             hideHelpLink
             actions={<>
-                <Button color="solid" block onClick={() => navigate("/teacher_account_request")}>Request a teacher account</Button>
-                <Button color="keyline" block onClick={finish}>Go home</Button>
+                <Button color="solid" block onClick={() => navigate("/teacher_account_request")}>{t("sci:auth.loginFlow.teacherSubmitted.requestButton")}</Button>
+                <Button color="keyline" block onClick={finish}>{t("sci:auth.loginFlow.goHome")}</Button>
             </>}
         >
             <div role="alert" className="text-danger">
-                <p className="fw-bold mb-1">We couldn&apos;t send your teacher account request.</p>
-                <p>Your account has been created but we were unable to submit a teacher upgrade request. Please try again.</p>
+                <p className="fw-bold mb-1">{t("sci:auth.loginFlow.teacherSubmitted.failedTitle")}</p>
+                <p>{t("sci:auth.loginFlow.teacherSubmitted.failedBody")}</p>
             </div>
-            <p>
-                In the meantime, you can explore {SITE_TITLE} with your account but you will be unable to access
-                teacher features until your account is upgraded.
-            </p>
+            <p>{t("sci:auth.loginFlow.teacherSubmitted.failedMeantime", {siteTitle: SITE_TITLE})}</p>
         </LoginFlowLayout>;
     }
 
     return <LoginFlowLayout
-        heading="Teacher request submitted!"
+        heading={t("sci:auth.loginFlow.teacherSubmitted.heading")}
         illustration="success"
         hideHelpLink
-        actions={<Button color="solid" block onClick={finish}>Go home</Button>}
+        actions={<Button color="solid" block onClick={finish}>{t("sci:auth.loginFlow.goHome")}</Button>}
     >
-        <p>
-            You should hear back from us via email within a working week. In the meantime, you can explore {SITE_TITLE} 
-            with your account but you will be unable to access teacher features until your account is upgraded.
-        </p>
+        <p>{t("sci:auth.loginFlow.teacherSubmitted.body", {siteTitle: SITE_TITLE})}</p>
     </LoginFlowLayout>;
 };

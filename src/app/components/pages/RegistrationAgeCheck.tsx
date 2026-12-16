@@ -56,11 +56,11 @@ export const RegistrationAgeCheck = () => {
 
     const ageOptions: {permission: AgePermission, id: string, label: string}[] = [
         {permission: "allowed", id: "registration-age-check-over", label: siteSpecific(
-            `${SITE_LOWER_AGE_LIMIT_WITHOUT_PARENTAL_CONSENT} or over`,
+            t("sci:auth.loginFlow.ageCheck.optionOver", { minAge: SITE_LOWER_AGE_LIMIT_WITHOUT_PARENTAL_CONSENT }),
             t("account:auth.registration.ageCheck.optionOver", { minAgeWithConsent: SITE_LOWER_AGE_LIMIT_WITHOUT_PARENTAL_CONSENT })
         )},
         {permission: "SSO_only", id: "registration-age-check-SSO_only", label: siteSpecific(
-            `${SITE_LOWER_AGE_LIMIT}-${SITE_LOWER_AGE_LIMIT_WITHOUT_PARENTAL_CONSENT - 1}`,
+            t("sci:auth.loginFlow.ageCheck.optionBetween", { minAge: SITE_LOWER_AGE_LIMIT, maxAge: SITE_LOWER_AGE_LIMIT_WITHOUT_PARENTAL_CONSENT - 1 }),
             t("account:auth.registration.ageCheck.optionBetween", { minAge: SITE_LOWER_AGE_LIMIT, maxAgeWithConsent: SITE_LOWER_AGE_LIMIT_WITHOUT_PARENTAL_CONSENT - 1 })
         )},
         {permission: "denied", id: "registration-age-check-under", label: t("account:auth.registration.ageCheck.optionUnder", { maxAge: SITE_LOWER_AGE_LIMIT - 1 })},
@@ -72,7 +72,7 @@ export const RegistrationAgeCheck = () => {
             <h2 className="h3">{t("account:auth.registration.ageCheck.ageQuestion")}</h2>
         )}
         <p>{siteSpecific(
-            `We can only create accounts for users aged ${SITE_LOWER_AGE_LIMIT} and over.`,
+            t("sci:auth.loginFlow.ageCheck.terms", { minAge: SITE_LOWER_AGE_LIMIT }),
             t("account:auth.registration.ageCheck.terms", { minAge: SITE_LOWER_AGE_LIMIT })
         )}</p>
         {siteSpecific([...ageOptions].reverse(), ageOptions).map(option =>
@@ -95,12 +95,12 @@ export const RegistrationAgeCheck = () => {
     </fieldset>;
 
     return siteSpecific(
-        <LoginFlowLayout heading="Age verification">
+        <LoginFlowLayout heading={t("sci:auth.loginFlow.ageCheck.heading")}>
             <Form onSubmit={submit}>
                 {ageOptionsFieldset}
                 <div className="login-flow-actions">
                     <Button type="submit" color="solid" block>{t("common:button.next")}</Button>
-                    <Button color="keyline" block onClick={goBack}>Go back</Button>
+                    <Button color="keyline" block onClick={goBack}>{t("sci:auth.loginFlow.goBack")}</Button>
                 </div>
             </Form>
         </LoginFlowLayout>,

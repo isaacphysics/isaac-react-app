@@ -7,6 +7,7 @@ import { isPhy, SITE_TITLE_SHORT, siteSpecific } from "../../services";
 import { useNavigate } from "react-router";
 import { Button } from "reactstrap";
 import { LoginFlowLayout } from "./loginFlow/LoginFlowLayout";
+import { Trans, useTranslation } from "react-i18next";
 
 type State = { errorMessage?: string, provider?: string, providerErrors: ReturnType<typeof fetchErrorFromParameters>};
 
@@ -37,23 +38,24 @@ const ErrorMessage = ({ state }: { state?: State }) => {
 };
 
 const SSOLoginFailed = ({ state }: { state: State }) => {
+    const { t } = useTranslation();
     const navigate = useNavigate();
     const provider = state.provider?.toLowerCase() === 'google' ? "Google" : "Microsoft";
 
     return <LoginFlowLayout
-        heading={`${provider} login failed`}
+        heading={t("sci:auth.loginFlow.ssoLoginFailed.heading", { provider })}
         actions={<>
-            <Button color="solid" block onClick={() => navigate("/login")}>Try a different way</Button>
-            <Button color="keyline" block onClick={() => navigate(-1)}>Go back</Button>
+            <Button color="solid" block onClick={() => navigate("/login")}>{t("sci:auth.loginFlow.logIn.tryDifferentWay")}</Button>
+            <Button color="keyline" block onClick={() => navigate(-1)}>{t("sci:auth.loginFlow.goBack")}</Button>
         </>}
     >
-        <p>We couldn&apos;t find an account tied to the {provider} login you provided.</p>
-        <p>
-            If you have an old account you&apos;re trying to access, it&apos;s most likely that <strong>you used an
-                email/password to log in</strong> in the past. You need to have linked your account to {provider} in order
-            to use it to log in, which you can do once you&apos;ve regained access.
-        </p>
-        <p>For now, we recommend trying to log in a different way.</p>
+        <p>{t("sci:auth.loginFlow.ssoLoginFailed.noAccount", { provider })}</p>
+        <p><Trans
+            i18nKey="sci:auth.loginFlow.ssoLoginFailed.oldAccount"
+            values={{ provider }}
+            components={{ strong: <strong /> }}
+        /></p>
+        <p>{t("sci:auth.loginFlow.ssoLoginFailed.recommendation")}</p>
     </LoginFlowLayout>;
 };
 

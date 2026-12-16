@@ -154,7 +154,9 @@
     "school": {
       "placeholder": "Type your school name",
       "useAsName": "Use \"{{schoolName}}\" as your school name",
-      "validationError": "Please specify your school association."
+      "validationError": "Please specify your school association.",
+      "homeEducated": "Home educated",
+      "selectionRequired": "Please select your school."
     },
     "security": {
       "addPasswordButton": "Click here to add a password",

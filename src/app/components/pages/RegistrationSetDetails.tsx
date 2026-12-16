@@ -117,7 +117,7 @@ export const RegistrationSetDetails = ({userRole}: RegistrationSetDetailsProps) 
                 message: tutorAccountRequestMessage({
                     firstName: registrationUser.givenName ?? "",
                     lastName: registrationUser.familyName ?? "",
-                    reason: "I chose \"Parent or tutor\" when registering."
+                    reason: t("sci:auth.loginFlow.details.tutorRequestReason")
                 }),
             });
         } else if (userRole === "TEACHER") {
@@ -135,7 +135,7 @@ export const RegistrationSetDetails = ({userRole}: RegistrationSetDetailsProps) 
                     firstName: registrationUser.givenName ?? "",
                     lastName: registrationUser.familyName ?? "",
                     school,
-                    otherInformation: "Requested during registration.",
+                    otherInformation: t("sci:auth.loginFlow.details.teacherRequestOtherInfo"),
                 }),
             });
             teacherRequestFailed = !mutationSucceeded(response);
@@ -300,7 +300,7 @@ export const RegistrationSetDetails = ({userRole}: RegistrationSetDetailsProps) 
             submissionAttempted={attemptedSignUp}
             required={true}
             hideDescription={isPhy}
-            label={isPhy ? (userRole === "STUDENT" ? "Country you go to school in" : "Country you teach in") : undefined}
+            label={isPhy ? (userRole === "STUDENT" ? t("sci:auth.loginFlow.details.countryStudent") : t("sci:auth.loginFlow.details.countryTeacher")) : undefined}
         />
         {showSchoolInput && <SchoolInput
             className={siteSpecific("mb-3", "my-4")}
@@ -351,14 +351,13 @@ export const RegistrationSetDetails = ({userRole}: RegistrationSetDetailsProps) 
 
     if (isPhy) {
         const detailsDescription = userRole === "TEACHER"
-            ? (<><p>
-                In order for your teacher account to pass verification, please use an institutional email address (if possible). 
-                If you are a trainee teacher please give the professional email address that you have at your training institution.</p>
-            <p>Note that your students will be able to see this email address.</p>
+            ? (<>
+                <p>{t("sci:auth.loginFlow.details.teacherEmailNote")}</p>
+                <p>{t("sci:auth.loginFlow.details.teacherEmailVisible")}</p>
             </>)
-            : <p>You can change these at any time after creating your account.</p>;
+            : <p>{t("sci:auth.loginFlow.details.changeLater")}</p>;
 
-        return <LoginFlowLayout heading={showDetailsInputs ? `Your ${SITE_TITLE} details` : "About you"} headingClassName="h3">
+        return <LoginFlowLayout heading={showDetailsInputs ? t("sci:auth.loginFlow.details.detailsHeading", {siteTitle: SITE_TITLE}) : t("sci:auth.loginFlow.details.aboutHeading")} headingClassName="h3">
             {error}
             <Form onSubmit={submit} noValidate>
                 {showDetailsInputs
@@ -368,8 +367,12 @@ export const RegistrationSetDetails = ({userRole}: RegistrationSetDetailsProps) 
                         {emailAndPasswordInputs}
                     </>
                     : <>
-                        <p className={classNames({"mb-2": userRole === "TEACHER"})}>Only your country{showSchoolInput && " and school"} {showSchoolInput ? "are" : "is"} required. This data helps us measure our reach and promote events near you.</p>
-                        {userRole === "TEACHER" && <p>If you are a trainee teacher please use your training institution as your school.</p>}
+                        <p className={classNames({"mb-2": userRole === "TEACHER"})}>
+                            {showSchoolInput
+                                ? t("sci:auth.loginFlow.details.aboutRequiredCountryAndSchool")
+                                : t("sci:auth.loginFlow.details.aboutRequiredCountry")}
+                        </p>
+                        {userRole === "TEACHER" && <p>{t("sci:auth.loginFlow.details.traineeTeacherSchool")}</p>}
                     </>
                 }
                 {showAboutInputs && <>
@@ -380,7 +383,7 @@ export const RegistrationSetDetails = ({userRole}: RegistrationSetDetailsProps) 
                 {showDetailsInputs && termsInput}
                 <div className="login-flow-actions">
                     <Button type="submit" color="solid" block>{t("common:button.continue")}</Button>
-                    <Button color="keyline" block onClick={goBack}>Go back</Button>
+                    <Button color="keyline" block onClick={goBack}>{t("sci:auth.loginFlow.goBack")}</Button>
                 </div>
             </Form>
         </LoginFlowLayout>;

@@ -106,16 +106,16 @@ export const RegistrationTeacherConnect = () => {
 
     if (isPhy) {
         return <LoginFlowLayout
-            heading="Account created!"
+            heading={t("sci:auth.loginFlow.teacherConnect.heading")}
             illustration="success"
             hideHelpLink
-            actions={<Button color="keyline" block onClick={finishRegistration}>Go home</Button>}
+            actions={<Button color="keyline" block onClick={finishRegistration}>{t("sci:auth.loginFlow.goHome")}</Button>}
         >
             <Form onSubmit={submit}>
-                <p>If you&apos;d like to connect to your teachers, you can do so below. You can also do this from your account at any time.</p>
-                {connectCodeInput(<Label className="visually-hidden" htmlFor="connect-code-input">Group code</Label>, "solid", "Group code")}
-                <p className="mb-1">Your connected teachers:</p>
-                {connectedTeachers || <p className="small fst-italic text-muted">You are not yet connected to any teachers.</p>}
+                <p>{t("sci:auth.loginFlow.teacherConnect.intro")}</p>
+                {connectCodeInput(<Label className="visually-hidden" htmlFor="connect-code-input">{t("sci:auth.loginFlow.teacherConnect.codeLabel")}</Label>, "solid", t("sci:auth.loginFlow.teacherConnect.codeLabel"))}
+                <p className="mb-1">{t("sci:auth.loginFlow.teacherConnect.connectedTeachers")}</p>
+                {connectedTeachers || <p className="small fst-italic text-muted">{t("sci:auth.loginFlow.teacherConnect.noConnectedTeachers")}</p>}
             </Form>
         </LoginFlowLayout>;
     }

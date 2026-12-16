@@ -50,7 +50,7 @@ export const SchoolInput = ({userToUpdate, setUserToUpdate, submissionAttempted,
     const notApplicableLabel = t("site:account.school.notAssociated");
     const extraSchoolOptions: Record<ExtraSchoolOption, {value: string, label: string}> = {
         NOT_APPLICABLE: {value: NOT_APPLICABLE, label: notApplicableLabel},
-        HOME_EDUCATED: {value: HOME_EDUCATED, label: HOME_EDUCATED},
+        HOME_EDUCATED: {value: HOME_EDUCATED, label: t("account:account.school.homeEducated")},
     };
     const [selectedSchoolObject, setSelectedSchoolObject] = useState<School | null>();
 
@@ -143,7 +143,7 @@ export const SchoolInput = ({userToUpdate, setUserToUpdate, submissionAttempted,
                 styles={reactSelectDarkModeStyles}
             />
             {extraOptionsInDropdown && isInvalid && <div className="invalid-feedback d-block">
-                Please select your school.
+                {t("account:account.school.selectionRequired")}
             </div>}
         </React.Fragment>}
 

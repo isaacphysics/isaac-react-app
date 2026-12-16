@@ -4,6 +4,7 @@ import {Link} from "react-router-dom";
 import classNames from "classnames";
 import {TitleAndBreadcrumb} from "../../elements/TitleAndBreadcrumb";
 import {SITE_TITLE} from "../../../services";
+import {useTranslation} from "react-i18next";
 
 export type LoginFlowIllustration = "default" | "welcome" | "success";
 
@@ -13,8 +14,10 @@ const ILLUSTRATIONS: Record<LoginFlowIllustration, string> = {
     success: "/assets/phy/decor/login/login-success.webp",
 };
 
-export const NeedHelpSigningInLink = ({to = "/support/student/general#create_account"}: {to?: string}) =>
-    <Link className="login-flow-help-link" to={to}>Need help signing in?</Link>;
+export const NeedHelpSigningInLink = ({to = "/support/student/general#create_account"}: {to?: string}) => {
+    const {t} = useTranslation();
+    return <Link className="login-flow-help-link" to={to}>{t("sci:auth.loginFlow.needHelp")}</Link>;
+};
 
 interface LoginFlowLayoutProps {
     heading: ReactNode;
@@ -29,6 +32,7 @@ interface LoginFlowLayoutProps {
 }
 
 export const LoginFlowLayout = ({heading, documentTitle, illustration = "default", children, actions, hideHelpLink, helpLinkTo, headingRef, headingClassName}: LoginFlowLayoutProps) => {
+    const {t} = useTranslation();
     const title = documentTitle ?? (typeof heading === "string" ? heading : undefined);
 
     useEffect(() => {
@@ -38,7 +42,7 @@ export const LoginFlowLayout = ({heading, documentTitle, illustration = "default
     }, [title]);
 
     return <Container className="mb-2">
-        <TitleAndBreadcrumb currentPageTitle={`Welcome to ${SITE_TITLE}`} icon={{type: "icon", icon: "icon-account"}} />
+        <TitleAndBreadcrumb currentPageTitle={t("sci:auth.loginFlow.pageTitle", {siteTitle: SITE_TITLE})} icon={{type: "icon", icon: "icon-account"}} />
         <div className="login-flow-container">
             <div className="login-flow-card">
                 <div
