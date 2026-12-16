@@ -15,7 +15,7 @@ export const RegistrationRoleSelect = () => {
     const { t } = useTranslation();
     const navigate = useNavigate();
     const params = useQueryParams();
-    const isSSO = params.method === "SSO";
+    const isSSO = params.method === "sso";
 
     const phyRoleOptions: {role: SignupRole, label: string, subLabel?: string, image: string}[] = [
         {role: "STUDENT", label: t("sci:auth.loginFlow.roleSelect.student"), image: "/assets/phy/decor/login/role-student.svg"},

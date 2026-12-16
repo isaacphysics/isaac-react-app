@@ -233,7 +233,7 @@ export const RegistrationSetDetails = ({userRole}: RegistrationSetDetailsProps) 
             setPhyStep("details");
         } else if (isPhy && isSSO) {
             // the account already exists, so only the choice of role can be revisited
-            void navigate("/register/role?method=SSO");
+            void navigate("/register/role?method=sso");
         } else if (userRole === "STUDENT") {
             confirmThen(
                 t("account:auth.registration.goBackConfirm"),
