@@ -16,15 +16,10 @@
   border-radius: 0 0.5rem 0.5rem 0;
 
   > img {
-    flex: 0 0 auto;
     width: 110px;
-    height: auto;
   }
 
   > .content-value {
-    flex: 1 1 auto;
-    min-width: 0;
-
     > * > p:last-child {
       margin-bottom: 0;
     }
