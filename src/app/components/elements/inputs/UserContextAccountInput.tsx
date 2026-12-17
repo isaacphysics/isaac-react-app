@@ -84,38 +84,40 @@ function UserContextRow({
     return <React.Fragment>
         {/* Stage Selector */}
         <div className="d-flex flex-row justify-content-between">
-            <StyledDropdown
-                className={classNames("account-dropdown", {"me-1" : isAda})}
-                aria-label={t("common:label.stage")}
-                invalid={submissionAttempted && !Object.values(STAGE).includes(userContext.stage as STAGE)}
-                onChange={onStageUpdate}
-                value={userContext.stage}
-            >
-                {isPhy && <option value="" className="d-none"/>}
-                {getFilteredStageOptions({
-                    byUserContexts: existingUserContexts.filter(uc => !(uc.stage === userContext.stage && uc.examBoard === userContext.examBoard)),
-                    includeNullOptions: showNullStageOption, hideFurtherA: true
-                }).map(item =>
-                    <option key={item.value} value={item.value}>{item.label}</option>
-                )}
-            </StyledDropdown>
+            <div className={classNames("d-flex flex-grow-1", {"flex-column flex-sm-row gap-2": isAda})}>
+                <StyledDropdown
+                    className="account-dropdown"
+                    aria-label={t("common:label.stage")}
+                    invalid={submissionAttempted && !Object.values(STAGE).includes(userContext.stage as STAGE)}
+                    onChange={onStageUpdate}
+                    value={userContext.stage}
+                >
+                    {isPhy && <option value="" className="d-none"/>}
+                    {getFilteredStageOptions({
+                        byUserContexts: existingUserContexts.filter(uc => !(uc.stage === userContext.stage && uc.examBoard === userContext.examBoard)),
+                        includeNullOptions: showNullStageOption, hideFurtherA: true
+                    }).map(item =>
+                        <option key={item.value} value={item.value}>{item.label}</option>
+                    )}
+                </StyledDropdown>
 
-            {/* Exam Board Selector */}
-            {isAda && <StyledDropdown
-                className="account-dropdown ms-1"
-                aria-label={t("ada:label.examBoard")}
-                invalid={submissionAttempted && !Object.values(EXAM_BOARD).includes(userContext.examBoard as EXAM_BOARD)}
-                onChange={onExamBoardUpdate}
-                value={userContext.examBoard}
-            >
-                {getFilteredExamBoardOptions({
-                    byStages: [userContext.stage as STAGE || STAGE.ALL],
-                    includeNullOptions: onlyUCWithThisStage,
-                    byUserContexts: existingUserContexts.filter(uc => !(uc.stage === userContext.stage && uc.examBoard === userContext.examBoard))
-                }).map(item =>
-                    <option key={item.value} value={item.value}>{item.label}</option>
-                )}
-            </StyledDropdown>}
+                {/* Exam Board Selector */}
+                {isAda && <StyledDropdown
+                    className="account-dropdown"
+                    aria-label={t("ada:label.examBoard")}
+                    invalid={submissionAttempted && !Object.values(EXAM_BOARD).includes(userContext.examBoard as EXAM_BOARD)}
+                    onChange={onExamBoardUpdate}
+                    value={userContext.examBoard}
+                >
+                    {getFilteredExamBoardOptions({
+                        byStages: [userContext.stage as STAGE || STAGE.ALL],
+                        includeNullOptions: onlyUCWithThisStage,
+                        byUserContexts: existingUserContexts.filter(uc => !(uc.stage === userContext.stage && uc.examBoard === userContext.examBoard))
+                    }).map(item =>
+                        <option key={item.value} value={item.value}>{item.label}</option>
+                    )}
+                </StyledDropdown>}
+            </div>
 
             <div className="remove-stage-container">
                 {tutorOrAbove && userContexts.length > 1 && <Button close
