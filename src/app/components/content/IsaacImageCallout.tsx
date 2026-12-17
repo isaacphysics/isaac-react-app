@@ -9,10 +9,8 @@ export const IsaacImageCallout = ({doc}: {doc: IsaacImageCalloutDTO}) => {
 
     return <div className="image-callout">
         {path && <img src={path} alt={image?.altText ?? ""} />}
-        <div>
-            <IsaacContentValueOrChildren encoding={doc.encoding} value={doc.value}>
-                {doc.children}
-            </IsaacContentValueOrChildren>
-        </div>
+        <IsaacContentValueOrChildren encoding={doc.encoding} value={doc.value}>
+            {doc.children}
+        </IsaacContentValueOrChildren>
     </div>;
 };
