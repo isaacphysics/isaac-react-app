@@ -21,11 +21,11 @@
     height: auto;
   }
 
-  > div {
+  > .content-value {
     flex: 1 1 auto;
     min-width: 0;
 
-    .content-value > * > p:last-child {
+    > * > p:last-child {
       margin-bottom: 0;
     }
   }
