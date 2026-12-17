@@ -84,7 +84,7 @@ export const IsaacHints = ({hints, questionPartId, style, includePreamble}: Hint
             )}
         </Row>}
         {printHints && hints?.map((hint, index) => (
-            <div key={index} className={"question-hints ps-0 py-1 only-print"}>
+            <div key={index} className="question-hints py-1 d-none d-print-block">
                 <div className="h4">{titles[index]}</div>
                 <IsaacContent doc={hint}/>
             </div>
