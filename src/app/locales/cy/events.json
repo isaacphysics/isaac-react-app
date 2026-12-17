@@ -1,1 +1,272 @@
-{}
+{
+  "events": {
+    "addUsers": {
+      "bookingExists": "",
+      "disabledMessage": "",
+      "noResults": "",
+      "roleAny": "",
+      "schoolSetNone": "",
+      "schoolSetOther": "",
+      "searchButton": "",
+      "searchEmailPlaceholder": "",
+      "searchFamilyNamePlaceholder": "",
+      "tableHeaderSchoolSet": "",
+      "title": ""
+    },
+    "admin": {
+      "title": ""
+    },
+    "adminBooking": {
+      "bookUser": {
+        "errorTitle": "",
+        "successMessage": "",
+        "successTitle": ""
+      },
+      "cancel": {
+        "errorTitle": ""
+      },
+      "cancelReservations": {
+        "errorTitle": "",
+        "successMessage": "",
+        "successTitle": ""
+      },
+      "delete": {
+        "errorTitle": ""
+      },
+      "promote": {
+        "errorTitle": ""
+      },
+      "recordAttendance": {
+        "errorTitle": ""
+      },
+      "resendEmail": {
+        "errorTitle": "",
+        "successMessage": "",
+        "successTitle": ""
+      },
+      "reserveUsers": {
+        "errorTitle": "",
+        "successMessage": "",
+        "successTitle": ""
+      }
+    },
+    "adminOverviews": {
+      "errorTitle": ""
+    },
+    "attendance": {
+      "cancelledEventNotice": "",
+      "markAbsentButton": "",
+      "markAttendedButton": "",
+      "table": {
+        "attendanceHeader": "",
+        "medicalRequirementsHeader": "",
+        "surnameFilterPlaceholder": ""
+      },
+      "title": ""
+    },
+    "availability": {
+      "requestAvailable": "",
+      "waitingListAvailable": ""
+    },
+    "book": {
+      "confirmReservation": "",
+      "joinWaitingList": "",
+      "requestPlace": ""
+    },
+    "booking": {
+      "accessibilityHelp": "",
+      "accountSection": "",
+      "cancelConfirmMessage": "",
+      "detailsTitle": "",
+      "dietary": "",
+      "dietaryHelp": "",
+      "emailSent": "",
+      "emailVerifyOther": "",
+      "emailVerifySelf": "",
+      "emergency": "",
+      "emergencyPhone": "",
+      "formTitle": "",
+      "jobTitle": "",
+      "loginToApply": "",
+      "loginToBook": "",
+      "manageReservations": "",
+      "naOther": "",
+      "naTeacher": "",
+      "teacherReservationWarning": "",
+      "teachingExperience": "",
+      "terms": "",
+      "updateInfo": "",
+      "verifyEmailBtn": "",
+      "year10": "",
+      "year11": "",
+      "year12": "",
+      "year13": "",
+      "year9": "",
+      "yearGroup": ""
+    },
+    "bookingValidation": {
+      "emergencyContactRequiredBody": "",
+      "emergencyContactRequiredTitle": "",
+      "jobTitleRequiredBody": "",
+      "jobTitleRequiredTitle": "",
+      "schoolRequiredBody": "",
+      "schoolRequiredTitle": "",
+      "yearGroupRequiredBody": "",
+      "yearGroupRequiredTitle": ""
+    },
+    "bookings": {
+      "fetch": {
+        "errorTitle": ""
+      }
+    },
+    "bookingsTable": {
+      "accountType": "",
+      "bookingCreated": "",
+      "bookingUpdated": "",
+      "emergencyName": "",
+      "emergencyPhone": "",
+      "jobYearGroup": ""
+    },
+    "cancel": {
+      "booking": "",
+      "request": "",
+      "reservation": "",
+      "waitingList": ""
+    },
+    "date": {
+      "seriesStarts": ""
+    },
+    "details": {
+      "bookedConfirmation": "",
+      "completeRegistration": "",
+      "deadlinePassed": "",
+      "full": "",
+      "fullStudentOnly": "",
+      "pastNotice": "",
+      "reservedConfirmation": "",
+      "spacesAvailable": "",
+      "studentBadge": "",
+      "teacherBadge": ""
+    },
+    "emptyState": "",
+    "fetch": {
+      "errorTitle": ""
+    },
+    "label": {
+      "when": ""
+    },
+    "leaderRestriction": "",
+    "loadErrorTitle": "",
+    "loadMoreButton": "",
+    "manage": {
+      "addToWaitingList": "",
+      "bookingRequest": "",
+      "confirmReservation": ""
+    },
+    "manageBookings": {
+      "actions": {
+        "promote": "",
+        "resendEmail": ""
+      },
+      "confirmCancel": "",
+      "confirmDelete": "",
+      "confirmPromote": "",
+      "confirmResendEmail": "",
+      "emailDropdown": {
+        "item": ""
+      },
+      "emptyState": "",
+      "exportCsv": "",
+      "table": {
+        "medicalDietary": "",
+        "reservedById": ""
+      },
+      "title": ""
+    },
+    "modal": {
+      "applyPastDeadline": "",
+      "bookNow": ""
+    },
+    "notFound": "",
+    "overview": {
+      "title": ""
+    },
+    "page": {
+      "errorLoading": "",
+      "help": "",
+      "listHeading": "",
+      "noResults": "",
+      "showingCount": ""
+    },
+    "reservations": {
+      "additionalInfoDescription": "",
+      "additionalInfoTitle": "",
+      "cancelButton": "",
+      "contactEmail": "",
+      "createGroupsPrompt": "",
+      "currentReservations": "",
+      "emailNotVerified": "",
+      "limitWarning": "",
+      "loadingMembers": "",
+      "noBookings": "",
+      "noGroupReservations": "",
+      "noMembers": "",
+      "otherStudents": "",
+      "reserveButton": "",
+      "reservedBy": "",
+      "reservedByYou": "",
+      "selectGroup": "",
+      "selectGroupHint": "",
+      "supervisorContactDescription": "",
+      "supervisorContactTitle": "",
+      "title": ""
+    },
+    "selectedDetails": {
+      "eventLabel": "",
+      "placesAvailableLabel": "",
+      "prepWorkDeadlineLabel": "",
+      "startDateLabel": "",
+      "statusLabel": "",
+      "title": ""
+    },
+    "selfBooking": {
+      "book": {
+        "successMessage": "",
+        "successTitle": ""
+      },
+      "cancel": {
+        "errorTitle": "",
+        "successMessage": "",
+        "successTitle": ""
+      },
+      "waitingList": {
+        "confirmedMessage": "",
+        "confirmedTitle": "",
+        "requestReceivedTitle": ""
+      }
+    },
+    "showingCount": "",
+    "status": {
+      "bookingDeadlineSoon": "",
+      "expired": "",
+      "onWaitingList": ""
+    },
+    "studentOnly": {
+      "contact": ""
+    },
+    "tableAttendedHeader": "",
+    "tableConfirmedHeader": "",
+    "tableDateHeader": "",
+    "tableWaitingHeader": "",
+    "userBooking": {
+      "authorisationLabel": "",
+      "bookingTitle": "",
+      "dataWarning": "",
+      "errorMessage": "",
+      "optionEmailOwner": "",
+      "optionOther": "",
+      "optionTelephoneOwner": "",
+      "waitingListTitle": ""
+    }
+  }
+}

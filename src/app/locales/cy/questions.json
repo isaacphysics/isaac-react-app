@@ -1,1 +1,407 @@
-{}
+{
+  "attempt": {
+    "assignmentError": ""
+  },
+  "clozeQuestion": {
+    "accessibility": {
+      "dragEndDropZone": "",
+      "dragEndSwapped": "",
+      "dragOverDropZone": "",
+      "dragOverSwap": ""
+    }
+  },
+  "codeEditor": {
+    "feedback": {
+      "correct": "",
+      "incorrect": "",
+      "ranCorrectly": ""
+    },
+    "iframeTitle": "",
+    "timeout": {
+      "infoHeading": ""
+    }
+  },
+  "confidence": {
+    "infoModal": {
+      "body": "",
+      "title": ""
+    },
+    "options": {
+      "high": "",
+      "low": "",
+      "medium": "",
+      "partly": ""
+    },
+    "question": {
+      "followUp": {
+        "question": ""
+      },
+      "initial": {
+        "question": ""
+      },
+      "title": ""
+    },
+    "quickQuestion": {
+      "followUp": {
+        "question": ""
+      },
+      "initial": {
+        "question": ""
+      },
+      "title": ""
+    }
+  },
+  "content": {
+    "codeSnippet": {
+      "viewOnGithub": ""
+    },
+    "expandImageLabel": "",
+    "imagePreviewTitle": ""
+  },
+  "contentPropertyTags": {
+    "deprecatedLabel": "",
+    "noFilterLabel": "",
+    "supersededLabel": ""
+  },
+  "desmos": {
+    "embedTitle": ""
+  },
+  "dnd": {
+    "clozeFallbackText": "",
+    "draggableRoleDescription": ""
+  },
+  "dragAndDrop": {
+    "cancelled": "",
+    "dropped": "",
+    "droppedIntoItemsSection": "",
+    "itemSectionLabel": "",
+    "keyboardInstructions": "",
+    "offTarget": "",
+    "overItemsSection": "",
+    "overPreviousPosition": "",
+    "pickup": "",
+    "returnedPreviousPosition": "",
+    "unselectedItems": ""
+  },
+  "editorRenderer": {
+    "waitingContent": ""
+  },
+  "figure": {
+    "expandButton": "",
+    "label": ""
+  },
+  "freeTextBuilder": {
+    "attempts": {
+      "remaining": ""
+    },
+    "infoAlert": {
+      "consentButton": "",
+      "consentDescription": "",
+      "consentPrivacy": "",
+      "consentTitle": "",
+      "consentWithdraw": "",
+      "generalAccuracy": "",
+      "generalDataPrivacy": "",
+      "generalTitle": "",
+      "loggedOutDataPrivacy": "",
+      "loggedOutDescription": "",
+      "loggedOutTitle": "",
+      "skipQuestion": "",
+      "under13Consequence": "",
+      "under13Description": "",
+      "under13Title": ""
+    },
+    "llmFeedback": {
+      "accuracyNote": "",
+      "agree": "",
+      "disagree": "",
+      "feedbackPrompt": "",
+      "markScheme": "",
+      "partlyAgree": "",
+      "predictedAwarded": "",
+      "predictedCorrect": "",
+      "prediction": "",
+      "submitButton": "",
+      "submitted": "",
+      "title": ""
+    },
+    "matchingRules": {
+      "json": {
+        "description": ""
+      },
+      "table": {
+        "anyOrder": "",
+        "extraWords": "",
+        "feedbackLabel": "",
+        "ignoreCase": "",
+        "misspelling": "",
+        "responseColumn": "",
+        "ruleColumn": ""
+      },
+      "title": "",
+      "tooltip": {
+        "multiChar": "",
+        "orList": "",
+        "singleChar": "",
+        "wildcardsTitle": ""
+      }
+    },
+    "submitButton": "",
+    "testCases": {
+      "csv": {
+        "description": ""
+      },
+      "table": {
+        "actualColumn": "",
+        "expectedColumn": "",
+        "feedbackColumn": "",
+        "matchColumn": ""
+      },
+      "title": ""
+    },
+    "title": ""
+  },
+  "geogebra": {
+    "openContent": ""
+  },
+  "glossary": {
+    "empty": {
+      "noResults": "",
+      "noTerms": ""
+    },
+    "print": {
+      "searchTerm": "",
+      "topicName": ""
+    }
+  },
+  "graphSketcher": {
+    "controls": {
+      "bezierButton": "",
+      "bezierTooltip": "",
+      "colorLabel": "",
+      "linearButton": "",
+      "linearTooltip": "",
+      "redoButton": "",
+      "redoTooltip": "",
+      "undoButton": "",
+      "undoTooltip": ""
+    },
+    "editInstruction": "",
+    "startInstruction": ""
+  },
+  "inequality": {
+    "centreButton": "",
+    "chemistry": {
+      "placeholder": "",
+      "uppercaseWarning": ""
+    },
+    "helpTooltip": {
+      "examples": ""
+    },
+    "input": {
+      "placeholder": "",
+      "placeholderOrType": "",
+      "resetButton": "",
+      "symbolsHeading": ""
+    },
+    "orientationWarning": "",
+    "trashButton": "",
+    "validation": {
+      "decimalsToFractions": "",
+      "doubleInequality": "",
+      "functionSpacing": "",
+      "inverseTrig": "",
+      "inverseTrigHyperbolic": "",
+      "latexNotSupported": "",
+      "missingBrackets": "",
+      "stateSymbolsNotRequired": "",
+      "syntaxError": ""
+    }
+  },
+  "latex": {
+    "dropZone": "",
+    "figureReference": "",
+    "unknownReference": ""
+  },
+  "markdownBuilder": {
+    "guideLinkText": "",
+    "rawInputLabel": "",
+    "renderedLabel": ""
+  },
+  "markup": {
+    "inlineDropZone": {
+      "ariaLabel": "",
+      "clearButton": ""
+    }
+  },
+  "questionFinder": {
+    "errorTitle": "",
+    "filter": {
+      "bookmarked": "",
+      "clearAll": "",
+      "excludeBooks": ""
+    },
+    "noResults": "",
+    "results": {
+      "loadError": "",
+      "titleColumn": ""
+    },
+    "resultsCount": "",
+    "selection": {
+      "selectedCount_zero": "",
+      "selectedCount_one": "",
+      "selectedCount_two": "",
+      "selectedCount_few": "",
+      "selectedCount_many": "",
+      "selectedCount_other": ""
+    },
+    "shuffleButton": "",
+    "totalCount": ""
+  },
+  "questionStats": {
+    "aggregate": {
+      "correctCountOfAttempted": "",
+      "correctPartsTitle": "",
+      "correctQuestionsTitle": "",
+      "sinceAccountCreation": "",
+      "thisAcademicYear": ""
+    }
+  },
+  "questions": {
+    "answerPlaceholder": "",
+    "attemptFailure": {
+      "body": "",
+      "title": ""
+    },
+    "attempts": {
+      "warningBody": "",
+      "warningTitle": ""
+    },
+    "chemistry": {
+      "editPromptSingleBox": "",
+      "editPromptTextEntry": ""
+    },
+    "coordinate": {
+      "addButton": "",
+      "invalidCharsError": "",
+      "noCommaError": "",
+      "simplifyError": ""
+    },
+    "dragAndDrop": {
+      "announceDroppedIntoDropZone": "",
+      "announceOverDropZone": "",
+      "announceSwapWithItem": "",
+      "announceSwappedWithItem": ""
+    },
+    "fastTrack": {
+      "relatedConceptTitle": ""
+    },
+    "feedback": {
+      "correct": "",
+      "partlyCorrect": ""
+    },
+    "freeText": {
+      "answerLabel": "",
+      "validationWarningLabel": ""
+    },
+    "generateAnswerSpec": {
+      "errorTitle": ""
+    },
+    "hints": {
+      "defaultTitle": "",
+      "heading": "",
+      "preamble": ""
+    },
+    "inlineFeedback": {
+      "boxCounter": "",
+      "nextPart": "",
+      "previousPart": "",
+      "selectBox": ""
+    },
+    "inlineInput": {
+      "ariaLabel": ""
+    },
+    "inlineRegion": {
+      "feedback": {
+        "incorrect": "",
+        "missingUnit": "",
+        "notAnswered": ""
+      }
+    },
+    "inputValidation": {
+      "warningLabel": ""
+    },
+    "itemsArea": {
+      "available": "",
+      "dragHint": "",
+      "empty": "",
+      "yourAnswer": ""
+    },
+    "llmIndicator": {
+      "label": ""
+    },
+    "multiChoice": {
+      "clearOption": ""
+    },
+    "numeric": {
+      "decimalSeparator": "",
+      "exponentSymbol": "",
+      "inputHelp": "",
+      "inputLabel": "",
+      "noSpaces": "",
+      "noThousandSeparators": "",
+      "simplifyToDecimal": ""
+    },
+    "parsons": {
+      "moveBackToItems": "",
+      "moveDown": "",
+      "moveToAnswer": "",
+      "moveUp": ""
+    },
+    "preview": {
+      "ariaLabel": "",
+      "title": ""
+    },
+    "quickQuestion": {
+      "hideAnswerButton": "",
+      "showAnswerButton": ""
+    },
+    "reorder": {
+      "dragInstruction": ""
+    },
+    "search": {
+      "errorTitle": ""
+    },
+    "submit": {
+      "check": "",
+      "marking": ""
+    },
+    "symbolicLogic": {
+      "emptyPreview": ""
+    },
+    "validation": {
+      "charLimitExceeded": "",
+      "invalidFormat": "",
+      "notAnswered": "",
+      "piiDetected": "",
+      "sigFigs": "",
+      "stdFormSyntax": "",
+      "wordLimitExceeded": ""
+    },
+    "maxMarks_zero": "",
+    "maxMarks_one": "",
+    "maxMarks_two": "",
+    "maxMarks_few": "",
+    "maxMarks_many": "",
+    "maxMarks_other": ""
+  },
+  "svgFilter": {
+    "count": "",
+    "title": ""
+  },
+  "video": {
+    "embed": {
+      "accessibilityLabel": ""
+    }
+  }
+}

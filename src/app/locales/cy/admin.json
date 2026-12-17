@@ -1,1 +1,278 @@
-{}
+{
+  "admin": {
+    "anonymisation": {
+      "groupsLabel": "",
+      "usersOnlyLabel": ""
+    },
+    "console": {
+      "apiVersionLabel": "",
+      "title": ""
+    },
+    "content": {
+      "errorLoading": "",
+      "errorMessage": "",
+      "inputAriaLabel": "",
+      "inputPlaceholder": "",
+      "liveVersionLabel": "",
+      "previewButton": "",
+      "setVersionButton": "",
+      "successMessage": "",
+      "title": "",
+      "updatingMessage": "",
+      "updatingTitle": ""
+    },
+    "contentEmails": {
+      "recipientWarning": "",
+      "sendVia": {
+        "isaac": "",
+        "label": "",
+        "mailgun": "",
+        "title": ""
+      },
+      "template": {
+        "htmlLabel": "",
+        "iframeTitle": "",
+        "plaintextLabel": "",
+        "previewLabel": "",
+        "title": ""
+      },
+      "title": "",
+      "sendConfirm_zero": "",
+      "sendConfirm_one": "",
+      "sendConfirm_two": "",
+      "sendConfirm_few": "",
+      "sendConfirm_many": "",
+      "sendConfirm_other": ""
+    },
+    "contentErrors": {
+      "errorTitle": "",
+      "filters": {
+        "errorMessageLabel": "",
+        "errorMessagePlaceholder": "",
+        "filePathLabel": "",
+        "filePathPlaceholder": "",
+        "publishedStatusLabel": "",
+        "severityLabel": ""
+      },
+      "loadingError": "",
+      "row": {
+        "tooltipContentId": ""
+      },
+      "stats": {
+        "contentVersionLabel": "",
+        "criticalErrorsLabel": "",
+        "filesWithErrorsLabel": "",
+        "totalErrorsLabel": ""
+      },
+      "table": {
+        "criticalErrorHeader": "",
+        "errorMessagesHeader": "",
+        "fileHeader": "",
+        "publishedHeader": "",
+        "publishedTooltip": ""
+      }
+    },
+    "demonstration": {
+      "title": ""
+    },
+    "email": {
+      "sendErrorTitle": "",
+      "sendSuccessMessage": "",
+      "sendSuccessTitle": "",
+      "sendWithIdsErrorTitle": "",
+      "templateErrorTitle": ""
+    },
+    "emails": {
+      "contentObject": {
+        "loadButton": "",
+        "placeholder": "",
+        "title": ""
+      },
+      "details": {
+        "fromLabel": "",
+        "noSubject": "",
+        "replyToLabel": "",
+        "sentViaLabel": "",
+        "subjectLabel": ""
+      },
+      "htmlPreview": {
+        "frameTitle": "",
+        "title": ""
+      },
+      "plainTextPreview": {
+        "title": ""
+      },
+      "send": {
+        "recipientsWarning": "",
+        "confirm_zero": "",
+        "confirm_one": "",
+        "confirm_two": "",
+        "confirm_few": "",
+        "confirm_many": "",
+        "confirm_other": ""
+      }
+    },
+    "greeting": "",
+    "groups": {
+      "resetPassword": {
+        "failureMessage": ""
+      }
+    },
+    "misuse": {
+      "emptyState": "",
+      "selectEventLabel": "",
+      "statusAlmost": "",
+      "tableHeader": {
+        "agentIdentifier": "",
+        "currentCounter": "",
+        "lastEvent": "",
+        "status": ""
+      },
+      "title": ""
+    },
+    "misuseMonitor": {
+      "resetErrorTitle": "",
+      "resetSuccessMessage": "",
+      "resetSuccessTitle": ""
+    },
+    "misuseStatistics": {
+      "errorTitle": ""
+    },
+    "siteStatistics": {
+      "errorTitle": ""
+    },
+    "stats": {
+      "answering": {
+        "heading": ""
+      },
+      "breadcrumb": "",
+      "content": {
+        "conceptPageViews": "",
+        "heading": "",
+        "questionAttempts": "",
+        "questionPageViews": ""
+      },
+      "counts": {
+        "all": "",
+        "students": "",
+        "teachers": ""
+      },
+      "lastSeen": {
+        "heading": ""
+      },
+      "overview": "",
+      "period": {
+        "ninetyDays": "",
+        "sevenDays": "",
+        "thirtyDays": ""
+      },
+      "title": "",
+      "users": {
+        "gender": {
+          "female": "",
+          "male": "",
+          "missing": "",
+          "other": "",
+          "preferNotToSay": ""
+        },
+        "heading": "",
+        "profileCompletion": {
+          "noSchool": "",
+          "otherSchool": "",
+          "ukIeSchool": ""
+        },
+        "profileCompletionTitle": "",
+        "role": {
+          "admin": "",
+          "contentEditor": "",
+          "eventLeader": "",
+          "eventManager": "",
+          "student": "",
+          "teacher": "",
+          "tutor": ""
+        },
+        "sixMonths": "",
+        "total": "",
+        "twoYears": ""
+      }
+    },
+    "title": "",
+    "tools": {
+      "title": ""
+    },
+    "usefulLinks": {
+      "equationBuilder": "",
+      "freeTextBuilder": "",
+      "title": "",
+      "userManager": ""
+    },
+    "userManager": {
+      "actions": {
+        "email": "",
+        "emailStatus": "",
+        "emailStatusHeader": "",
+        "modifyRole": "",
+        "promoteDemoteHeader": ""
+      },
+      "delete": {
+        "confirm": ""
+      },
+      "merge": {
+        "button": "",
+        "confirm": "",
+        "deletePlaceholder": "",
+        "keepPlaceholder": "",
+        "title": ""
+      },
+      "results": {
+        "table": {
+          "edit": "",
+          "select": "",
+          "verificationStatus": "",
+          "view": ""
+        },
+        "title": ""
+      },
+      "search": {
+        "button": "",
+        "emailPlaceholder": "",
+        "familyNamePlaceholder": "",
+        "roleAny": "",
+        "roleEventLeader": "",
+        "roleEventManager": "",
+        "schoolOtherLabel": "",
+        "schoolUrnLabel": "",
+        "validation": "",
+        "verificationStatusAny": "",
+        "verificationStatusDeliveryFailed": "",
+        "verificationStatusLabel": "",
+        "verificationStatusNotVerified": "",
+        "verificationStatusVerified": ""
+      }
+    },
+    "users": {
+      "deleteErrorTitle": "",
+      "deleteSuccessMessage": "",
+      "deleteSuccessTitle": "",
+      "getSchoolLookupErrorTitle": "",
+      "getUserErrorTitle": "",
+      "mergeErrorTitle": "",
+      "mergeSuccessMessage": "",
+      "mergeSuccessTitle": "",
+      "modifyEmailVerificationErrorTitle": "",
+      "modifyRoleErrorTitle": "",
+      "searchErrorTitle": ""
+    }
+  },
+  "featureFlags": {
+    "modal": {
+      "applyButton": "",
+      "description": "",
+      "emptyState": "",
+      "howItWorks": "",
+      "overrideNote": "",
+      "overridesLabel": "",
+      "toggleAuto": ""
+    }
+  }
+}
