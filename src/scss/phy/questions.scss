@@ -176,7 +176,7 @@ form:has(> .question-component), div.quiz-question-container:has(> .question-com
     }
   }
 
-  > .tabbed-hints {
+  > .tabbed-hints, > .question-hints {
     padding: 0 2rem;
   }
 
@@ -203,7 +203,7 @@ form:has(> .question-component), div.quiz-question-container:has(> .question-com
   border-radius: unset;
   box-shadow: none;
 
-  > .tabbed-hints, > .question-component > .quick-question:first-child {
+  > .tabbed-hints, > .question-hints, > .question-component > .quick-question:first-child {
     padding: 0;
   }
 }
