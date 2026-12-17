@@ -31,8 +31,8 @@
 
     > img {
       float: left;
-      width: 72px;
-      margin-right: 1rem;
+      width: calc(4lh - 0.75rem);
+      margin: 0 1rem 0.75rem 0;
     }
   }
 }
