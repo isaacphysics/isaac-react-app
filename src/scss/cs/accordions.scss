@@ -68,6 +68,34 @@ button.accordion-header {
   .content-value h4 {
     margin-bottom: 1rem;
   }
+
+  .accordion-completion-control {
+    border-top-color: $cs-light-gray;
+  }
+}
+
+// Gated progression badge on accordion sections
+
+.gated-status {
+  min-width: 5.75rem;
+  justify-content: flex-end;
+  color: $cs-muted;
+
+  &.complete {
+    color: $cs-black;
+
+    .icon {
+      background-color: $cs-black;
+    }
+  }
+}
+
+.gated-status-dot {
+  width: 1.1rem;
+  height: 1.1rem;
+  border: 2px solid $cs-muted;
+  border-radius: 50%;
+  background: $cs-white;
 }
 
 // BS accordions only, not Isaac

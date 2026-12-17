@@ -1,6 +1,7 @@
 import React from "react";
 import { Question } from "../../app/components/pages/Question";
-import { mockRegressionTestQuestionParts } from "../../mocks/data";
+import { mockRegressionTestQuestionParts, mockUser } from "../../mocks/data";
+import { isAda } from "../../app/services";
 
 // Using the whole page has proven repeatedly flaky. It would be much quicker to test with this approach rather than the latter,
 // but the current inconsistency is simply causing too many problems.
@@ -33,5 +34,26 @@ for (const part of mockRegressionTestQuestionParts) {
         cy.wait(500);
 
         cy.matchImage();
+    });
+}
+
+if (isAda) {
+    it('Gated pages unlock sections one at a time as each is completed', () => {
+        // the gated page and its answers are mocked in src/mocks/handlers.ts. Teachers aren't gated, so use a student.
+        cy.mountWithStoreAndRouter(<Question questionIdOverride="_mock_gated_page_"/>, ["/questions/_mock_gated_page_"], undefined, {...mockUser, role: "STUDENT"});
+
+        cy.get('[data-testid="loading"]').should('not.exist');
+        cy.get('.isaac-accordion').should('have.length', 5);
+
+        cy.get('.isaac-accordion').eq(0).should('contain.text', 'To do');
+        cy.get('.isaac-accordion').eq(1).should('contain.text', 'Locked');
+        cy.get('.isaac-accordion').eq(4).should('contain.text', 'Locked');
+
+        cy.get('.isaac-accordion').eq(0).contains('label', 'I have completed this section').click();
+
+        cy.get('.isaac-accordion').eq(0).should('contain.text', 'Complete');
+        cy.get('.isaac-accordion').eq(1).should('contain.text', 'To do');
+        cy.get('.isaac-accordion').eq(1).find('button.accordion-header').should('not.have.class', 'de-emphasised');
+        cy.get('.isaac-accordion').eq(2).should('contain.text', 'Locked');
     });
 }

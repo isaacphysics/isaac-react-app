@@ -165,10 +165,11 @@ interface QuestionLinkProps {
     parentPageType?: "concept" | "question" | "page";
     parentPageId?: string;
     linkedBookSection?: string[];
+    locked?: boolean;
 }
 
 export const QuestionLink = (props: React.HTMLAttributes<HTMLLIElement> & QuestionLinkProps) => {
-    const { question, gameboardId, linkedBookSection, parentPageType, parentPageId, ...rest } = props;
+    const { question, gameboardId, linkedBookSection, parentPageType, parentPageId, locked, ...rest } = props;
     const subject = useAppSelector(selectors.pageContext.subject);
     const audienceFields = filterAudienceViewsByProperties(determineAudienceViews(question.audience), AUDIENCE_DISPLAY_FIELDS);
     const boardUrlParams = isDefined(gameboardId) ? `?board=${gameboardId}` : "";
@@ -185,19 +186,28 @@ export const QuestionLink = (props: React.HTMLAttributes<HTMLLIElement> & Questi
                 ? "icon icon-raw icon-in-progress"
                 : "icon icon-raw icon-not-started");
 
+    const title = <div className="d-flex flex-column w-100">
+        <span className={classNames("link-title", {"hover-underline": !locked})}><Markup encoding="latex">{question.title}</Markup></span>
+        <StageAndDifficultySummaryIcons iconClassName="me-4 pe-2" audienceViews={audienceFields}/>
+    </div>;
+
     return <li key={question.id} {...rest} data-bs-theme={getThemeFromContextAndTags(subject, question.tags ?? [])}>
-        <Link to={link} className="py-2" {... !isDefined(gameboardId) && isDefined(parentPageType) && isDefined(parentPageId) ? {onClick:
-            async () => await dispatch(logAction(getEventDetails(question, parentPageType, parentPageId)))
-        } : {}}>
-            {(isDefined(gameboardId) || question.state !== CompletionState.NOT_ATTEMPTED) 
-                ? <i className={classNames(progressIcon, {"ms-2": isDefined(gameboardId)})} style={{minWidth: "16px"}}/> 
-                : <i className="icon icon-question-thick"/>
-            }
-            <div className="d-flex flex-column w-100">
-                <span className="hover-underline link-title"><Markup encoding="latex">{question.title}</Markup></span>
-                <StageAndDifficultySummaryIcons iconClassName="me-4 pe-2" audienceViews={audienceFields}/>
+        {locked
+            // Not a link
+            ? <div className="locked py-2 text-muted">
+                <i className="icon icon-raw icon-locked ms-2" style={{minWidth: "16px"}} role="img" aria-label="Locked"/>
+                {title}
             </div>
-        </Link>
+            : <Link to={link} className="py-2" {... !isDefined(gameboardId) && isDefined(parentPageType) && isDefined(parentPageId) ? {onClick:
+                async () => await dispatch(logAction(getEventDetails(question, parentPageType, parentPageId)))
+            } : {}}>
+                {(isDefined(gameboardId) || question.state !== CompletionState.NOT_ATTEMPTED)
+                    ? <i className={classNames(progressIcon, {"ms-2": isDefined(gameboardId)})} style={{minWidth: "16px"}}/>
+                    : <i className="icon icon-question-thick"/>
+                }
+                {title}
+            </Link>
+        }
     </li>;
 };
 

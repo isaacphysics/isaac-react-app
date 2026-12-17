@@ -179,6 +179,16 @@ export const IsaacQuestion = ({doc}: {doc: ApiTypes.QuestionDTO}) => {
     const [sentFeedback, setSentFeedback] = useState(false);
     const awaitingFeedback = isLLMFreeTextQuestion && hasSubmitted && validationResponse && !sentFeedback;
 
+    // Completion question - single checkbox
+    const isCompletionQuestion = doc.type === "isaacCompletionQuestion";
+    if (isCompletionQuestion) {
+        return <div className="accordion-completion-control no-print mt-4 pt-3">
+            <Suspense fallback={<Loading/>}>
+                <QuestionComponent questionId={doc.id as string} doc={doc} validationResponse={validationResponse} />
+            </Suspense>
+        </div>;
+    }
+
     // Inline questions
     const isInlineQuestion = doc.type === "isaacInlineRegion" && inlineContext;
 

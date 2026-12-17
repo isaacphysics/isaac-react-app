@@ -6215,6 +6215,45 @@ export const mockConceptPage =
         "subtitle": "Mock concept page"
     };
 
+const mockCompletionQuestion = (sectionId: string) => ({
+    "type": "isaacCompletionQuestion",
+    "id": `_mock_gated_page_|${sectionId}_complete`
+});
+
+const mockGatedSection = (id: string, title: string, text: string) => ({
+    "type": "content",
+    "id": id,
+    "title": title,
+    "children": [{"type": "content", "encoding": "markdown", "value": text}, mockCompletionQuestion(id)]
+});
+
+export const mockGatedPage = {
+    "type": "isaacQuestionPage",
+    "encoding": "markdown",
+    "title": "Mission: Secure the school network",
+    "children": [
+        {
+            "type": "content",
+            "encoding": "markdown",
+            "value": "Work through each activity in order. Completing an activity unlocks the next one."
+        },
+        {
+            "type": "content",
+            "layout": "accordion",
+            "children": [
+                mockGatedSection("mission_brief", "Read the mission brief", "Review the scenario and identify what the school needs to protect."),
+                mockGatedSection("identify_risks", "Identify the security risks", "List the risks you can find and discuss them with your group."),
+                mockGatedSection("choose_controls", "Choose appropriate controls", "Choose controls that address the risks you identified."),
+                mockGatedSection("create_plan", "Create your security plan", "Write a short plan explaining your recommendations."),
+                mockGatedSection("review_solution", "Review the example solution", "Compare your plan with the example and note anything you would change."),
+            ]
+        }
+    ],
+    "id": "_mock_gated_page_",
+    "tags": ["gated_progression"],
+    "published": false
+};
+
 export const mockSearchResults = {
     results: [{
         id: "cooling_excalibur",

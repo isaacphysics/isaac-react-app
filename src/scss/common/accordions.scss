@@ -46,6 +46,26 @@
   font-weight: 700;
 }
 
+// Gated progression
+.isaac-accordion .accordion-completion-control {
+  border-top: 1px solid var(--bs-border-color);
+
+  .styled-checkbox-wrapper {
+    justify-content: flex-start;
+    font-weight: 600;
+  }
+}
+
+.gated-status {
+  font-family: $primary-font;
+  font-size: 0.875rem;
+  font-weight: 700;
+
+  .icon {
+    --icon-size: 1.35rem;
+  }
+}
+
 // Nomensa accordions.scss
 .isaac-accordion {
   .accordion-header {

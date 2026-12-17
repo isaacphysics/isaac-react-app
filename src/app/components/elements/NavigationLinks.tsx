@@ -1,5 +1,6 @@
 import React from "react";
-import {PageNavigation} from "../../services";
+import {extractQuestionIds, isGatedFor, PageNavigation} from "../../services";
+import {selectors, useAppSelector} from "../../state";
 import {Link} from "react-router-dom";
 import {Markup} from "./markup";
 import classNames from "classnames";
@@ -7,6 +8,13 @@ import { useTranslation } from "react-i18next";
 
 export const NavigationLinks = ({navigation}: {navigation: PageNavigation}) => {
     const { t } = useTranslation();
+    // On a gated page, "Next" only appears once every question on it has been answered correctly
+    const page = useAppSelector(selectors.doc.getWithout404);
+    const user = useAppSelector(selectors.user.orNull);
+    const pageQuestions = useAppSelector(selectors.questions.getQuestions);
+    const pageFinished = !!pageQuestions?.length && pageQuestions.every(q => q.bestAttempt?.correct);
+    const hideNext = isGatedFor(user, page?.tags) && !!page && extractQuestionIds(page).length > 0 && !pageFinished;
+
     const backToCollectionLink = navigation.backToCollection && <div className="w-50 w-md-auto mb-4">
         <Link to={navigation.backToCollection.to ?? ""} className="d-flex flex-column">
             <span className="float-start">{navigation.collectionType}:</span> {/* float removes the underline. css! */}
@@ -16,7 +24,8 @@ export const NavigationLinks = ({navigation}: {navigation: PageNavigation}) => {
         </Link>
     </div>;
 
-    const nextItemLink = navigation.nextItem && <div className="w-50 w-md-auto text-end mb-4">
+    // Hidden so it doesn't move when it appears
+    const nextItemLink = navigation.nextItem && <div className={classNames("w-50 w-md-auto text-end mb-4", {"invisible": hideNext})}>
         <Link to={{pathname: navigation.nextItem.to, search: navigation.search}} className="d-flex flex-column">
             <div className="lrg-text fw-bold">
                 <Markup trusted-markup-encoding={"html"}>{navigation.nextItem.title}</Markup>

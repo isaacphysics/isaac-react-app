@@ -1,5 +1,5 @@
 import React, { lazy } from "react";
-import { AbstractListViewItem, AbstractListViewItemProps, AbstractListViewProps } from "./AbstractListViewItem";
+import { AbstractListViewItem, AbstractListViewItemProps, AbstractListViewItemState, AbstractListViewProps } from "./AbstractListViewItem";
 import { ShortcutResponse, ViewingContext } from "../../../../IsaacAppTypes";
 import { determineAudienceViews } from "../../../services/userViewingContext";
 import { addUrlParams, BOOK_DETAIL_ID_SEPARATOR, DOCUMENT_TYPE, documentTypePathPrefix, getThemeFromContextAndTags, HUMAN_STATUS, ISAAC_BOOKS, isAda, isEventLeaderOrStaff, isPhy, isTeacherOrAbove, PATHS, QUESTION_STATUS_TO_ICON, SEARCH_RESULT_TYPE, siteSpecific, Subject, TAG_ID, TAG_LEVEL, tags, useDeviceSize } from "../../../services";
@@ -33,10 +33,11 @@ type QuestionListViewItemProps = ListViewItemBaseProps<"item", "list" | "card"> 
     hideIconLabel?: boolean;
     linkedBoardId?: string;
     linkedBookSection?: string;
+    lockedIds?: string[];
 }
 
 export const QuestionListViewItem = (props : QuestionListViewItemProps) => {
-    const { item, hideIconLabel, linkedBoardId, linkedBookSection, ...rest } = props;
+    const { item, hideIconLabel, linkedBoardId, linkedBookSection, lockedIds, ...rest } = props;
     const breadcrumb = (isPhy || rest.hasCaret) ? getBreadcrumb(item.tags as TAG_ID[]) : undefined;
     const audienceViews: ViewingContext[] = determineAudienceViews(item.audience);
     const pageSubject = useAppSelector(selectors.pageContext.subject);
@@ -44,15 +45,19 @@ export const QuestionListViewItem = (props : QuestionListViewItemProps) => {
     const bookSectionUrlParams = linkedBookSection ? (linkedBoardId ? linkedBookSection.replace("?", "&") : linkedBookSection) : "";
     const url = `/${documentTypePathPrefix[DOCUMENT_TYPE.QUESTION]}/${item.id}` + (linkedBoardId ? `?board=${linkedBoardId}` : "") + bookSectionUrlParams;
     const state = item.state ?? CompletionState.NOT_ATTEMPTED;
+    const locked = !!item.id && !!lockedIds?.includes(item.id);
 
-    const icon: TitleIconProps = { type: "icon", label: hideIconLabel ? undefined : linkedBoardId ? HUMAN_STATUS[state] : i18next.t("common:listViews.question.label"),
+    const icon: TitleIconProps = { type: "icon", label: hideIconLabel ? undefined : locked ? "Locked" : linkedBoardId ? HUMAN_STATUS[state] : i18next.t("common:listViews.question.label"),
         icon: isPhy
             ? {name: "icon-question", size: "lg"}
-            : {name: QUESTION_STATUS_TO_ICON[state], size: hideIconLabel ? "md" : "lg", altText: classNames(HUMAN_STATUS[state], "question icon"), color: "tertiary", raw: true}
+            : locked
+                ? {name: "icon-lock", size: "lg", altText: "Locked question icon", color: "tertiary"}
+                : {name: QUESTION_STATUS_TO_ICON[state], size: hideIconLabel ? "md" : "lg", altText: classNames(HUMAN_STATUS[state], "question icon"), color: "tertiary", raw: true}
     };
 
     return <AbstractListViewItem
         {...rest}
+        state={locked ? AbstractListViewItemState.DISABLED : rest.state}
         icon={icon}
         title={item.title ?? ""}
         subject={itemSubject !== "neutral" ? itemSubject : undefined}

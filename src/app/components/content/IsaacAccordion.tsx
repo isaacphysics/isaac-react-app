@@ -4,15 +4,18 @@ import {Accordion} from "../elements/Accordion";
 import {IsaacContent} from "./IsaacContent";
 import {
     DOCUMENT_TYPE,
+    extractQuestionIds,
     isAda,
     isDefined,
     isFound,
+    isGatedFor,
     isIntendedAudience,
     isPhy,
     isRelevantPageContextOrIntendedAudience,
     LEARNING_STAGE_TO_STAGES,
     makeIntendedAudienceComparator,
     mergeDisplayOptions,
+    selectQuestionPart,
     siteSpecific,
     sortStages,
     STAGE,
@@ -67,6 +70,10 @@ export const IsaacAccordion = ({doc, preview}: {doc: ContentDTO, preview?: boole
 
     const location = useLocation();
     const hashAnchor = location.hash !== "" && location.hash[0] === '#' ? location.hash.slice(1) : null;
+
+    // On a gated question page, sections unlock one at a time as each one's questions are answered correctly
+    const isGatedPage = isFound(page) && page.type === DOCUMENT_TYPE.QUESTION && isGatedFor(user, page.tags);
+    const pageQuestions = useAppSelector(selectors.questions.getQuestions);
 
     const sections = (doc.children as SectionWithDisplaySettings[] | undefined)
         // We take the doc's children's index as a key for each section so that react is not confused between filtering/reordering.
@@ -177,20 +184,35 @@ export const IsaacAccordion = ({doc, preview}: {doc: ContentDTO, preview?: boole
         return invertedStageIndices;
     }, [stageIndices]);
 
+    const isSectionComplete = (section: ContentDTO) =>
+        extractQuestionIds(section).every(id => selectQuestionPart(pageQuestions, id)?.bestAttempt?.correct);
+    const firstIncompleteIndex = sections?.findIndex(section => !isSectionComplete(section)) ?? -1;
+    // Questions are registered after the first render, so wait for all of them
+    const progressKnown = !!sections?.every(section => extractQuestionIds(section).every(id => isDefined(selectQuestionPart(pageQuestions, id))));
+
     return <div className="isaac-accordion-container">
         {sections?.map((section, index) => {
             const intendedAudience = isIntendedAudience(section.audience, userContext, user);
             const audienceString = stringifyAudience(section.audience, userContext, intendedAudience);
+            const locked = isGatedPage && firstIncompleteIndex !== -1 && index > firstIncompleteIndex;
+            const gatedStatus = !isGatedPage ? undefined
+                : locked ? "locked"
+                    // A section with nothing to answer would show as complete before it's been read
+                    : extractQuestionIds(section).length === 0 ? undefined
+                        : isSectionComplete(section) ? "complete" : "todo";
             return <React.Fragment key={`${section.id} ${index}`}>
                 {isPhy && stageInserts?.[index] && <StageInsert stage={stageInserts[index]} />}
                 <Accordion
                     id={section.id}
                     index={index}
-                    startOpen={section.startOpen}
+                    // On a gated page, only the section the student is up to opens
+                    startOpen={!isGatedPage ? section.startOpen : !progressKnown ? false : index === firstIncompleteIndex ? true : undefined}
                     deEmphasised={section.deEmphasised}
                     trustedTitle={section?.title || ""}
                     audienceString={audienceString}
                     preview={preview}
+                    disabled={locked}
+                    gatedStatus={gatedStatus}
                     disableIndexDisplay={!isQuestionPage || section.tags?.includes("disableIndexDisplay")}
                 >
                     <IsaacContent doc={section} />

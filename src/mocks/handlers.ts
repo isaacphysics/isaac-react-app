@@ -14,6 +14,7 @@ import {
     mockRegressionTestQuestions,
     mockQuestionFinderResults,
     mockConceptPage,
+    mockGatedPage,
     mockRubrics,
     mockAttempts,
     mockPreviews,
@@ -257,6 +258,19 @@ export const handlers = [
     }),
     http.get(API_PATH + "/pages/concepts/_mock_concept_page_", () => {
         return HttpResponse.json(mockConceptPage, {
+            status: 200,
+        });
+    }),
+    http.get(API_PATH + "/pages/questions/_mock_gated_page_", () => {
+        return HttpResponse.json(mockGatedPage, {
+            status: 200,
+        });
+    }),
+
+    http.post(API_PATH + "/questions/:questionId/answer", async ({params, request}) => {
+        const questionId = decodeURIComponent(params.questionId as string);
+        if (!questionId.startsWith("_mock_gated_page_|")) return;
+        return HttpResponse.json({questionId, answer: await request.json() as JsonBodyType, correct: true, dateAttempted: Date.now()}, {
             status: 200,
         });
     }),
