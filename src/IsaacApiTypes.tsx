@@ -152,6 +152,10 @@ export interface IsaacGraphSketcherQuestionDTO extends IsaacSymbolicQuestionDTO 
     axisLabelY?: string;
 }
 
+export interface IsaacImageCalloutDTO extends ContentDTO {
+    image?: ImageDTO;
+}
+
 export interface IsaacItemQuestionDTO extends QuestionDTO {
     items?: ItemDTO[];
 }

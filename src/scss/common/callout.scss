@@ -4,3 +4,35 @@
   margin-left: 0;
   margin-right: 0;
 }
+
+.image-callout {
+  @extend .my-3;
+  display: flex;
+  align-items: center;
+  gap: 1.5rem;
+  padding: 1rem 1.5rem;
+  background-color: color-mix(in srgb, var(--subject-color-100) 70%, transparent);
+  border-left: 6px solid var(--subject-color-500);
+  border-radius: 0 0.5rem 0.5rem 0;
+
+  > img {
+    width: 110px;
+  }
+
+  > .content-value {
+    > * > p:last-child {
+      margin-bottom: 0;
+    }
+  }
+
+  @include media-breakpoint-down(sm) {
+    display: flow-root;
+    padding: 1rem;
+
+    > img {
+      float: left;
+      width: calc(4lh - 0.75rem);
+      margin: 0 1rem 0.75rem 0;
+    }
+  }
+}
