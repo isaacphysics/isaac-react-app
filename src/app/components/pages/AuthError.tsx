@@ -65,7 +65,7 @@ const GenericError = ({ state }: { state?: State }) => <>
         An error occurred while attempting to log in.
         <br />
         You may want to return to the <Link to="/"> home page</Link> and try again, {" "}
-        check <Link to="/support/student/troubleshooting#login_issues">this FAQ</Link>,
+        check <Link to={siteSpecific("/support/student/troubleshooting#login_issues", "/support/student/general#login_issues")}>this FAQ</Link>,
         or <ContactUs /> if this keeps happening.
     </p>
 </>;

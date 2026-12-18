@@ -71,6 +71,10 @@ ul {
   list-style-image: url('/assets/phy/icons/hexagon-bullet.svg');
 }
 
+ol {
+  list-style-image: none;
+}
+
 .validation-response-panel.correct .content-value ul li::before {
   // When against a dark background, use a ligher colour for contrast
   background-color: var(--subject-color-300);

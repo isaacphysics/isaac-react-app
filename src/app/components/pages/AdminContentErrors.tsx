@@ -27,9 +27,9 @@ const contentErrorDetailsListItem = (errorDetailsListItem: string, index: number
     return <li key={index}>{errorDetailsListItem}</li>;
 };
 
-const ContentErrorRow = (errorRecord: ContentErrorItem, index: number) => {
+const ContentErrorRow = ({errorRecord}: {errorRecord: ContentErrorItem}) => {
     const { t } = useTranslation();
-    return <tr key={index}>
+    return <tr>
         <td className="text-break">
             <a href={EDITOR_URL + errorRecord.partialContent.canonicalSourceFile} title={t("admin:admin.contentErrors.row.tooltipContentId", { contentId: errorRecord.partialContent.id })} target="_blank" rel="noopener">
                 {errorRecord.partialContent.canonicalSourceFile || errorRecord.partialContent.id}
@@ -187,7 +187,7 @@ export const AdminContentErrors = () => {
                                                     (!error.successfulIngest && criticalFilter.includes(CRITICAL_FILTER.CRITICAL)),
                                             )
                                             .sort(sortBySourcePath)
-                                            .map(ContentErrorRow)
+                                            .map((error, index) => <ContentErrorRow key={index} errorRecord={error} />)
                                         }
                                     </tbody>
                                 </Table>

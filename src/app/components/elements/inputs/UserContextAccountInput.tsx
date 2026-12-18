@@ -13,7 +13,7 @@ import {
     STAGE,
     validateUserContexts
 } from "../../../services";
-import {Button, Col, FormGroup, Label, UncontrolledTooltip} from "reactstrap";
+import {Button, FormGroup, Label, UncontrolledTooltip} from "reactstrap";
 import {UserContext} from "../../../../IsaacApiTypes";
 import {v4 as uuid_v4} from "uuid";
 import classNames from "classnames";
@@ -84,38 +84,40 @@ function UserContextRow({
     return <React.Fragment>
         {/* Stage Selector */}
         <div className="d-flex flex-row justify-content-between">
-            <StyledDropdown
-                className={classNames("account-dropdown", {"me-1" : isAda})}
-                aria-label={t("common:label.stage")}
-                invalid={submissionAttempted && !Object.values(STAGE).includes(userContext.stage as STAGE)}
-                onChange={onStageUpdate}
-                value={userContext.stage}
-            >
-                {isPhy && <option value="" className="d-none"/>}
-                {getFilteredStageOptions({
-                    byUserContexts: existingUserContexts.filter(uc => !(uc.stage === userContext.stage && uc.examBoard === userContext.examBoard)),
-                    includeNullOptions: showNullStageOption, hideFurtherA: true
-                }).map(item =>
-                    <option key={item.value} value={item.value}>{item.label}</option>
-                )}
-            </StyledDropdown>
+            <div className={classNames("d-flex flex-grow-1", {"flex-column flex-sm-row gap-2": isAda})}>
+                <StyledDropdown
+                    className="account-dropdown"
+                    aria-label={t("common:label.stage")}
+                    invalid={submissionAttempted && !Object.values(STAGE).includes(userContext.stage as STAGE)}
+                    onChange={onStageUpdate}
+                    value={userContext.stage}
+                >
+                    {isPhy && <option value="" className="d-none"/>}
+                    {getFilteredStageOptions({
+                        byUserContexts: existingUserContexts.filter(uc => !(uc.stage === userContext.stage && uc.examBoard === userContext.examBoard)),
+                        includeNullOptions: showNullStageOption, hideFurtherA: true
+                    }).map(item =>
+                        <option key={item.value} value={item.value}>{item.label}</option>
+                    )}
+                </StyledDropdown>
 
-            {/* Exam Board Selector */}
-            {isAda && <StyledDropdown
-                className="account-dropdown ms-1"
-                aria-label={t("ada:label.examBoard")}
-                invalid={submissionAttempted && !Object.values(EXAM_BOARD).includes(userContext.examBoard as EXAM_BOARD)}
-                onChange={onExamBoardUpdate}
-                value={userContext.examBoard}
-            >
-                {getFilteredExamBoardOptions({
-                    byStages: [userContext.stage as STAGE || STAGE.ALL],
-                    includeNullOptions: onlyUCWithThisStage,
-                    byUserContexts: existingUserContexts.filter(uc => !(uc.stage === userContext.stage && uc.examBoard === userContext.examBoard))
-                }).map(item =>
-                    <option key={item.value} value={item.value}>{item.label}</option>
-                )}
-            </StyledDropdown>}
+                {/* Exam Board Selector */}
+                {isAda && <StyledDropdown
+                    className="account-dropdown"
+                    aria-label={t("ada:label.examBoard")}
+                    invalid={submissionAttempted && !Object.values(EXAM_BOARD).includes(userContext.examBoard as EXAM_BOARD)}
+                    onChange={onExamBoardUpdate}
+                    value={userContext.examBoard}
+                >
+                    {getFilteredExamBoardOptions({
+                        byStages: [userContext.stage as STAGE || STAGE.ALL],
+                        includeNullOptions: onlyUCWithThisStage,
+                        byUserContexts: existingUserContexts.filter(uc => !(uc.stage === userContext.stage && uc.examBoard === userContext.examBoard))
+                    }).map(item =>
+                        <option key={item.value} value={item.value}>{item.label}</option>
+                    )}
+                </StyledDropdown>}
+            </div>
 
             <div className="remove-stage-container">
                 {tutorOrAbove && userContexts.length > 1 && <Button close
@@ -194,8 +196,8 @@ export function UserContextAccountInput({
             </FormGroup>
             }
             {isAda && tutorOrAbove && !isAllStages &&
-                <Col lg={6} className="p-0 pe-4 pe-lg-0">
-                    <Button color="keyline" className="mb-3 px-2 w-100"
+                <div className="d-flex flex-row">
+                    <Button color="keyline" className="mb-3 px-2 flex-grow-1"
                         onClick={() => {
                             const newStage = getFilteredStageOptions({byUserContexts: userContexts})[0]?.value as STAGE;
                             const newExamBoard = getFilteredExamBoardOptions({byStages: [newStage || STAGE.ALL], byUserContexts: userContexts})[0]?.value as EXAM_BOARD;
@@ -204,7 +206,7 @@ export function UserContextAccountInput({
                         disabled={!validateUserContexts(userContexts)}>
                         {t("ada:account.context.addContentButton")}
                     </Button>
-                </Col>}
+                </div>}
             {isPhy && tutorOrAbove && validateUserContexts(userContexts) && !isAllStages && <div className="mb-3 ms-2 align-content-center remove-stage-container">
                 <Button
                     aria-label={t("sci:account.context.addStageLabel")}

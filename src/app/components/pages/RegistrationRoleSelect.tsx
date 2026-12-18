@@ -92,7 +92,7 @@ export const RegistrationRoleSelect = () => {
                 <CardBody>
                     <h2>{t("ada:auth.roleSelect.heading")}</h2>
                     <p>{t("ada:auth.roleSelect.description")}</p>
-                    <Row>
+                    <Row className="gy-3">
                         <Col xs={12} lg={6}>
                             <Card className="h-100 border-1">
                                 <CardBody className="d-flex flex-column">

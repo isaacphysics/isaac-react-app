@@ -31,6 +31,10 @@
   > button:disabled {
     @extend .text-muted;
   }
+
+  &:empty {
+    display: none;
+  }
 }
 
 .my-account-tab {
