@@ -311,11 +311,14 @@ export const TeacherConnections = ({user, authToken, editingOtherUser, userToEdi
                     </div>
                 </div>
             </WithLinkableSetting>
-
+            {siteSpecific(<div className="section-divider-bold"/>, <hr className="my-4"/>)}
             <WithLinkableSetting id="teacher-connections">
+                <h3 className={classNames({"h4": isPhy})}>
+                    {t("account:connections.teachers.heading")}
+                </h3>
                 <div className="connect-list" data-testid="teacher-connections">
                     <ConnectionsHeader
-                        title={t("account:connections.teachers.heading")} enableSearch={enableTeacherSearch} setEnableSearch={setEnableTeacherSearch}
+                        title={t("account:connections.teachers.listTitle")} enableSearch={enableTeacherSearch} setEnableSearch={setEnableTeacherSearch}
                         setSearchText={setTeacherSearchText} placeholder={t("account:connections.teachers.searchPlaceholder")}/>
                     <div>
                         <ul className={classNames("teachers-connected list-unstyled my-0", {"ms-3 me-2": isPhy}, {"ms-1 me-2": isAda})}>
