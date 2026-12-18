@@ -41,7 +41,8 @@ import {
 import {FixedSizeList} from "react-window";
 import {Spacer} from "../Spacer";
 import {MyAccountTab} from "./MyAccountTab";
-import {Button, Col, Form, Input, InputGroup, UncontrolledTooltip} from "reactstrap";
+import {WithLinkableSetting} from "../WithLinkableSetting";
+import {Button, Col, Input, InputGroup, UncontrolledTooltip} from "reactstrap";
 import { Trans, useTranslation } from "react-i18next";
 import i18next from "i18next";
 
@@ -186,230 +187,240 @@ export const TeacherConnections = ({user, authToken, editingOtherUser, userToEdi
             <PageFragment fragmentId={isTutorOrAbove(user) ? "help_toptext_teacher_connections_teacher" : "help_toptext_teacher_connections_student"} ifNotFound={RenderNothing} />
         </>}
         rightColumn={<>
-            <h3 className={classNames({"h4": isPhy})}>
-                <span>
-                    {t("common:label.teacherConnectionCode")}
-                    <i id="teacher-connections-title" className={classNames("icon icon-info icon-inline-sm ms-2", siteSpecific("icon-color-grey", "icon-color-black"))} />
-                </span>
-                <UncontrolledTooltip placement="bottom" target="teacher-connections-title">
-                    {t("account:connections.connect.codeTooltip", { siteTitle: SITE_TITLE_SHORT })}
-                </UncontrolledTooltip>
-            </h3>
-            <p>{t("account:connections.connect.codeInstruction")}</p>
-            <div data-testid="teacher-connect-form">
-                <InputGroup className={"separate-input-group mb-4 d-flex flex-row justify-content-center"}>
-                    <Input
-                        type="text" placeholder={t("account:connections.connect.codePlaceholder")} value={authToken || undefined} className="py-4"
-                        onChange={(e: React.ChangeEvent<HTMLInputElement>) => setAuthenticationToken(e.target.value)}
-                        onKeyDown={(e) => {if (e.key === 'Enter') {
-                            processToken(e);
-                            e.preventDefault();
-                        }}}
-                    />
-                    <Button onClick={processToken} className={classNames("py-2", {"px-3": isPhy})} color={siteSpecific("solid", "keyline")} disabled={editingOtherUser}>
-                        {t("common:button.connect")}
-                    </Button>
-                </InputGroup>
-            </div>
-
-            <div className="connect-list" data-testid="teacher-connections">
-                <ConnectionsHeader
-                    title={t("account:connections.teachers.heading")} enableSearch={enableTeacherSearch} setEnableSearch={setEnableTeacherSearch}
-                    setSearchText={setTeacherSearchText} placeholder={t("account:connections.teachers.searchPlaceholder")}/>
-                <div>
-                    <ul className={classNames("teachers-connected list-unstyled my-0", {"ms-3 me-2": isPhy}, {"ms-1 me-2": isAda})}>
-                        <FixedSizeList height={CONNECTIONS_ROW_HEIGHT * (Math.min(CONNECTIONS_MAX_VISIBLE_ROWS, filteredActiveAuthorisations?.length ?? 0))} itemCount={filteredActiveAuthorisations?.length ?? 0} itemSize={CONNECTIONS_ROW_HEIGHT} width="100%" style={{scrollbarGutter: "stable"}}>
-                            {({index, style}) => {
-                                const teacherAuthorisation = filteredActiveAuthorisations?.[index];
-                                if (!teacherAuthorisation) {
-                                    return null;
-                                }
-                                return <React.Fragment key={teacherAuthorisation.id}>
-                                    <li style={style} className="py-2">
-                                        <div className="d-inline-flex connections-fixed-length-container">
-                                            {isAda && <span className="icon-person-active mx-2"/>}
-                                            <span id={`teacher-authorisation-${teacherAuthorisation.id}`} className="connections-fixed-length-text">
-                                                {extractTeacherName(teacherAuthorisation)}
-                                            </span>
-                                        </div>
-                                        <UncontrolledTooltip
-                                            placement="bottom" target={`teacher-authorisation-${teacherAuthorisation.id}`}
-                                        >
-                                            {t("account:connections.teachers.tooltip", { teacherEmail: teacherAuthorisation.email })}
-                                        </UncontrolledTooltip>
-                                        <Button
-                                            color="link" className="revoke-teacher pe-1"
-                                            disabled={editingOtherUser}
-                                            onClick={() => user.loggedIn && user.id && dispatch(openActiveModal(revocationConfirmationModal(user.id, teacherAuthorisation)))}
-                                        >
-                                            {t("account:connections.teachers.revokeButton")}
-                                        </Button>
-                                    </li>
-                                </React.Fragment>;
-                            }}
-                        </FixedSizeList>
-                    </ul>
-                    {activeAuthorisations && activeAuthorisations.length === 0 && <p className="teachers-connected">
-                        {t("account:connections.teachers.emptyState")}
-                    </p>}
-                </div>
-            </div>
-            {isLoggedIn(user) && !isStudent(user) && <React.Fragment>
-                {siteSpecific(<div className="section-divider-bold"/>, <hr className="my-4"/>)}
+            <WithLinkableSetting id="join-group">
                 <h3 className={classNames({"h4": isPhy})}>
                     <span>
-                        {t("account:connections.students.heading")}
-                        <i id="student-connections-title" className={classNames("ms-2 icon icon-info icon-inline-sm", siteSpecific("icon-color-grey", "icon-color-black"))} />
+                        {siteSpecific(t("sci:button.joinGroup"), t("common:label.teacherConnectionCode"))}
+                        <i id="teacher-connections-title" className={classNames("icon icon-info icon-inline-sm ms-2", siteSpecific("icon-color-grey", "icon-color-black"))} />
                     </span>
-                    <UncontrolledTooltip placement="bottom" target="student-connections-title">
-                        {t("account:connections.students.headingTooltip", { siteTitle: SITE_TITLE_SHORT })}
+                    <UncontrolledTooltip placement="bottom" target="teacher-connections-title">
+                        {t("account:connections.connect.codeTooltip", { siteTitle: SITE_TITLE_SHORT })}
                     </UncontrolledTooltip>
                 </h3>
-                <p>
-                    <Trans i18nKey="site:connections.students.inviteText" components={{ groupsLink: <Link to="/groups" /> }} values={{ siteTitle: SITE_TITLE_SHORT }} />
-                </p>
-                <div className="connect-list">
+                <p>{t("account:connections.connect.codeInstruction")}</p>
+                <div data-testid="teacher-connect-form">
+                    <InputGroup className={"separate-input-group mb-4 d-flex flex-row justify-content-center"}>
+                        <Input
+                            type="text" placeholder={t("account:connections.connect.codePlaceholder")} value={authToken || undefined} className="py-4"
+                            onChange={(e: React.ChangeEvent<HTMLInputElement>) => setAuthenticationToken(e.target.value)}
+                            onKeyDown={(e) => {if (e.key === 'Enter') {
+                                processToken(e);
+                                e.preventDefault();
+                            }}}
+                        />
+                        <Button onClick={processToken} className={classNames("py-2", {"px-3": isPhy})} color={siteSpecific("solid", "keyline")} disabled={editingOtherUser}>
+                            {t("common:button.connect")}
+                        </Button>
+                    </InputGroup>
+                </div>
+            </WithLinkableSetting>
+            {siteSpecific(<div className="section-divider-bold"/>, <hr className="my-4"/>)}
+            <WithLinkableSetting id="group-memberships">
+                <h3 className={classNames({"h4": isPhy})}>
+                    <span>
+                        {t("account:connections.groups.heading")}
+                        <i id="group-memberships-title" className={classNames("ms-2 icon icon-info icon-inline-sm", siteSpecific("icon-color-grey", "icon-color-black"))} />
+                    </span>
+                    <UncontrolledTooltip placement="bottom" target="group-memberships-title">
+                        {t("account:connections.groups.headingTooltip", { siteTitle: SITE_TITLE_SHORT })}
+                    </UncontrolledTooltip>
+                </h3>
+                <ul>
+                    <li>{t("site:connections.groups.activeInfo")}</li>
+                    <li>{t("site:connections.groups.inactiveInfo")}</li>
+                    <li>{t("account:connections.groups.leaveInfo")}</li>
+                </ul>
+                <div className="my-groups-table-section overflow-auto">
+                    <div className="connect-list mb-3">
+                        <ConnectionsHeader
+                            title={t("account:connections.groups.listTitle")} enableSearch={enableGroupSearch} setEnableSearch={setEnableGroupSearch}
+                            setSearchText={setGroupSearchText} placeholder={t("account:connections.groups.searchPlaceholder")}/>
+                        <div>
+                            <ul className="teachers-connected list-unstyled m-0">
+                                {sortedGroupMemberships && <FixedSizeList height={MEMBERSHIPS_ROW_HEIGHT * (Math.min(MEMBERSHIPS_MAX_VISIBLE_ROWS, sortedGroupMemberships.length ?? 0))} itemCount={sortedGroupMemberships.length ?? 0} itemSize={MEMBERSHIPS_ROW_HEIGHT} width="100%" style={{scrollbarGutter: "stable"}}>
+                                    {({index, style}) => {
+                                        const membership = sortedGroupMemberships[index];
+                                        const inactiveInGroup = membership.membershipStatus === MEMBERSHIP_STATUS.INACTIVE;
+                                        return <li key={index} style={style} className={classNames("p-2 ps-3", {"inactive-group" : isAda && inactiveInGroup})}>
+                                            <div className="d-flex">
+                                                <Col className="connections-fixed-length-container me-1">
+                                                    <div className="d-flex">
+                                                        <span id={`group-membership-${index}`} className={classNames("connections-fixed-length-text", {"text-muted connection-inactive": inactiveInGroup})}>
+                                                            <b>{(membership.group.groupName ?? t("account:connections.groups.fallbackName", { groupId: membership.group.id }))}</b>
+                                                        </span>
+                                                        {inactiveInGroup && <span>&nbsp;{"("}<i>{t("account:connections.groups.inactiveLabel")}</i>{")"}</span>}
+                                                        {membership.group.selfRemoval && <img className={classNames("self-removal-group", {"ms-1": !inactiveInGroup})} src={siteSpecific("/assets/phy/icons/teacher_features_sprite.svg#groups", "/assets/cs/icons/group.svg")} alt=""/>}
+                                                        <UncontrolledTooltip
+                                                            placement="top" target={`group-membership-${index}`}
+                                                        >
+                                                            {membership.group.groupName ? membership.group.groupName : t("account:connections.groups.fallbackName", { groupId: membership.group.id })}
+                                                        </UncontrolledTooltip>
+                                                    </div>
+                                                    <div className="d-flex">
+                                                        {membership.group.ownerSummary && <span className="connections-fixed-length-text text-muted">
+                                                            Teacher{membership.group.additionalManagers && membership.group.additionalManagers.length > 0 ? "s" : ""}: {
+                                                                [membership.group.ownerSummary, ...membership.group.additionalManagers ?? []].map(extractTeacherName).join(", ")
+                                                            }
+                                                        </span>}
+                                                    </div>
+                                                </Col>
+                                                <Col className={classNames({"d-flex flex-col justify-content-end align-items-center flex-grow-0 pe-1": isPhy})}>
+                                                    {membership.membershipStatus === MEMBERSHIP_STATUS.ACTIVE && <React.Fragment>
+                                                        <Button className={classNames({"revoke-teacher pe-1 pt-2": isAda})} color="link" disabled={editingOtherUser} onClick={() =>
+                                                            membership.group.selfRemoval
+                                                                ? dispatch(openActiveModal(confirmSelfRemovalModal((user as LoggedInUser).id as number, membership.group.id as number)))
+                                                                : changeMyMembershipStatus({groupId: membership.group.id as number, newStatus: MEMBERSHIP_STATUS.INACTIVE})
+                                                        }>
+                                                            {t("account:connections.groups.leaveButton")}
+                                                        </Button>
+                                                        {isPhy && <>
+                                                            <i id={`leave-group-action-${membership.group.id}`} className="ms-2 icon icon-info icon-inline-sm icon-color-grey" />
+                                                            <UncontrolledTooltip placement="bottom" target={`leave-group-action-${membership.group.id}`}
+                                                                modifiers={[preventOverflow]}
+                                                            >
+                                                                {t("sci:connections.groups.leaveTooltip")}
+                                                            </UncontrolledTooltip>
+                                                        </>}
+                                                    </React.Fragment>}
+
+                                                    {membership.membershipStatus === MEMBERSHIP_STATUS.INACTIVE && <React.Fragment>
+                                                        <Button className={classNames({"revoke-teacher pe-1 pt-2": isAda})} color="link" disabled={editingOtherUser} onClick={() =>
+                                                            changeMyMembershipStatus({groupId: membership.group.id as number, newStatus: MEMBERSHIP_STATUS.ACTIVE})
+                                                        }>
+                                                            {t("account:connections.groups.rejoinButton")}
+                                                        </Button>
+                                                        {isPhy && <>
+                                                            <i id={`rejoin-group-action-${membership.group.id}`} className="ms-2 icon icon-info icon-inline-sm icon-color-grey" />
+                                                            <UncontrolledTooltip placement="bottom" target={`rejoin-group-action-${membership.group.id}`}
+                                                                modifiers={[preventOverflow]}
+                                                            >
+                                                                {t("sci:connections.groups.rejoinTooltip")}
+                                                            </UncontrolledTooltip>
+                                                        </>}
+                                                    </React.Fragment>}
+                                                </Col>
+                                            </div>
+                                        </li>;
+                                    }}
+                                </FixedSizeList>}
+                            </ul>
+                        </div>
+                        {groupMemberships && groupMemberships.length === 0 && <p className="teachers-connected">
+                            {t("account:connections.groups.emptyState")}
+                        </p>}
+                    </div>
+                </div>
+            </WithLinkableSetting>
+            {siteSpecific(<div className="section-divider-bold"/>, <hr className="my-4"/>)}
+            <WithLinkableSetting id="teacher-connections">
+                <h3 className={classNames({"h4": isPhy})}>
+                    {t("account:connections.teachers.heading")}
+                </h3>
+                <div className="connect-list" data-testid="teacher-connections">
                     <ConnectionsHeader
-                        title={t("account:connections.students.listTitle")} enableSearch={enableStudentSearch} setEnableSearch={setEnableStudentSearch}
-                        setSearchText={setStudentSearchText} placeholder={t("account:connections.students.searchPlaceholder")}/>
+                        title={t("account:connections.teachers.listTitle")} enableSearch={enableTeacherSearch} setEnableSearch={setEnableTeacherSearch}
+                        setSearchText={setTeacherSearchText} placeholder={t("account:connections.teachers.searchPlaceholder")}/>
                     <div>
                         <ul className={classNames("teachers-connected list-unstyled my-0", {"ms-3 me-2": isPhy}, {"ms-1 me-2": isAda})}>
-                            <FixedSizeList height={CONNECTIONS_ROW_HEIGHT * (Math.min(CONNECTIONS_MAX_VISIBLE_ROWS, filteredStudentAuthorisations?.length ?? 0))} itemCount={filteredStudentAuthorisations?.length ?? 0} itemSize={CONNECTIONS_ROW_HEIGHT} width="100%" style={{scrollbarGutter: "stable"}}>
+                            <FixedSizeList height={CONNECTIONS_ROW_HEIGHT * (Math.min(CONNECTIONS_MAX_VISIBLE_ROWS, filteredActiveAuthorisations?.length ?? 0))} itemCount={filteredActiveAuthorisations?.length ?? 0} itemSize={CONNECTIONS_ROW_HEIGHT} width="100%" style={{scrollbarGutter: "stable"}}>
                                 {({index, style}) => {
-                                    const student = filteredStudentAuthorisations?.[index];
-                                    if (!student) {
+                                    const teacherAuthorisation = filteredActiveAuthorisations?.[index];
+                                    if (!teacherAuthorisation) {
                                         return null;
                                     }
-                                    return <li key={student.id} style={style} className="py-2">
-                                        <div className="d-inline-flex connections-fixed-length-container">
-                                            {isAda && <span className="icon-person-active mx-2"/>}
-                                            <span id={`student-authorisation-${student.id}`} className="connections-fixed-length-text">
-                                                {student.givenName} {student.familyName}
-                                            </span>
-                                        </div>
-                                        <UncontrolledTooltip
-                                            placement="bottom" target={`student-authorisation-${student.id}`}
-                                        >
-                                            {t("account:connections.students.studentTooltip")}
-                                        </UncontrolledTooltip>
-                                        <Button
-                                            color="link" className="revoke-teacher pe-1" disabled={editingOtherUser}
-                                            onClick={() => user.loggedIn && user.id && dispatch(openActiveModal(releaseConfirmationModal(user.id, student)))}
-                                        >
-                                            {t("common:button.remove")}
-                                        </Button>
-                                    </li>;
+                                    return <React.Fragment key={teacherAuthorisation.id}>
+                                        <li style={style} className="py-2">
+                                            <div className="d-inline-flex connections-fixed-length-container">
+                                                {isAda && <span className="icon-person-active mx-2"/>}
+                                                <span id={`teacher-authorisation-${teacherAuthorisation.id}`} className="connections-fixed-length-text">
+                                                    {extractTeacherName(teacherAuthorisation)}
+                                                </span>
+                                            </div>
+                                            <UncontrolledTooltip
+                                                placement="bottom" target={`teacher-authorisation-${teacherAuthorisation.id}`}
+                                            >
+                                                {t("account:connections.teachers.tooltip", { teacherEmail: teacherAuthorisation.email })}
+                                            </UncontrolledTooltip>
+                                            <Button
+                                                color="link" className="revoke-teacher pe-1"
+                                                disabled={editingOtherUser}
+                                                onClick={() => user.loggedIn && user.id && dispatch(openActiveModal(revocationConfirmationModal(user.id, teacherAuthorisation)))}
+                                            >
+                                                {t("account:connections.teachers.revokeButton")}
+                                            </Button>
+                                        </li>
+                                    </React.Fragment>;
                                 }}
                             </FixedSizeList>
                         </ul>
-
-                        {studentAuthorisations && studentAuthorisations.length === 0 && <p className="teachers-connected">
-                            {t("account:connections.students.emptyState")}
+                        {activeAuthorisations && activeAuthorisations.length === 0 && <p className="teachers-connected">
+                            {t("account:connections.teachers.emptyState")}
                         </p>}
                     </div>
-                    {studentAuthorisations && studentAuthorisations.length > 0 && <p className="remove-link">
-                        <Button color="link" onClick={() => dispatch(openActiveModal(releaseAllConfirmationModal()))} disabled={editingOtherUser}>
-                            {t("account:connections.students.removeAllButton")}
-                        </Button>
-                    </p>}
                 </div>
-            </React.Fragment>}
+            </WithLinkableSetting>
+            {isLoggedIn(user) && !isStudent(user) && <React.Fragment>
+                {siteSpecific(<div className="section-divider-bold"/>, <hr className="my-4"/>)}
+                <WithLinkableSetting id="student-connections">
+                    <h3 className={classNames({"h4": isPhy})}>
+                        <span>
+                            {t("account:connections.students.heading")}
+                            <i id="student-connections-title" className={classNames("ms-2 icon icon-info icon-inline-sm", siteSpecific("icon-color-grey", "icon-color-black"))} />
+                        </span>
+                        <UncontrolledTooltip placement="bottom" target="student-connections-title">
+                            {t("account:connections.students.headingTooltip", { siteTitle: SITE_TITLE_SHORT })}
+                        </UncontrolledTooltip>
+                    </h3>
+                    <p>
+                        <Trans i18nKey="site:connections.students.inviteText" components={{ groupsLink: <Link to="/groups" /> }} values={{ siteTitle: SITE_TITLE_SHORT }} />
+                    </p>
+                    <div className="connect-list">
+                        <ConnectionsHeader
+                            title={t("account:connections.students.listTitle")} enableSearch={enableStudentSearch} setEnableSearch={setEnableStudentSearch}
+                            setSearchText={setStudentSearchText} placeholder={t("account:connections.students.searchPlaceholder")}/>
+                        <div>
+                            <ul className={classNames("teachers-connected list-unstyled my-0", {"ms-3 me-2": isPhy}, {"ms-1 me-2": isAda})}>
+                                <FixedSizeList height={CONNECTIONS_ROW_HEIGHT * (Math.min(CONNECTIONS_MAX_VISIBLE_ROWS, filteredStudentAuthorisations?.length ?? 0))} itemCount={filteredStudentAuthorisations?.length ?? 0} itemSize={CONNECTIONS_ROW_HEIGHT} width="100%" style={{scrollbarGutter: "stable"}}>
+                                    {({index, style}) => {
+                                        const student = filteredStudentAuthorisations?.[index];
+                                        if (!student) {
+                                            return null;
+                                        }
+                                        return <li key={student.id} style={style} className="py-2">
+                                            <div className="d-inline-flex connections-fixed-length-container">
+                                                {isAda && <span className="icon-person-active mx-2"/>}
+                                                <span id={`student-authorisation-${student.id}`} className="connections-fixed-length-text">
+                                                    {student.givenName} {student.familyName}
+                                                </span>
+                                            </div>
+                                            <UncontrolledTooltip
+                                                placement="bottom" target={`student-authorisation-${student.id}`}
+                                            >
+                                                {t("account:connections.students.studentTooltip")}
+                                            </UncontrolledTooltip>
+                                            <Button
+                                                color="link" className="revoke-teacher pe-1" disabled={editingOtherUser}
+                                                onClick={() => user.loggedIn && user.id && dispatch(openActiveModal(releaseConfirmationModal(user.id, student)))}
+                                            >
+                                                {t("common:button.remove")}
+                                            </Button>
+                                        </li>;
+                                    }}
+                                </FixedSizeList>
+                            </ul>
 
-            {siteSpecific(<div className="section-divider-bold"/>, <hr className="my-4"/>)}
-            <h3 className={classNames({"h4": isPhy})}>
-                <span>
-                    {t("account:connections.groups.heading")}
-                    <i id="group-memberships-title" className={classNames("ms-2 icon icon-info icon-inline-sm", siteSpecific("icon-color-grey", "icon-color-black"))} />
-                </span>
-                <UncontrolledTooltip placement="bottom" target="group-memberships-title">
-                    {t("account:connections.groups.headingTooltip", { siteTitle: SITE_TITLE_SHORT })}
-                </UncontrolledTooltip>
-            </h3>
-            <ul>
-                <li>{t("site:connections.groups.activeInfo")}</li>
-                <li>{t("site:connections.groups.inactiveInfo")}</li>
-                <li>{t("account:connections.groups.leaveInfo")}</li>
-            </ul>
-            <div className="my-groups-table-section overflow-auto">
-                <div className="connect-list mb-3">
-                    <ConnectionsHeader
-                        title={t("account:connections.groups.listTitle")} enableSearch={enableGroupSearch} setEnableSearch={setEnableGroupSearch}
-                        setSearchText={setGroupSearchText} placeholder={t("account:connections.groups.searchPlaceholder")}/>
-                    <div>
-                        <ul className="teachers-connected list-unstyled m-0">
-                            {sortedGroupMemberships && <FixedSizeList height={MEMBERSHIPS_ROW_HEIGHT * (Math.min(MEMBERSHIPS_MAX_VISIBLE_ROWS, sortedGroupMemberships.length ?? 0))} itemCount={sortedGroupMemberships.length ?? 0} itemSize={MEMBERSHIPS_ROW_HEIGHT} width="100%" style={{scrollbarGutter: "stable"}}>
-                                {({index, style}) => {
-                                    const membership = sortedGroupMemberships[index];
-                                    const inactiveInGroup = membership.membershipStatus === MEMBERSHIP_STATUS.INACTIVE;
-                                    return <li key={index} style={style} className={classNames("p-2 ps-3", {"inactive-group" : isAda && inactiveInGroup})}>
-                                        <div className="d-flex">
-                                            <Col className="connections-fixed-length-container me-1">
-                                                <div className="d-flex">
-                                                    <span id={`group-membership-${index}`} className={classNames("connections-fixed-length-text", {"text-muted connection-inactive": inactiveInGroup})}>
-                                                        <b>{(membership.group.groupName ?? t("account:connections.groups.fallbackName", { groupId: membership.group.id }))}</b>
-                                                    </span>
-                                                    {inactiveInGroup && <span>&nbsp;{"("}<i>{t("account:connections.groups.inactiveLabel")}</i>{")"}</span>}
-                                                    {membership.group.selfRemoval && <img className={classNames("self-removal-group", {"ms-1": !inactiveInGroup})} src={siteSpecific("/assets/phy/icons/teacher_features_sprite.svg#groups", "/assets/cs/icons/group.svg")} alt=""/>}
-                                                    <UncontrolledTooltip
-                                                        placement="top" target={`group-membership-${index}`}
-                                                    >
-                                                        {membership.group.groupName ? membership.group.groupName : t("account:connections.groups.fallbackName", { groupId: membership.group.id })}
-                                                    </UncontrolledTooltip>
-                                                </div>
-                                                <div className="d-flex">
-                                                    {membership.group.ownerSummary && <span className="connections-fixed-length-text text-muted">
-                                                        Teacher{membership.group.additionalManagers && membership.group.additionalManagers.length > 0 ? "s" : ""}: {
-                                                            [membership.group.ownerSummary, ...membership.group.additionalManagers ?? []].map(extractTeacherName).join(", ")
-                                                        }
-                                                    </span>}
-                                                </div>
-                                            </Col>
-                                            <Col className={classNames({"d-flex flex-col justify-content-end align-items-center flex-grow-0 pe-1": isPhy})}>
-                                                {membership.membershipStatus === MEMBERSHIP_STATUS.ACTIVE && <React.Fragment>
-                                                    <Button className={classNames({"revoke-teacher pe-1 pt-2": isAda})} color="link" disabled={editingOtherUser} onClick={() =>
-                                                        membership.group.selfRemoval
-                                                            ? dispatch(openActiveModal(confirmSelfRemovalModal((user as LoggedInUser).id as number, membership.group.id as number)))
-                                                            : changeMyMembershipStatus({groupId: membership.group.id as number, newStatus: MEMBERSHIP_STATUS.INACTIVE})
-                                                    }>
-                                                        {t("account:connections.groups.leaveButton")}
-                                                    </Button>
-                                                    {isPhy && <>
-                                                        <i id={`leave-group-action-${membership.group.id}`} className="ms-2 icon icon-info icon-inline-sm icon-color-grey" />
-                                                        <UncontrolledTooltip placement="bottom" target={`leave-group-action-${membership.group.id}`}
-                                                            modifiers={[preventOverflow]}
-                                                        >
-                                                            {t("sci:connections.groups.leaveTooltip")}
-                                                        </UncontrolledTooltip>
-                                                    </>}
-                                                </React.Fragment>}
-
-                                                {membership.membershipStatus === MEMBERSHIP_STATUS.INACTIVE && <React.Fragment>
-                                                    <Button className={classNames({"revoke-teacher pe-1 pt-2": isAda})} color="link" disabled={editingOtherUser} onClick={() =>
-                                                        changeMyMembershipStatus({groupId: membership.group.id as number, newStatus: MEMBERSHIP_STATUS.ACTIVE})
-                                                    }>
-                                                        {t("account:connections.groups.rejoinButton")}
-                                                    </Button>
-                                                    {isPhy && <>
-                                                        <i id={`rejoin-group-action-${membership.group.id}`} className="ms-2 icon icon-info icon-inline-sm icon-color-grey" />
-                                                        <UncontrolledTooltip placement="bottom" target={`rejoin-group-action-${membership.group.id}`}
-                                                            modifiers={[preventOverflow]}
-                                                        >
-                                                            {t("sci:connections.groups.rejoinTooltip")}
-                                                        </UncontrolledTooltip>
-                                                    </>}
-                                                </React.Fragment>}
-                                            </Col>
-                                        </div>
-                                    </li>;
-                                }}
-                            </FixedSizeList>}
-                        </ul>
+                            {studentAuthorisations && studentAuthorisations.length === 0 && <p className="teachers-connected">
+                                {t("account:connections.students.emptyState")}
+                            </p>}
+                        </div>
+                        {studentAuthorisations && studentAuthorisations.length > 0 && <p className="remove-link">
+                            <Button color="link" onClick={() => dispatch(openActiveModal(releaseAllConfirmationModal()))} disabled={editingOtherUser}>
+                                {t("account:connections.students.removeAllButton")}
+                            </Button>
+                        </p>}
                     </div>
-                    {groupMemberships && groupMemberships.length === 0 && <p className="teachers-connected">
-                        {t("account:connections.groups.emptyState")}
-                    </p>}
-                </div>
-            </div>
+                </WithLinkableSetting>
+            </React.Fragment>}
         </>}
     />;
 };

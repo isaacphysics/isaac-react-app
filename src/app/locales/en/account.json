@@ -420,7 +420,8 @@
     },
     "teachers": {
       "emptyState": "You have no active teacher connections.",
-      "heading": "Teacher connections",
+      "heading": "Your teacher connections",
+      "listTitle": "Teacher connections",
       "revokeButton": "Revoke",
       "searchPlaceholder": "Search teachers",
       "tooltip": "This user ({{teacherEmail}}) has access to your data. To remove this access, click 'Revoke'."

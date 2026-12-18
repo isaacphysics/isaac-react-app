@@ -12,6 +12,7 @@ import { getFriendlyDaysUntil } from './DateString';
 import { FeatureFlag, useFeatureFlag } from '../../services/featureFlag';
 import { studentMyIsaacLinks, MyIsaacDashboardPanel } from './MyIsaac';
 import { Trans, useTranslation } from "react-i18next";
+import { useLinkableSetting } from '../../services/linkableSetting';
 
 const GroupJoinPanel = () => {
     const { t } = useTranslation();
@@ -19,6 +20,7 @@ const GroupJoinPanel = () => {
     const dispatch = useAppDispatch();
     const [getTokenOwner] = useLazyGetTokenOwnerQuery();
     const [authenticationToken, setAuthenticationToken] = useState<string | null>();
+    const {setLinkedSetting} = useLinkableSetting();
 
     function processToken(event: React.FormEvent<HTMLFormElement | HTMLButtonElement | HTMLInputElement>) {
         if (event) {event.preventDefault(); event.stopPropagation();}
@@ -43,7 +45,7 @@ const GroupJoinPanel = () => {
             </Button>
         </InputGroup>
         <Spacer/>
-        <Link to="/account#teacherconnections" className="panel-link">
+        <Link to="/account#teacherconnections" className="panel-link" onClick={() => setLinkedSetting("group-memberships")}>
             {t("sci:dashboard.groupJoin.existingGroupsLink")}
         </Link>
     </div>;
