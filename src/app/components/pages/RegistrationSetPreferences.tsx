@@ -13,21 +13,16 @@ import {
 import {UserContextAccountInput} from "../elements/inputs/UserContextAccountInput";
 import {
     allRequiredInformationIsPresent,
-    isAda,
     isDefined,
     isLoggedIn,
-    isPhy,
     isUnder13,
     SITE_TITLE,
-    siteSpecific,
 } from "../../services";
 import {BooleanNotationInput} from "../elements/inputs/BooleanNotationInput";
 import {ProgrammingLanguageInput} from "../elements/inputs/ProgrammingLanguageInput";
 import {useEmailPreferenceState, UserEmailPreferencesInput} from "../elements/inputs/UserEmailPreferencesInput";
 import {ExigentAlert} from "../elements/ExigentAlert";
-import classNames from "classnames";
 import {SignupTab} from "../elements/panels/SignupTab";
-import { SignupSidebar } from "../elements/sidebar/SignupSidebar";
 import { PageContainer } from "../elements/layout/PageContainer";
 import { useNavigate } from "react-router-dom";
 import { Trans, useTranslation } from "react-i18next";
@@ -79,16 +74,10 @@ export const RegistrationSetPreferences = () => {
         }
     }
 
-    const canSavePreferences = !isPhy || allRequiredInformationIsPresent(userToUpdate, userPreferencesToUpdate, userContexts);
-
     return <PageContainer
         pageTitle={
             <TitleAndBreadcrumb currentPageTitle={t("account:account.preferences.title")} className="mb-4" icon={{type: "icon", icon: "icon-account"}} />
         }
-        sidebar={siteSpecific(
-            <SignupSidebar activeTab={3}/>,
-            undefined
-        )}
     >
         <Card className="my-7">
             <CardBody>
@@ -100,7 +89,7 @@ export const RegistrationSetPreferences = () => {
                 }
                 <SignupTab
                     leftColumn = {<>
-                        <h2 className={siteSpecific("h4", "h3")}>{t("common:title.preferences")}</h2>
+                        <h2 className="h3">{t("common:title.preferences")}</h2>
                         <p>
                             {t("account:account.preferences.description")}
                         </p></>}
@@ -108,14 +97,12 @@ export const RegistrationSetPreferences = () => {
                         <UserContextAccountInput user={userToUpdate} userContexts={userContexts}
                             setUserContexts={setUserContexts} setBooleanNotation={setBooleanNotation}
                             displaySettings={displaySettings} setDisplaySettings={setDisplaySettings}
-                            submissionAttempted={submissionAttempted} required={isPhy} />
-                        {siteSpecific(<div className="section-divider"/>, <hr/>)}
+                            submissionAttempted={submissionAttempted} required={false} />
+                        <hr/>
 
-                        {isAda && <>
-                            <ProgrammingLanguageInput programmingLanguage={programmingLanguage} setProgrammingLanguage={setProgrammingLanguage} />
-                            <BooleanNotationInput booleanNotation={booleanNotation} setBooleanNotation={setBooleanNotation} />
-                            <hr />
-                        </>}
+                        <ProgrammingLanguageInput programmingLanguage={programmingLanguage} setProgrammingLanguage={setProgrammingLanguage} />
+                        <BooleanNotationInput booleanNotation={booleanNotation} setBooleanNotation={setBooleanNotation} />
+                        <hr />
 
                         {!isUnder13(user) && <>
                             <Label className={"fw-bold"}>{t("common:title.emailPreferences")}</Label>
@@ -129,13 +116,13 @@ export const RegistrationSetPreferences = () => {
                             />
                         </>}
 
-                        {siteSpecific(<div className="section-divider"/>, <hr/>)}
+                        <hr/>
                         <Row className="justify-content-end">
-                            <Col xs={12} sm={siteSpecific(4,5)} lg={6} className={classNames("d-flex justify-content-end", {"justify-content-lg-end": isAda})}>
-                                <Button className={`my-2 px-2 w-100 ${siteSpecific("px-lg-0", "px-lg-3")}`}  color="keyline" onClick={() => navigate("/register/success")}>{t("account:account.preferences.skipButton")}</Button>
+                            <Col xs={12} sm={5} lg={6} className="d-flex justify-content-end justify-content-lg-end">
+                                <Button className="my-2 px-2 w-100 px-lg-3" color="keyline" onClick={() => navigate("/register/success")}>{t("account:account.preferences.skipButton")}</Button>
                             </Col>
                             <Col xs={12} sm={5} lg={6} className="d-flex">
-                                <Button type="submit" className={`btn my-2 px-2 w-100 ${siteSpecific("px-lg-0", "px-lg-3")}`} color="solid" disabled={!canSavePreferences}>{t("account:account.preferences.saveButton")}</Button>
+                                <Button type="submit" className="btn my-2 px-2 w-100 px-lg-3" color="solid">{t("account:account.preferences.saveButton")}</Button>
                             </Col>
                         </Row>
                     </Form>}

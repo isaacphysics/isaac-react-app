@@ -16,18 +16,20 @@ interface CountryInputProps {
     idPrefix?: string;
     required: boolean;
     textOverride?: string;
+    hideDescription?: boolean;
+    label?: string;
 }
 
-export const CountryInput = ({className, userToUpdate, setUserToUpdate, countryCodeValid, submissionAttempted, idPrefix="account", required, textOverride}: CountryInputProps) => {
+export const CountryInput = ({className, userToUpdate, setUserToUpdate, countryCodeValid, submissionAttempted, idPrefix="account", required, textOverride, hideDescription, label}: CountryInputProps) => {
     const { t } = useTranslation();
     const {data: allCountryOptions} = useGetCountriesQuery();
     const {data: priorityCountryOptions} = useGetPriorityCountriesQuery();
 
     return <FormGroup className={className}>
-        <Label htmlFor={`${idPrefix}-country-select`} className={classNames("fw-bold", (required ? "form-required" : "form-optional"))}>{t("account:account.country.label")}</Label>
-        <p className="d-block input-description mb-2">
+        <Label htmlFor={`${idPrefix}-country-select`} className={classNames("fw-bold", (required ? "form-required" : "form-optional"))}>{label ?? t("account:account.country.label")}</Label>
+        {!hideDescription && <p className="d-block input-description mb-2">
             {textOverride || t("site:account.country.description")}
-        </p>
+        </p>}
         <StyledDropdown
             id={`${idPrefix}-country-select`}
             value={(userToUpdate && userToUpdate.countryCode) || undefined}

@@ -4,11 +4,19 @@ import {TitleAndBreadcrumb} from "../elements/TitleAndBreadcrumb";
 import { Container, Row, Col } from "reactstrap";
 import { type fetchErrorFromParameters } from "../../state";
 import { isPhy, SITE_TITLE_SHORT, siteSpecific } from "../../services";
+import { useNavigate } from "react-router";
+import { Button } from "reactstrap";
+import { LoginFlowLayout } from "./loginFlow/LoginFlowLayout";
+import { Trans, useTranslation } from "react-i18next";
 
 type State = { errorMessage?: string, provider?: string, providerErrors: ReturnType<typeof fetchErrorFromParameters>};
 
 export const AuthError = () => {
     const location = useLocation();
+    const state = location.state as State | undefined;
+    if (isPhy && state?.errorMessage?.startsWith('You do not use')) {
+        return <SSOLoginFailed state={state}/>;
+    }
     return <Container role="region" aria-label="Authentication Error">
         <TitleAndBreadcrumb currentPageTitle="Authentication error" breadcrumbTitleOverride="Authentication error" icon={{type: "icon", icon: "icon-error"}}/>
         <Row className="pt-4">
@@ -27,6 +35,26 @@ const ErrorMessage = ({ state }: { state?: State }) => {
     } else {
         return <GenericError state={state}/>;
     }
+};
+
+const SSOLoginFailed = ({ state }: { state: State }) => {
+    const { t } = useTranslation();
+    const navigate = useNavigate();
+    const provider = state.provider?.toLowerCase() === 'google' ? "Google" : "Microsoft";
+
+    return <LoginFlowLayout
+        heading={t("sci:auth.loginFlow.ssoLoginFailed.heading", { provider })}
+        helpLinkTo="/pages/single_sign_on"
+        actions={<Button color="solid" block onClick={() => navigate("/login")}>{t("sci:auth.loginFlow.logIn.tryDifferentWay")}</Button>}
+    >
+        <p>{t("sci:auth.loginFlow.ssoLoginFailed.noAccount", { provider })}</p>
+        <p><Trans
+            i18nKey="sci:auth.loginFlow.ssoLoginFailed.oldAccount"
+            values={{ provider }}
+            components={{ strong: <strong /> }}
+        /></p>
+        <p>{t("sci:auth.loginFlow.ssoLoginFailed.recommendation")}</p>
+    </LoginFlowLayout>;
 };
 
 const GenericError = ({ state }: { state?: State }) => <>

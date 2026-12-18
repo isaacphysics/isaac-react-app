@@ -98,7 +98,7 @@ export const PasswordResetButton = ({email, isValidEmail, setPasswordResetAttemp
         </p>;
 };
 
-export const SsoHelpLink = () => 
+export const SSOHelpLink = () => 
     <Link className="justify-content-end d-flex" to="/pages/single_sign_on" target='_blank'>
         {i18next.t("sci:auth.sso.learnMore")}
     </Link>;

@@ -1,6 +1,6 @@
 import classNames from "classnames";
 import React, { useRef, useEffect } from "react";
-import { Navigate, Form } from "react-router";
+import { Navigate, Form, Link } from "react-router";
 import { Container, Row, Col, Card, CardBody, Button } from "reactstrap";
 import { SITE_TITLE, siteSpecific, isAda, isPhy } from "../../services";
 import { useAppSelector, selectors } from "../../state";
@@ -10,14 +10,17 @@ import { MetaDescription } from "../elements/MetaDescription";
 import { MicrosoftSignInButton } from "../elements/MicrosoftSignInButton";
 import { RaspberryPiSignInButton } from "../elements/RaspberryPiSignInButton";
 import { Loading } from "../handlers/IsaacSpinner";
-import { TFAInput, EmailPasswordInputs, PasswordResetButton, SsoHelpLink } from "../elements/LogInInputs";
+import { TFAInput, EmailPasswordInputs, PasswordResetButton, SSOHelpLink } from "../elements/LogInInputs";
 import { useLoginLogic } from "../../services/login";
-import { useTranslation } from "react-i18next";
+import { useNavigate } from "react-router";
+import { LoginFlowLayout } from "./loginFlow/LoginFlowLayout";
+import { Trans, useTranslation } from "react-i18next";
 import i18next from "i18next";
 
 export const LogIn = () => {
     const { t } = useTranslation();
 
+    const navigate = useNavigate();
     const user = useAppSelector(selectors.user.orNull);
 
     const {loginFunctions, setStateFunctions, loginValues} = useLoginLogic();
@@ -48,6 +51,61 @@ export const LogIn = () => {
 
     const metaDescription = t("site:auth.metaDescription");
 
+    const emailPasswordInputs = <EmailPasswordInputs
+        setEmail={setEmail} setPassword={setPassword}
+        validEmail={isValidEmail} logInAttempted={logInAttempted}
+        passwordResetAttempted={passwordResetAttempted} validPassword={isValidPassword}
+        errorMessage={errorMessage} displayLabels={true} />;
+
+    const rememberMeAndPasswordReset = <div className={classNames("mb-4 d-flex justify-content-between flex-wrap-reverse", {"mt-2": isAda})}>
+        <div className='me-4 mt-1'>
+            <StyledCheckbox
+                id="rememberMe"
+                checked={rememberMe}
+                onChange={e => setRememberMe(e.target.checked)}
+                label={<p>{t("common:label.rememberMe")}</p>} className='mb-4'
+            />
+        </div>
+        <PasswordResetButton email={email} isValidEmail={isValidEmail}
+            setPasswordResetAttempted={setPasswordResetAttempted}/>
+    </div>;
+
+    const logInButton = <Button
+        id="log-in"
+        tag="input" value={t("common:button.logIn")}
+        color="solid"
+        type="submit" className="mb-2" block
+        onClick={attemptLogIn}
+        disabled={!!user?.requesting}
+    />;
+
+    if (isPhy) {
+        return <LoginFlowLayout heading={t("sci:auth.loginFlow.logIn.heading")} documentTitle={t("sci:auth.loginFlow.logIn.documentTitle")} headingRef={headingRef}>
+            <MetaDescription description={metaDescription} />
+            <Form id="login-page" name="login" onSubmit={validateAndLogIn} noValidate>
+                {totpChallengePending ?
+                    <TFAInput ref={subHeadingRef} rememberMe={rememberMe} />
+                    :
+                    <>
+                        {emailPasswordInputs}
+                        <div role="alert" className="text-danger text-end mb-0 h4">
+                            {errorMessage}
+                            {errorMessage === "Incorrect credentials provided." && <p className="small fw-normal mt-1 mb-0">
+                                <Trans
+                                    i18nKey="sci:auth.loginFlow.logIn.ssoHint"
+                                    components={{differentWayLink: <Link to="/login" className="text-danger" />}}
+                                />
+                            </p>}
+                        </div>
+                        {rememberMeAndPasswordReset}
+                        {logInButton}
+                        <Button color="keyline" block onClick={() => navigate("/login")}>{t("sci:auth.loginFlow.logIn.tryDifferentWay")}</Button>
+                    </>
+                }
+            </Form>
+        </LoginFlowLayout>;
+    }
+
     return <Container id="login-page" className="my-4 mb-7">
         <MetaDescription description={metaDescription} />
         <Row>
@@ -62,38 +120,16 @@ export const LogIn = () => {
                                 <TFAInput ref={subHeadingRef} rememberMe={rememberMe} />
                                 :
                                 <>
-                                    <EmailPasswordInputs
-                                        setEmail={setEmail} setPassword={setPassword}
-                                        validEmail={isValidEmail} logInAttempted={logInAttempted}
-                                        passwordResetAttempted={passwordResetAttempted} validPassword={isValidPassword}
-                                        errorMessage={errorMessage} displayLabels={true} />
+                                    {emailPasswordInputs}
                                     <div role="alert" className="text-danger text-end mb-0 h4">
                                         {errorMessage}
                                     </div>
                                             
-                                    <div className={classNames("mb-4 d-flex justify-content-between flex-wrap-reverse", {"mt-2": isAda})}>
-                                        <div className='me-4 mt-1'>
-                                            <StyledCheckbox
-                                                id="rememberMe"
-                                                checked={rememberMe}
-                                                onChange={e => setRememberMe(e.target.checked)}
-                                                label={<p>{t("common:label.rememberMe")}</p>} className='mb-4'
-                                            />
-                                        </div>
-                                        <PasswordResetButton email={email} isValidEmail={isValidEmail}
-                                            setPasswordResetAttempted={setPasswordResetAttempted}/>
-                                    </div>
+                                    {rememberMeAndPasswordReset}
 
                                     <Row className="mb-4">
                                         <Col sm={6}>
-                                            <Button
-                                                id="log-in"
-                                                tag="input" value={t("common:button.logIn")}
-                                                color="solid"
-                                                type="submit" className="mb-2" block
-                                                onClick={attemptLogIn}
-                                                disabled={!!user?.requesting}
-                                            />
+                                            {logInButton}
                                         </Col>
                                         <Col sm={6}>
                                             <Button id="sign-up" color="keyline" className="mb-2" onClick={signUp} block>
@@ -108,7 +144,7 @@ export const LogIn = () => {
                                         {isAda && <RaspberryPiSignInButton/>}
                                         <GoogleSignInButton/>
                                         <MicrosoftSignInButton/>
-                                        {isPhy && <SsoHelpLink />}
+                                        {isPhy && <SSOHelpLink />}
                                     </div>
                                 </>
                             }

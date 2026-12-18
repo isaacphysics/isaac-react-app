@@ -14,14 +14,15 @@ interface GenderInputProps {
     submissionAttempted: boolean;
     idPrefix?: string;
     required: boolean;
+    hideDescription?: boolean;
 }
-export const GenderInput = ({className, userToUpdate, setUserToUpdate, submissionAttempted, idPrefix="account", required}: GenderInputProps) => {
+export const GenderInput = ({className, userToUpdate, setUserToUpdate, submissionAttempted, idPrefix="account", required, hideDescription}: GenderInputProps) => {
     const { t } = useTranslation();
     return <FormGroup className={className}>
         <Label htmlFor={`${idPrefix}-gender-select`} className={classNames("fw-bold", (required ? "form-required" : "form-optional"))}>
             {t("common:label.gender")}
         </Label>
-        <p className="d-block input-description mb-2">
+        {!hideDescription && <p className="d-block input-description mb-2">
             We conduct academic research, including{" "}
             {siteSpecific(
                 <>research on gender balance in STEM</>,
@@ -31,7 +32,7 @@ export const GenderInput = ({className, userToUpdate, setUserToUpdate, submissio
                 </>
             )}
             . Answering this question helps inform our work.
-        </p>
+        </p>}
         <StyledDropdown 
             id={`${idPrefix}-gender-select`}
             value={userToUpdate && userToUpdate.gender || "UNKNOWN"}

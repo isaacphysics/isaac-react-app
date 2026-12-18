@@ -27,7 +27,9 @@ import {
     isPhy,
     isTeacherOrAbove,
     schoolNameWithTownAndPostcode,
-    SITE_TITLE, SITE_TITLE_SHORT, siteSpecific,
+    SITE_TITLE, siteSpecific,
+    TEACHER_ACCOUNT_REQUEST_SUBJECT,
+    teacherAccountRequestMessage,
     validateEmail,
     WEBMASTER_EMAIL
 } from "../../services";
@@ -67,13 +69,8 @@ export const TeacherRequest = () => {
     const allowedDomain = isAda || !nonSchoolDomains.some(domain => emailAddress.toLowerCase().includes(domain));
 
     const urn = user?.loggedIn && user.schoolId || "";
-    const subject = t("common:label.teacherAccountRequestSubject");
-    const teacherVerificationMethodMessage = siteSpecific(
-        t("sci:auth.teacherRequest.emailVerificationLine", { verificationDetails }),
-        ""
-    );
-
-    const message = t("sci:auth.teacherRequest.emailBody", { requestLine: `Please could you convert my ${SITE_TITLE_SHORT} account into a teacher account.`, school, verificationMessage: teacherVerificationMethodMessage, otherInformation, firstName, lastName });
+    const subject = TEACHER_ACCOUNT_REQUEST_SUBJECT;
+    const message = teacherAccountRequestMessage({firstName, lastName, school, verificationDetails, otherInformation});
     const isValidEmail = validateEmail(emailAddress);
 
     const [getSchoolById] = useLazyGetSchoolByIdQuery();

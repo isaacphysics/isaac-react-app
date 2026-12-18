@@ -5,7 +5,7 @@ import {useLocation} from "react-router-dom";
 import {
     EmailPasswordInputs,
     PasswordResetButton,
-    SsoHelpLink,
+    SSOHelpLink,
     TFAInput,
 } from "../LogInInputs";
 import { useLoginLogic } from "../../../services/login";
@@ -117,7 +117,7 @@ const LoginOrSignUpBody = () => {
                             <GoogleSignInButton/>
                             <MicrosoftSignInButton />
                         </div>
-                        {isPhy && <SsoHelpLink />}
+                        {isPhy && <SSOHelpLink />}
                     </>}
             </Form>
         </Col>

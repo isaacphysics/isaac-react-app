@@ -250,13 +250,92 @@
       "privacyNote": "Often websites store some information about you to give you the best possible experience on the site but you should always check what data is being kept to do this – you can read how we use your data to provide our service <privacyLink>here</privacyLink>.",
       "title": "Additional information"
     },
-    "registration": {
-      "ssoVerified": "Your age has already been verified by your SSO provider."
-    },
-    "sidebar": {
-      "tabAge": "Age verification",
-      "tabMethod": "Sign-up method",
-      "tabPreferences": "Preferences"
+    "loginFlow": {
+      "goBack": "Go back",
+      "goHome": "Go home",
+      "needHelp": "Need help signing in?",
+      "pageTitle": "Welcome to {{siteTitle}}",
+      "welcome": {
+        "heading": "Welcome to {{siteTitle}}!",
+        "emailDivider": "or use an email:",
+        "register": "Register"
+      },
+      "logIn": {
+        "heading": "Log in with email",
+        "documentTitle": "Login",
+        "ssoHint": "If you usually log in with Google or Microsoft, <differentWayLink>try a different way</differentWayLink>",
+        "tryDifferentWay": "Try a different way"
+      },
+      "ssoLoginFailed": {
+        "heading": "{{provider}} login failed",
+        "noAccount": "We couldn't find an account tied to the {{provider}} login you provided.",
+        "oldAccount": "If you have an old account you're trying to access, it's most likely that <strong>you used an email/password to log in</strong> in the past. You need to have linked your account to {{provider}} in order to use it to log in, which you can do once you've regained access.",
+        "recommendation": "For now, we recommend trying to log in a different way."
+      },
+      "roleSelect": {
+        "heading": "Register a new account",
+        "question": "Which best describes you?",
+        "selectionRequired": "Please choose an option.",
+        "student": "Student",
+        "tutor": "Parent or tutor",
+        "teacher": "Teacher",
+        "teacherSubLabel": "(including trainee teachers)"
+      },
+      "ageCheck": {
+        "heading": "Age verification",
+        "terms": "We can only create accounts for users aged {{minAge}} and over.",
+        "optionOver": "{{minAge}} or over",
+        "optionBetween": "{{minAge}}-{{maxAge}}"
+      },
+      "ageCheckSSOOnly": {
+        "heading": "Age verification: {{minAge}}-{{maxAge}}",
+        "explanation": "As you are between {{minAge}}-{{maxAge}}, we need you to sign up using a third-party provider. This is so that your account can be safely managed by your school or carers.",
+        "chooseProvider": "Please use one of the signup options below:"
+      },
+      "ageCheckFailed": {
+        "heading": "Age verification: under {{minAge}}"
+      },
+      "details": {
+        "detailsHeading": "Your {{siteTitle}} details",
+        "aboutHeading": "About you",
+        "changeLater": "You can change these at any time after creating your account.",
+        "teacherEmailNote": "In order for your teacher account to pass verification, please use an institutional email address (if possible). If you are a trainee teacher please give the professional email address that you have at your training institution.",
+        "teacherEmailVisible": "Note that your students will be able to see this email address.",
+        "aboutRequiredCountryAndSchool": "Only your country and school are required. This data helps us measure our reach and promote events near you.",
+        "aboutRequiredCountry": "Only your country is required. This data helps us measure our reach and promote events near you.",
+        "traineeTeacherSchool": "If you are a trainee teacher please use your training institution as your school.",
+        "countryStudent": "Country you go to school in",
+        "countryTeacher": "Country you teach in",
+        "tutorRequestReason": "I chose \"Parent or tutor\" when registering.",
+        "teacherRequestOtherInfo": "Requested during registration."
+      },
+      "teacherConnect": {
+        "heading": "Account created!",
+        "intro": "If you'd like to connect to your teachers, you can do so below. You can also do this from your account at any time.",
+        "codeLabel": "Group code",
+        "connectedTeachers": "Your connected teachers:",
+        "noConnectedTeachers": "You are not yet connected to any teachers."
+      },
+      "tutorInfo": {
+        "heading": "Parent / tutor info",
+        "requestReceived": "You've successfully created an account, and we've received your request for a <strong>parent / tutor</strong> account.",
+        "onceApproved": "Once your request is approved, you'll have access to managing groups, setting assignments, and viewing the progress of any learners in those groups. You should hear back from us via email within a working week.",
+        "teacherInstead": "If you are a teacher at a school, you can access additional features by <teacherRequestLink>requesting a teacher account</teacherRequestLink> instead.",
+        "failedHeading": "Account created",
+        "failedTitle": "We couldn't send your parent / tutor account request.",
+        "failedBody": "Your account has been created but we were unable to submit a parent / tutor upgrade request. Please try again.",
+        "failedMeantime": "In the meantime, you can explore {{siteTitle}} with your account but you will be unable to access parent / tutor features until your account is upgraded.",
+        "requestButton": "Request a parent / tutor account"
+      },
+      "teacherSubmitted": {
+        "heading": "Teacher request submitted!",
+        "body": "You should hear back from us via email within a working week. In the meantime, you can explore {{siteTitle}} with your account but you will be unable to access teacher features until your account is upgraded.",
+        "failedHeading": "Account created",
+        "failedTitle": "We couldn't send your teacher account request.",
+        "failedBody": "Your account has been created but we were unable to submit a teacher upgrade request. Please try again.",
+        "failedMeantime": "In the meantime, you can explore {{siteTitle}} with your account but you will be unable to access teacher features until your account is upgraded.",
+        "requestButton": "Request a teacher account"
+      }
     }
   },
   "banners": {

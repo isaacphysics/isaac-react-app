@@ -15,6 +15,7 @@ import {Concept} from "../pages/Concept";
 import {Contact} from "../pages/Contact";
 import {Glossary} from "../pages/Glossary";
 import {LogIn} from "../pages/LogIn";
+import {RegistrationStart} from "../pages/RegistrationStart";
 import {LogOutHandler} from "../handlers/LogOutHandler";
 import {ProviderCallbackHandler} from "../handlers/ProviderCallbackHandler";
 import {MyAccount} from "../pages/MyAccount";
@@ -37,6 +38,7 @@ import {
     PATHS,
     persistence,
     canShowPopupNotification,
+    siteSpecific,
     trackEvent
 } from "../../services";
 import {Generic} from "../pages/Generic";
@@ -181,7 +183,7 @@ const routes = createRoutesFromElements(
         <Route path="/admin/emails" element={<RequireAuth auth={isAdminOrEventManager} element={<AdminEmails />} />} />
         <Route path="/admin/direct_emails" element={<RequireAuth auth={isAdminOrEventManager} element={<ContentEmails />} />} />
         {/* Authentication */}
-        <Route path="/login" element={<LogIn />} />
+        <Route path="/login" element={siteSpecific(<RegistrationStart />, <LogIn />)} />
         <Route path="/logout" element={<LogOutHandler />} />
         <Route path="/auth/:provider/callback" element={<ProviderCallbackHandler />} />
         <Route path="/resetpassword" element={<ResetPasswordHandler />} />

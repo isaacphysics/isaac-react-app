@@ -20,8 +20,12 @@ interface SchoolInputProps {
     idPrefix?: string;
     disableInput?: boolean;
     required: boolean;
+    hideDescription?: boolean;
+    extraOptionsInDropdown?: ExtraSchoolOption[];
 }
+export type ExtraSchoolOption = "NOT_APPLICABLE" | "HOME_EDUCATED";
 const NOT_APPLICABLE = "N/A";
+const HOME_EDUCATED = "Home educated";
 
 const schoolSearch = (searchFn: (school : string) => Promise<School[]>) => (schoolSearchText: string, setAsyncSelectOptionsCallback: (options: {value: string | School, label: string | undefined}[]) => void) => {
     searchFn(schoolSearchText).then((schools) => {
@@ -41,8 +45,13 @@ const customComponents = {
     SingleValue: ((props: SingleValueProps) => <components.SingleValue {...props} className="ms-1" />) as () => React.JSX.Element, 
     Input: ((props: InputProps) => <components.Input {...props} className="ms-1" />) as () => React.JSX.Element };
 
-export const SchoolInput = ({userToUpdate, setUserToUpdate, submissionAttempted, className, idPrefix="school", disableInput, required}: SchoolInputProps) => {
+export const SchoolInput = ({userToUpdate, setUserToUpdate, submissionAttempted, className, idPrefix="school", disableInput, required, hideDescription, extraOptionsInDropdown}: SchoolInputProps) => {
     const { t } = useTranslation();
+    const notApplicableLabel = t("site:account.school.notAssociated");
+    const extraSchoolOptions: Record<ExtraSchoolOption, {value: string, label: string}> = {
+        NOT_APPLICABLE: {value: NOT_APPLICABLE, label: notApplicableLabel},
+        HOME_EDUCATED: {value: HOME_EDUCATED, label: t("account:account.school.homeEducated")},
+    };
     const [selectedSchoolObject, setSelectedSchoolObject] = useState<School | null>();
 
     const [searchSchools] = useLazySearchSchoolsQuery();
@@ -104,7 +113,7 @@ export const SchoolInput = ({userToUpdate, setUserToUpdate, submissionAttempted,
         (selectedSchoolObject && selectedSchoolObject.schoolId ?
             {value: selectedSchoolObject.schoolId, label: schoolNameWithTownAndPostcode(selectedSchoolObject)} :
             (userToUpdate.schoolOther ?
-                {value: "manually entered school", label: userToUpdate.schoolOther} :
+                {value: "manually entered school", label: userToUpdate.schoolOther === NOT_APPLICABLE ? notApplicableLabel : userToUpdate.schoolOther} :
                 undefined))
     );
 
@@ -113,10 +122,10 @@ export const SchoolInput = ({userToUpdate, setUserToUpdate, submissionAttempted,
     const isInvalid = submissionAttempted && required && !validateUserSchool(userToUpdate);
     return <FormGroup className={`school mb-4 ${className} `}>
         <Label htmlFor={`school-input-${randomNumber}`} className={classNames("fw-bold", (required ? "form-required" : "form-optional"))}>{t("common:label.school")}</Label>
-        <p className="d-block input-description">
+        {!hideDescription && <p className="d-block input-description">
             {t("site:account.school.description")}
-        </p>
-        {userToUpdate.schoolOther !== NOT_APPLICABLE && <React.Fragment>
+        </p>}
+        {(extraOptionsInDropdown || userToUpdate.schoolOther !== NOT_APPLICABLE) && <React.Fragment>
             <AsyncCreatableSelect
                 isClearable
                 isDisabled={disableInput}
@@ -128,13 +137,17 @@ export const SchoolInput = ({userToUpdate, setUserToUpdate, submissionAttempted,
                 classNamePrefix="select"
                 onChange={handleSetSchool}
                 loadOptions={searchSchoolsFn}
+                defaultOptions={extraOptionsInDropdown?.map(option => extraSchoolOptions[option])}
                 filterOption={() => true}
                 formatCreateLabel={(input) => t("account:account.school.useAsName", { schoolName: input })}
                 styles={reactSelectDarkModeStyles}
             />
+            {extraOptionsInDropdown && isInvalid && <div className="invalid-feedback d-block">
+                {t("account:account.school.selectionRequired")}
+            </div>}
         </React.Fragment>}
 
-        {((userToUpdate.schoolOther == undefined && !(selectedSchoolObject && selectedSchoolObject.schoolName)) || userToUpdate.schoolOther == NOT_APPLICABLE) && <div className="d-flex flex-column mt-2 align-content-center">
+        {!extraOptionsInDropdown && ((userToUpdate.schoolOther == undefined && !(selectedSchoolObject && selectedSchoolObject.schoolName)) || userToUpdate.schoolOther == NOT_APPLICABLE) && <div className="d-flex flex-column mt-2 align-content-center">
             <StyledCheckbox
                 type="checkbox" id={`${idPrefix}-not-associated-with-school`}
                 checked={userToUpdate.schoolOther === NOT_APPLICABLE}
@@ -149,7 +162,7 @@ export const SchoolInput = ({userToUpdate, setUserToUpdate, submissionAttempted,
                         setUserToUpdate?.(userWithoutSchoolInfo);
                     }
                 })}
-                label={<span>{t("site:account.school.notAssociated")}</span>} 
+                label={<span>{notApplicableLabel}</span>} 
             >
             </StyledCheckbox>
             <FormFeedback>
