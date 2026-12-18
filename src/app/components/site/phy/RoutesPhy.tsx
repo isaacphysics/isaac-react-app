@@ -83,7 +83,7 @@ export const RoutesPhy = [
     <Route key={key++} path="/register/role" element={<RegistrationRoleSelect />} />,
     <Route key={key++} path="/verifyemail" element={<EmailAlterHandler />}/>,
     <Route key={key++} path="/register/student/age" element={<RegistrationAgeCheck />} />,
-    <Route key={key++} path="/register/student/SSO_only" element={<RegistrationAgeCheckSSOOnly />} />,
+    <Route key={key++} path="/register/student/sso_only" element={<RegistrationAgeCheckSSOOnly />} />,
     <Route key={key++} path="/register/student/age_denied" element={<RegistrationAgeCheckFailed />} />,
     <Route key={key++} path="/register/student/details" element={<RegistrationSetDetails userRole="STUDENT" />} />,
     <Route key={key++} path="/register/tutor/details" element={<RegistrationSetDetails userRole="TUTOR" />} />,

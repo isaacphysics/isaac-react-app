@@ -19,7 +19,7 @@ import { PageContainer } from "../elements/layout/PageContainer";
 import { LoginFlowLayout } from "./loginFlow/LoginFlowLayout";
 import { useTranslation } from "react-i18next";
 
-type AgePermission = "denied" | "SSO_only" | "allowed";
+type AgePermission = "denied" | "sso_only" | "allowed";
 
 export const RegistrationAgeCheck = () => {
     const { t } = useTranslation();
@@ -37,7 +37,7 @@ export const RegistrationAgeCheck = () => {
             case "allowed":
                 void navigate("/register/student/details");
                 break;
-            case "SSO_only":
+            case "sso_only":
                 void navigate("/register/student/sso_only");
                 break;
             case "denied":
@@ -59,7 +59,7 @@ export const RegistrationAgeCheck = () => {
             t("sci:auth.loginFlow.ageCheck.optionOver", { minAge: SITE_LOWER_AGE_LIMIT_WITHOUT_PARENTAL_CONSENT }),
             t("account:auth.registration.ageCheck.optionOver", { minAgeWithConsent: SITE_LOWER_AGE_LIMIT_WITHOUT_PARENTAL_CONSENT })
         )},
-        {permission: "SSO_only", id: "registration-age-check-SSO_only", label: siteSpecific(
+        {permission: "sso_only", id: "registration-age-check-sso_only", label: siteSpecific(
             t("sci:auth.loginFlow.ageCheck.optionBetween", { minAge: SITE_LOWER_AGE_LIMIT, maxAge: SITE_LOWER_AGE_LIMIT_WITHOUT_PARENTAL_CONSENT - 1 }),
             t("account:auth.registration.ageCheck.optionBetween", { minAge: SITE_LOWER_AGE_LIMIT, maxAgeWithConsent: SITE_LOWER_AGE_LIMIT_WITHOUT_PARENTAL_CONSENT - 1 })
         )},
