@@ -214,51 +214,6 @@ export const TeacherConnections = ({user, authToken, editingOtherUser, userToEdi
                     </InputGroup>
                 </div>
             </WithLinkableSetting>
-
-            <WithLinkableSetting id="teacher-connections">
-                <div className="connect-list" data-testid="teacher-connections">
-                    <ConnectionsHeader
-                        title={t("account:connections.teachers.heading")} enableSearch={enableTeacherSearch} setEnableSearch={setEnableTeacherSearch}
-                        setSearchText={setTeacherSearchText} placeholder={t("account:connections.teachers.searchPlaceholder")}/>
-                    <div>
-                        <ul className={classNames("teachers-connected list-unstyled my-0", {"ms-3 me-2": isPhy}, {"ms-1 me-2": isAda})}>
-                            <FixedSizeList height={CONNECTIONS_ROW_HEIGHT * (Math.min(CONNECTIONS_MAX_VISIBLE_ROWS, filteredActiveAuthorisations?.length ?? 0))} itemCount={filteredActiveAuthorisations?.length ?? 0} itemSize={CONNECTIONS_ROW_HEIGHT} width="100%" style={{scrollbarGutter: "stable"}}>
-                                {({index, style}) => {
-                                    const teacherAuthorisation = filteredActiveAuthorisations?.[index];
-                                    if (!teacherAuthorisation) {
-                                        return null;
-                                    }
-                                    return <React.Fragment key={teacherAuthorisation.id}>
-                                        <li style={style} className="py-2">
-                                            <div className="d-inline-flex connections-fixed-length-container">
-                                                {isAda && <span className="icon-person-active mx-2"/>}
-                                                <span id={`teacher-authorisation-${teacherAuthorisation.id}`} className="connections-fixed-length-text">
-                                                    {extractTeacherName(teacherAuthorisation)}
-                                                </span>
-                                            </div>
-                                            <UncontrolledTooltip
-                                                placement="bottom" target={`teacher-authorisation-${teacherAuthorisation.id}`}
-                                            >
-                                                {t("account:connections.teachers.tooltip", { teacherEmail: teacherAuthorisation.email })}
-                                            </UncontrolledTooltip>
-                                            <Button
-                                                color="link" className="revoke-teacher pe-1"
-                                                disabled={editingOtherUser}
-                                                onClick={() => user.loggedIn && user.id && dispatch(openActiveModal(revocationConfirmationModal(user.id, teacherAuthorisation)))}
-                                            >
-                                                {t("account:connections.teachers.revokeButton")}
-                                            </Button>
-                                        </li>
-                                    </React.Fragment>;
-                                }}
-                            </FixedSizeList>
-                        </ul>
-                        {activeAuthorisations && activeAuthorisations.length === 0 && <p className="teachers-connected">
-                            {t("account:connections.teachers.emptyState")}
-                        </p>}
-                    </div>
-                </div>
-            </WithLinkableSetting>
             {siteSpecific(<div className="section-divider-bold"/>, <hr className="my-4"/>)}
             <WithLinkableSetting id="group-memberships">
                 <h3 className={classNames({"h4": isPhy})}>
@@ -352,6 +307,51 @@ export const TeacherConnections = ({user, authToken, editingOtherUser, userToEdi
                         </div>
                         {groupMemberships && groupMemberships.length === 0 && <p className="teachers-connected">
                             {t("account:connections.groups.emptyState")}
+                        </p>}
+                    </div>
+                </div>
+            </WithLinkableSetting>
+
+            <WithLinkableSetting id="teacher-connections">
+                <div className="connect-list" data-testid="teacher-connections">
+                    <ConnectionsHeader
+                        title={t("account:connections.teachers.heading")} enableSearch={enableTeacherSearch} setEnableSearch={setEnableTeacherSearch}
+                        setSearchText={setTeacherSearchText} placeholder={t("account:connections.teachers.searchPlaceholder")}/>
+                    <div>
+                        <ul className={classNames("teachers-connected list-unstyled my-0", {"ms-3 me-2": isPhy}, {"ms-1 me-2": isAda})}>
+                            <FixedSizeList height={CONNECTIONS_ROW_HEIGHT * (Math.min(CONNECTIONS_MAX_VISIBLE_ROWS, filteredActiveAuthorisations?.length ?? 0))} itemCount={filteredActiveAuthorisations?.length ?? 0} itemSize={CONNECTIONS_ROW_HEIGHT} width="100%" style={{scrollbarGutter: "stable"}}>
+                                {({index, style}) => {
+                                    const teacherAuthorisation = filteredActiveAuthorisations?.[index];
+                                    if (!teacherAuthorisation) {
+                                        return null;
+                                    }
+                                    return <React.Fragment key={teacherAuthorisation.id}>
+                                        <li style={style} className="py-2">
+                                            <div className="d-inline-flex connections-fixed-length-container">
+                                                {isAda && <span className="icon-person-active mx-2"/>}
+                                                <span id={`teacher-authorisation-${teacherAuthorisation.id}`} className="connections-fixed-length-text">
+                                                    {extractTeacherName(teacherAuthorisation)}
+                                                </span>
+                                            </div>
+                                            <UncontrolledTooltip
+                                                placement="bottom" target={`teacher-authorisation-${teacherAuthorisation.id}`}
+                                            >
+                                                {t("account:connections.teachers.tooltip", { teacherEmail: teacherAuthorisation.email })}
+                                            </UncontrolledTooltip>
+                                            <Button
+                                                color="link" className="revoke-teacher pe-1"
+                                                disabled={editingOtherUser}
+                                                onClick={() => user.loggedIn && user.id && dispatch(openActiveModal(revocationConfirmationModal(user.id, teacherAuthorisation)))}
+                                            >
+                                                {t("account:connections.teachers.revokeButton")}
+                                            </Button>
+                                        </li>
+                                    </React.Fragment>;
+                                }}
+                            </FixedSizeList>
+                        </ul>
+                        {activeAuthorisations && activeAuthorisations.length === 0 && <p className="teachers-connected">
+                            {t("account:connections.teachers.emptyState")}
                         </p>}
                     </div>
                 </div>
