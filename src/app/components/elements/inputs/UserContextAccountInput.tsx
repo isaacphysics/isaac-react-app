@@ -13,7 +13,7 @@ import {
     STAGE,
     validateUserContexts
 } from "../../../services";
-import {Button, Col, FormGroup, Label, UncontrolledTooltip} from "reactstrap";
+import {Button, FormGroup, Label, UncontrolledTooltip} from "reactstrap";
 import {UserContext} from "../../../../IsaacApiTypes";
 import {v4 as uuid_v4} from "uuid";
 import classNames from "classnames";
@@ -196,8 +196,8 @@ export function UserContextAccountInput({
             </FormGroup>
             }
             {isAda && tutorOrAbove && !isAllStages &&
-                <Col lg={6} className="p-0 pe-4 pe-lg-0">
-                    <Button color="keyline" className="mb-3 px-2 w-100"
+                <div className="d-flex flex-row">
+                    <Button color="keyline" className="mb-3 px-2 flex-grow-1"
                         onClick={() => {
                             const newStage = getFilteredStageOptions({byUserContexts: userContexts})[0]?.value as STAGE;
                             const newExamBoard = getFilteredExamBoardOptions({byStages: [newStage || STAGE.ALL], byUserContexts: userContexts})[0]?.value as EXAM_BOARD;
@@ -206,7 +206,7 @@ export function UserContextAccountInput({
                         disabled={!validateUserContexts(userContexts)}>
                         {t("ada:account.context.addContentButton")}
                     </Button>
-                </Col>}
+                </div>}
             {isPhy && tutorOrAbove && validateUserContexts(userContexts) && !isAllStages && <div className="mb-3 ms-2 align-content-center remove-stage-container">
                 <Button
                     aria-label={t("sci:account.context.addStageLabel")}
