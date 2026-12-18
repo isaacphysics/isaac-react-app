@@ -20,12 +20,24 @@
 .login-flow-illustration {
     display: none;
     flex: 0 0 40%;
-    background-size: cover;
-    background-position: center;
+    align-items: center;
+    justify-content: center;
+    background: url('/assets/phy/decor/login/login-bg.webp') center / cover no-repeat;
 
     @include media-breakpoint-up(md) {
-        display: block;
+        display: flex;
     }
+}
+
+.login-flow-illustration-overlay {
+    width: 86%;
+    max-width: 360px;
+    height: auto;
+}
+
+.login-flow-illustration-success .login-flow-illustration-overlay {
+    width: 68%;
+    max-width: 300px;
 }
 
 .login-flow-content {

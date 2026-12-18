@@ -8,10 +8,10 @@ import {useTranslation} from "react-i18next";
 
 export type LoginFlowIllustration = "default" | "welcome" | "success";
 
-const ILLUSTRATIONS: Record<LoginFlowIllustration, string> = {
-    default: "/assets/phy/decor/login/login-bg.webp",
-    welcome: "/assets/phy/decor/login/login-welcome.webp",
-    success: "/assets/phy/decor/login/login-success.webp",
+const ILLUSTRATION_OVERLAYS: Record<LoginFlowIllustration, string | undefined> = {
+    default: undefined,
+    welcome: "/assets/phy/decor/login/welcome.svg",
+    success: "/assets/phy/decor/login/tick.svg",
 };
 
 export const NeedHelpSigningInLink = ({to = "/support/student/general#create_account"}: {to?: string}) => {
@@ -45,11 +45,9 @@ export const LoginFlowLayout = ({heading, documentTitle, illustration = "default
         <TitleAndBreadcrumb currentPageTitle={t("sci:auth.loginFlow.pageTitle", {siteTitle: SITE_TITLE})} icon={{type: "icon", icon: "icon-account"}} />
         <div className="login-flow-container">
             <div className="login-flow-card">
-                <div
-                    className={classNames("login-flow-illustration", `login-flow-illustration-${illustration}`)}
-                    style={{backgroundImage: `url('${ILLUSTRATIONS[illustration]}')`}}
-                    aria-hidden="true"
-                />
+                <div className={classNames("login-flow-illustration", `login-flow-illustration-${illustration}`)} aria-hidden="true">
+                    {ILLUSTRATION_OVERLAYS[illustration] && <img className="login-flow-illustration-overlay" src={ILLUSTRATION_OVERLAYS[illustration]} alt="" />}
+                </div>
                 <div className="login-flow-content">
                     <h1 className={classNames("login-flow-heading", headingClassName)} ref={headingRef} tabIndex={-1}>{heading}</h1>
                     <div className="login-flow-body">
