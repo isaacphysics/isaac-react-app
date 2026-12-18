@@ -250,14 +250,6 @@
       "privacyNote": "Often websites store some information about you to give you the best possible experience on the site but you should always check what data is being kept to do this – you can read how we use your data to provide our service <privacyLink>here</privacyLink>.",
       "title": "Additional information"
     },
-    "registration": {
-      "ssoVerified": "Your age has already been verified by your SSO provider."
-    },
-    "sidebar": {
-      "tabAge": "Age verification",
-      "tabMethod": "Sign-up method",
-      "tabPreferences": "Preferences"
-    },
     "loginFlow": {
       "goBack": "Go back",
       "goHome": "Go home",
