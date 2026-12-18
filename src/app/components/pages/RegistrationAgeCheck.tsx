@@ -11,7 +11,7 @@ import {
     Label,
     Row
 } from "reactstrap";
-import {confirmThen, isAda, SITE_LOWER_AGE_LIMIT, SITE_LOWER_AGE_LIMIT_WITHOUT_PARENTAL_CONSENT, SITE_TITLE, siteSpecific} from "../../services";
+import {confirmThen, isAda, isPhy, SITE_LOWER_AGE_LIMIT, SITE_LOWER_AGE_LIMIT_WITHOUT_PARENTAL_CONSENT, SITE_TITLE, siteSpecific} from "../../services";
 import {TitleAndBreadcrumb} from "../elements/TitleAndBreadcrumb";
 import classNames from "classnames";
 import { useNavigate } from "react-router";
@@ -76,7 +76,7 @@ export const RegistrationAgeCheck = () => {
             t("account:auth.registration.ageCheck.terms", { minAge: SITE_LOWER_AGE_LIMIT })
         )}</p>
         {siteSpecific([...ageOptions].reverse(), ageOptions).map(option =>
-            <FormGroup check key={option.permission} className="d-flex align-items-center my-2">
+            <FormGroup check key={option.permission} className={classNames("my-2", {"d-flex align-items-center": isPhy || option.permission !== "denied"})}>
                 <Input
                     id={option.id}
                     className={classNames("d-inline", {"mb-1" : isAda})}
