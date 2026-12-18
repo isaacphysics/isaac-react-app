@@ -41,7 +41,8 @@ import {
 import {FixedSizeList} from "react-window";
 import {Spacer} from "../Spacer";
 import {MyAccountTab} from "./MyAccountTab";
-import {Button, Col, Form, Input, InputGroup, UncontrolledTooltip} from "reactstrap";
+import {WithLinkableSetting} from "../WithLinkableSetting";
+import {Button, Col, Input, InputGroup, UncontrolledTooltip} from "reactstrap";
 import { Trans, useTranslation } from "react-i18next";
 import i18next from "i18next";
 
@@ -255,100 +256,102 @@ export const TeacherConnections = ({user, authToken, editingOtherUser, userToEdi
                 </div>
             </div>
             {siteSpecific(<div className="section-divider-bold"/>, <hr className="my-4"/>)}
-            <h3 className={classNames({"h4": isPhy})}>
-                <span>
-                    {t("account:connections.groups.heading")}
-                    <i id="group-memberships-title" className={classNames("ms-2 icon icon-info icon-inline-sm", siteSpecific("icon-color-grey", "icon-color-black"))} />
-                </span>
-                <UncontrolledTooltip placement="bottom" target="group-memberships-title">
-                    {t("account:connections.groups.headingTooltip", { siteTitle: SITE_TITLE_SHORT })}
-                </UncontrolledTooltip>
-            </h3>
-            <ul>
-                <li>{t("site:connections.groups.activeInfo")}</li>
-                <li>{t("site:connections.groups.inactiveInfo")}</li>
-                <li>{t("account:connections.groups.leaveInfo")}</li>
-            </ul>
-            <div className="my-groups-table-section overflow-auto">
-                <div className="connect-list mb-3">
-                    <ConnectionsHeader
-                        title={t("account:connections.groups.listTitle")} enableSearch={enableGroupSearch} setEnableSearch={setEnableGroupSearch}
-                        setSearchText={setGroupSearchText} placeholder={t("account:connections.groups.searchPlaceholder")}/>
-                    <div>
-                        <ul className="teachers-connected list-unstyled m-0">
-                            {sortedGroupMemberships && <FixedSizeList height={MEMBERSHIPS_ROW_HEIGHT * (Math.min(MEMBERSHIPS_MAX_VISIBLE_ROWS, sortedGroupMemberships.length ?? 0))} itemCount={sortedGroupMemberships.length ?? 0} itemSize={MEMBERSHIPS_ROW_HEIGHT} width="100%" style={{scrollbarGutter: "stable"}}>
-                                {({index, style}) => {
-                                    const membership = sortedGroupMemberships[index];
-                                    const inactiveInGroup = membership.membershipStatus === MEMBERSHIP_STATUS.INACTIVE;
-                                    return <li key={index} style={style} className={classNames("p-2 ps-3", {"inactive-group" : isAda && inactiveInGroup})}>
-                                        <div className="d-flex">
-                                            <Col className="connections-fixed-length-container me-1">
-                                                <div className="d-flex">
-                                                    <span id={`group-membership-${index}`} className={classNames("connections-fixed-length-text", {"text-muted connection-inactive": inactiveInGroup})}>
-                                                        <b>{(membership.group.groupName ?? t("account:connections.groups.fallbackName", { groupId: membership.group.id }))}</b>
-                                                    </span>
-                                                    {inactiveInGroup && <span>&nbsp;{"("}<i>{t("account:connections.groups.inactiveLabel")}</i>{")"}</span>}
-                                                    {membership.group.selfRemoval && <img className={classNames("self-removal-group", {"ms-1": !inactiveInGroup})} src={siteSpecific("/assets/phy/icons/teacher_features_sprite.svg#groups", "/assets/cs/icons/group.svg")} alt=""/>}
-                                                    <UncontrolledTooltip
-                                                        placement="top" target={`group-membership-${index}`}
-                                                    >
-                                                        {membership.group.groupName ? membership.group.groupName : t("account:connections.groups.fallbackName", { groupId: membership.group.id })}
-                                                    </UncontrolledTooltip>
-                                                </div>
-                                                <div className="d-flex">
-                                                    {membership.group.ownerSummary && <span className="connections-fixed-length-text text-muted">
-                                                        Teacher{membership.group.additionalManagers && membership.group.additionalManagers.length > 0 ? "s" : ""}: {
-                                                            [membership.group.ownerSummary, ...membership.group.additionalManagers ?? []].map(extractTeacherName).join(", ")
-                                                        }
-                                                    </span>}
-                                                </div>
-                                            </Col>
-                                            <Col className={classNames({"d-flex flex-col justify-content-end align-items-center flex-grow-0 pe-1": isPhy})}>
-                                                {membership.membershipStatus === MEMBERSHIP_STATUS.ACTIVE && <React.Fragment>
-                                                    <Button className={classNames({"revoke-teacher pe-1 pt-2": isAda})} color="link" disabled={editingOtherUser} onClick={() =>
-                                                        membership.group.selfRemoval
-                                                            ? dispatch(openActiveModal(confirmSelfRemovalModal((user as LoggedInUser).id as number, membership.group.id as number)))
-                                                            : changeMyMembershipStatus({groupId: membership.group.id as number, newStatus: MEMBERSHIP_STATUS.INACTIVE})
-                                                    }>
-                                                        {t("account:connections.groups.leaveButton")}
-                                                    </Button>
-                                                    {isPhy && <>
-                                                        <i id={`leave-group-action-${membership.group.id}`} className="ms-2 icon icon-info icon-inline-sm icon-color-grey" />
-                                                        <UncontrolledTooltip placement="bottom" target={`leave-group-action-${membership.group.id}`}
-                                                            modifiers={[preventOverflow]}
+            <WithLinkableSetting id="group-memberships">
+                <h3 className={classNames({"h4": isPhy})}>
+                    <span>
+                        {t("account:connections.groups.heading")}
+                        <i id="group-memberships-title" className={classNames("ms-2 icon icon-info icon-inline-sm", siteSpecific("icon-color-grey", "icon-color-black"))} />
+                    </span>
+                    <UncontrolledTooltip placement="bottom" target="group-memberships-title">
+                        {t("account:connections.groups.headingTooltip", { siteTitle: SITE_TITLE_SHORT })}
+                    </UncontrolledTooltip>
+                </h3>
+                <ul>
+                    <li>{t("site:connections.groups.activeInfo")}</li>
+                    <li>{t("site:connections.groups.inactiveInfo")}</li>
+                    <li>{t("account:connections.groups.leaveInfo")}</li>
+                </ul>
+                <div className="my-groups-table-section overflow-auto">
+                    <div className="connect-list mb-3">
+                        <ConnectionsHeader
+                            title={t("account:connections.groups.listTitle")} enableSearch={enableGroupSearch} setEnableSearch={setEnableGroupSearch}
+                            setSearchText={setGroupSearchText} placeholder={t("account:connections.groups.searchPlaceholder")}/>
+                        <div>
+                            <ul className="teachers-connected list-unstyled m-0">
+                                {sortedGroupMemberships && <FixedSizeList height={MEMBERSHIPS_ROW_HEIGHT * (Math.min(MEMBERSHIPS_MAX_VISIBLE_ROWS, sortedGroupMemberships.length ?? 0))} itemCount={sortedGroupMemberships.length ?? 0} itemSize={MEMBERSHIPS_ROW_HEIGHT} width="100%" style={{scrollbarGutter: "stable"}}>
+                                    {({index, style}) => {
+                                        const membership = sortedGroupMemberships[index];
+                                        const inactiveInGroup = membership.membershipStatus === MEMBERSHIP_STATUS.INACTIVE;
+                                        return <li key={index} style={style} className={classNames("p-2 ps-3", {"inactive-group" : isAda && inactiveInGroup})}>
+                                            <div className="d-flex">
+                                                <Col className="connections-fixed-length-container me-1">
+                                                    <div className="d-flex">
+                                                        <span id={`group-membership-${index}`} className={classNames("connections-fixed-length-text", {"text-muted connection-inactive": inactiveInGroup})}>
+                                                            <b>{(membership.group.groupName ?? t("account:connections.groups.fallbackName", { groupId: membership.group.id }))}</b>
+                                                        </span>
+                                                        {inactiveInGroup && <span>&nbsp;{"("}<i>{t("account:connections.groups.inactiveLabel")}</i>{")"}</span>}
+                                                        {membership.group.selfRemoval && <img className={classNames("self-removal-group", {"ms-1": !inactiveInGroup})} src={siteSpecific("/assets/phy/icons/teacher_features_sprite.svg#groups", "/assets/cs/icons/group.svg")} alt=""/>}
+                                                        <UncontrolledTooltip
+                                                            placement="top" target={`group-membership-${index}`}
                                                         >
-                                                            {t("sci:connections.groups.leaveTooltip")}
+                                                            {membership.group.groupName ? membership.group.groupName : t("account:connections.groups.fallbackName", { groupId: membership.group.id })}
                                                         </UncontrolledTooltip>
-                                                    </>}
-                                                </React.Fragment>}
+                                                    </div>
+                                                    <div className="d-flex">
+                                                        {membership.group.ownerSummary && <span className="connections-fixed-length-text text-muted">
+                                                            Teacher{membership.group.additionalManagers && membership.group.additionalManagers.length > 0 ? "s" : ""}: {
+                                                                [membership.group.ownerSummary, ...membership.group.additionalManagers ?? []].map(extractTeacherName).join(", ")
+                                                            }
+                                                        </span>}
+                                                    </div>
+                                                </Col>
+                                                <Col className={classNames({"d-flex flex-col justify-content-end align-items-center flex-grow-0 pe-1": isPhy})}>
+                                                    {membership.membershipStatus === MEMBERSHIP_STATUS.ACTIVE && <React.Fragment>
+                                                        <Button className={classNames({"revoke-teacher pe-1 pt-2": isAda})} color="link" disabled={editingOtherUser} onClick={() =>
+                                                            membership.group.selfRemoval
+                                                                ? dispatch(openActiveModal(confirmSelfRemovalModal((user as LoggedInUser).id as number, membership.group.id as number)))
+                                                                : changeMyMembershipStatus({groupId: membership.group.id as number, newStatus: MEMBERSHIP_STATUS.INACTIVE})
+                                                        }>
+                                                            {t("account:connections.groups.leaveButton")}
+                                                        </Button>
+                                                        {isPhy && <>
+                                                            <i id={`leave-group-action-${membership.group.id}`} className="ms-2 icon icon-info icon-inline-sm icon-color-grey" />
+                                                            <UncontrolledTooltip placement="bottom" target={`leave-group-action-${membership.group.id}`}
+                                                                modifiers={[preventOverflow]}
+                                                            >
+                                                                {t("sci:connections.groups.leaveTooltip")}
+                                                            </UncontrolledTooltip>
+                                                        </>}
+                                                    </React.Fragment>}
 
-                                                {membership.membershipStatus === MEMBERSHIP_STATUS.INACTIVE && <React.Fragment>
-                                                    <Button className={classNames({"revoke-teacher pe-1 pt-2": isAda})} color="link" disabled={editingOtherUser} onClick={() =>
-                                                        changeMyMembershipStatus({groupId: membership.group.id as number, newStatus: MEMBERSHIP_STATUS.ACTIVE})
-                                                    }>
-                                                        {t("account:connections.groups.rejoinButton")}
-                                                    </Button>
-                                                    {isPhy && <>
-                                                        <i id={`rejoin-group-action-${membership.group.id}`} className="ms-2 icon icon-info icon-inline-sm icon-color-grey" />
-                                                        <UncontrolledTooltip placement="bottom" target={`rejoin-group-action-${membership.group.id}`}
-                                                            modifiers={[preventOverflow]}
-                                                        >
-                                                            {t("sci:connections.groups.rejoinTooltip")}
-                                                        </UncontrolledTooltip>
-                                                    </>}
-                                                </React.Fragment>}
-                                            </Col>
-                                        </div>
-                                    </li>;
-                                }}
-                            </FixedSizeList>}
-                        </ul>
+                                                    {membership.membershipStatus === MEMBERSHIP_STATUS.INACTIVE && <React.Fragment>
+                                                        <Button className={classNames({"revoke-teacher pe-1 pt-2": isAda})} color="link" disabled={editingOtherUser} onClick={() =>
+                                                            changeMyMembershipStatus({groupId: membership.group.id as number, newStatus: MEMBERSHIP_STATUS.ACTIVE})
+                                                        }>
+                                                            {t("account:connections.groups.rejoinButton")}
+                                                        </Button>
+                                                        {isPhy && <>
+                                                            <i id={`rejoin-group-action-${membership.group.id}`} className="ms-2 icon icon-info icon-inline-sm icon-color-grey" />
+                                                            <UncontrolledTooltip placement="bottom" target={`rejoin-group-action-${membership.group.id}`}
+                                                                modifiers={[preventOverflow]}
+                                                            >
+                                                                {t("sci:connections.groups.rejoinTooltip")}
+                                                            </UncontrolledTooltip>
+                                                        </>}
+                                                    </React.Fragment>}
+                                                </Col>
+                                            </div>
+                                        </li>;
+                                    }}
+                                </FixedSizeList>}
+                            </ul>
+                        </div>
+                        {groupMemberships && groupMemberships.length === 0 && <p className="teachers-connected">
+                            {t("account:connections.groups.emptyState")}
+                        </p>}
                     </div>
-                    {groupMemberships && groupMemberships.length === 0 && <p className="teachers-connected">
-                        {t("account:connections.groups.emptyState")}
-                    </p>}
                 </div>
-            </div>
+            </WithLinkableSetting>
             {isLoggedIn(user) && !isStudent(user) && <React.Fragment>
                 {siteSpecific(<div className="section-divider-bold"/>, <hr className="my-4"/>)}
                 <h3 className={classNames({"h4": isPhy})}>
